@@ -271,6 +271,19 @@ Response:
   "sources": [
     "rbi_kyc_master_direction.pdf"
   ],
+  "citations": [
+    {
+      "source": "rbi_kyc_master_direction.pdf",
+      "section": "Relevant section",
+      "original_regulation_id": "rbi_kyc_master_direction",
+      "current_regulation_id": "rbi_kyc_master_direction",
+      "current_regulation_name": "RBI KYC Master Direction",
+      "current_year": 2023,
+      "status": "current",
+      "retrieval_mode": "graph_rag"
+    }
+  ],
+  "retrieval_mode": "graph_rag",
   "found_in_regulations": true
 }
 ```
