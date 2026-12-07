@@ -31,7 +31,7 @@ def test_every_graph_relationship_references_known_nodes():
                for source, _, target in RELATIONSHIPS)
 
 
-def test_vectorstore_rejects_ambiguous_source_without_regulation_id():
+def test_vectorstore_maps_legacy_rbi_master_direction_alias_to_2016():
     from ml.build_vectorstore import prepare_chunks
 
     chunks = [{
@@ -39,12 +39,8 @@ def test_vectorstore_rejects_ambiguous_source_without_regulation_id():
         "source": "Rbi Kyc Master Direction",
         "section": "chunk_10",
     }]
-    try:
-        prepare_chunks(chunks)
-    except ValueError as exc:
-        assert "ambiguous ID" in str(exc)
-    else:
-        raise AssertionError("Ambiguous RBI KYC source must not be assigned a guessed ID")
+    prepared = prepare_chunks(chunks)
+    assert prepared[0]["regulation_id"] == "rbi_kyc_2016"
 
 
 def test_vectorstore_maps_only_exact_known_source_labels():
