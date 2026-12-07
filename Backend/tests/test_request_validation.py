@@ -47,9 +47,9 @@ class TestCreateUserRequest(unittest.TestCase):
             CreateUserRequest(email="user@example.com", password="short")
 
     def test_rejects_password_over_bcrypt_utf8_byte_limit(self):
-        # 36 two-byte characters fit the character limit but exceed 72 UTF-8 bytes.
+        # 37 two-byte characters exceed the 72-byte bcrypt limit while fitting the character limit.
         with self.assertRaises(ValidationError):
-            CreateUserRequest(email="user@example.com", password="é" * 36)
+            CreateUserRequest(email="user@example.com", password="é" * 37)
 
 
 class TestTransactionCheckRequest(unittest.TestCase):
