@@ -120,7 +120,7 @@ def extract_from_pdfs() -> list[dict]:
     pdf_files = [f for f in os.listdir(REGULATIONS_DIR) if f.lower().endswith(".pdf")]
 
     if not pdf_files:
-        return []
+        raise RuntimeError("No regulatory PDFs found; refusing to substitute demo chunks.")
 
     for filename in pdf_files:
         path = os.path.join(REGULATIONS_DIR, filename)
@@ -160,6 +160,15 @@ def extract_from_pdfs() -> list[dict]:
             print(f"  Skipping {filename} — could not read ({e}).")
             continue
 
+    expected = {
+        "dpdp_2023.pdf", "pmla_2002.pdf", "rbi_kyc_2016.pdf",
+        "rbi_kyc_2025.pdf", "rbi_fraud_2024.pdf", "rbi_fraud_2026.pdf",
+    }
+    missing = sorted(expected - {name.lower() for name in pdf_files})
+    if missing:
+        raise RuntimeError(f"Missing required regulation PDFs: {missing}")
+    if len(all_chunks) == 0:
+        raise RuntimeError("PDF extraction produced no chunks; refusing to substitute demo chunks.")
     return all_chunks
 
 
@@ -170,9 +179,7 @@ def main():
     chunks = extract_from_pdfs()
 
     if not chunks:
-        print("  No PDFs found — creating demo chunks...")
-        chunks = DEMO_CHUNKS
-        print(f"  Created {len(chunks)} demo chunks")
+        raise RuntimeError("No regulation chunks extracted; refusing to build a demo corpus.")
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(chunks, f, indent=2)
