@@ -98,3 +98,22 @@ def test_unknown_citation_is_not_treated_as_supported():
     )
     assert not result["all_citations_mapped"]
     assert result["unsupported_claims"]
+
+
+
+def test_kyc_supersession_is_limited_to_commercial_banks():
+    assert applicable_version(
+        "rbi_kyc_2016", date(2025, 11, 28), "commercial_bank"
+    ) == "rbi_kyc_2025"
+    assert applicable_version(
+        "rbi_kyc_2016", date(2025, 11, 28), "sfb"
+    ) == "rbi_kyc_2016"
+    assert status_as_of(
+        "rbi_kyc_2016", date(2025, 11, 28), "sfb"
+    ).status == "current"
+
+
+def test_kyc_scope_unknown_does_not_assume_commercial_bank_replacement():
+    assert applicable_version(
+        "rbi_kyc_2016", date(2025, 11, 28), "unknown_entity"
+    ) == "rbi_kyc_2016"
