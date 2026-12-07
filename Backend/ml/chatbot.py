@@ -670,7 +670,7 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
     # Generate the current-law answer from applicable passages only.
     # Historical text is returned separately for side-by-side review.
     context_text = "\n\n".join(graph_context_parts)
-    answer = _call_groq(question, context_text)
+    answer = _call_gemini(question, context_text)
     evidence_by_citation = {}
     for current_docs, current_metas in processed.values():
         for current_doc, current_meta in zip(current_docs, current_metas):
