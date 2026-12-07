@@ -114,9 +114,10 @@ def test_kyc_supersession_is_limited_to_commercial_banks():
 
 
 def test_kyc_scope_unknown_does_not_assume_commercial_bank_replacement():
+    # Unknown institution labels are withheld rather than guessed into an entity class.
     assert applicable_version(
         "rbi_kyc_2016", date(2025, 11, 28), "unknown_entity"
-    ) == "rbi_kyc_2016"
+    ) is None
 
 
 def test_retrieved_2025_kcy_chunk_resolves_to_2016_for_sfb():
