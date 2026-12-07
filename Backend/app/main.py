@@ -13,7 +13,7 @@
 #
 # This file handles:
 #   1. Starting the server and creating the database tables
-#   2. Creating default users so you can log in immediately
+#   2. Optional, explicitly configured demo-user provisioning
 #   3. The login system (checking password, issuing a token)
 #   4. All the API routes (what happens when the frontend calls each URL)
 #
@@ -30,10 +30,8 @@
 # The --reload flag means the server automatically restarts
 # when you save any file. You don't need to restart manually.
 #
-# DEFAULT LOGIN CREDENTIALS (created automatically on first run):
-#     admin@complianceiq.com   / Admin@1234   (role: admin)
-#     officer@complianceiq.com / Officer@1234 (role: officer)
-#     analyst@complianceiq.com / Analyst@1234 (role: analyst)
+# Demo users are disabled by default. For local demos only, opt in with
+# CREATE_DEMO_USERS=true and provide unique DEMO_*_PASSWORD values.
 # ============================================================
 
 import os
@@ -282,7 +280,7 @@ class ChatbotRequest(BaseModel):
 
 # â”€â”€ APP STARTUP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Code inside @asynccontextmanager runs ONCE when the server starts.
-# Use it for one-time setup: creating tables, creating the default admin.
+# Use it for one-time setup: creating tables and optional demo accounts.
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("ComplianceIQ starting up...")
@@ -436,8 +434,7 @@ def login(
     # Step 1: Find user by email
     user = db.query(User).filter(User.email == form_data.username).first()
     if not user:
-        # We give the SAME error whether email OR password is wrong.
-        # This prevents attackers from figuring out which emails exist.
+        # Do not reveal whether an account exists.
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 
     # Step 2: Check if account is active
