@@ -335,10 +335,12 @@ Answer in 2-4 sentences with inline source citations.
 
         return response.json()["choices"][0]["message"]["content"]
 
-    except Exception as e:
+    except Exception:
+        # Do not expose provider response bodies, request metadata, or
+        # exception strings to API clients. Preserve the retrieved text.
         return (
-            f"AI generation unavailable ({e}). "
-            "Relevant regulation text:\n\n"
+            "AI answer generation is temporarily unavailable. "
+            "Relevant retrieved regulation text follows:\n\n"
             + context_text
         )
 
@@ -372,9 +374,10 @@ def answer_question(question, use_graph=True):
         return {
             "question": question,
             "answer": (
-                "The regulation knowledge base isn't built yet. "
-                "Run `python ml/extract_regulations.py` then "
-                "`python ml/build_vectorstore.py` first."
+                "The existing regulation knowledge base is unavailable. "
+                "Restore or reconnect the approved ChromaDB collection; "
+                "do not regenerate the knowledge base as part of routine "
+                "backend startup or validation."
             ),
             "sources": [],
             "citations": [],
