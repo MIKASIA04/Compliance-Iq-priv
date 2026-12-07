@@ -123,7 +123,7 @@ def main():
         {
             "source": c.get("source", "Unknown"),
             "section": c.get("section", ""),
-            "status": c.get("status", "current"),
+            "status": c.get("status", "unverified"),
             "regulation_id": c["regulation_id"],
         }
         for c in chunks
