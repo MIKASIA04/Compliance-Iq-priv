@@ -26,6 +26,7 @@ API = 'https://api.data.mendeley.com'
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / 'data' / 'raw'
 REPORTS = ROOT / 'results'
+MAX_ARCHIVE_BYTES = 2 * 1024 * 1024 * 1024
 
 def get_json(url: str) -> dict:
     req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'ComplianceIQ-ExternalValidation/1.0'})
@@ -53,13 +54,30 @@ def acquire(wait_seconds: int) -> Path:
     if archive_meta.get('status') != 'COMPLETED' or not archive_meta.get('url'):
         raise RuntimeError(f'Archive is not ready. Mendeley response: {archive_meta}')
     archive_path = RAW / f'mendeley_{DATASET_ID}_v{VERSION}.zip'
+    if archive_path.exists():
+        raise FileExistsError(f'Archive already exists; refusing to overwrite: {archive_path}')
+    if isinstance(archive_meta.get('size'), int) and archive_meta['size'] > MAX_ARCHIVE_BYTES:
+        raise RuntimeError('Mendeley archive exceeds the configured 2 GiB size limit.')
     request = urllib.request.Request(archive_meta['url'], headers={'User-Agent': 'ComplianceIQ-ExternalValidation/1.0'})
-    with urllib.request.urlopen(request, timeout=180) as response, archive_path.open('wb') as out:
-        while True:
-            block = response.read(1024 * 1024)
-            if not block:
-                break
-            out.write(block)
+    total = 0
+    try:
+        with urllib.request.urlopen(request, timeout=180) as response, archive_path.open('xb') as out:
+            content_length = response.headers.get('Content-Length')
+            if content_length and int(content_length) > MAX_ARCHIVE_BYTES:
+                raise RuntimeError('Mendeley archive exceeds the configured 2 GiB size limit.')
+            while True:
+                block = response.read(1024 * 1024)
+                if not block:
+                    break
+                total += len(block)
+                if total > MAX_ARCHIVE_BYTES:
+                    raise RuntimeError('Mendeley archive exceeded the configured 2 GiB size limit.')
+                out.write(block)
+        if isinstance(archive_meta.get('size'), int) and total != archive_meta['size']:
+            raise RuntimeError('Downloaded archive size does not match Mendeley metadata.')
+    except Exception:
+        archive_path.unlink(missing_ok=True)
+        raise
     actual_hash = sha256_file(archive_path)
     expected_hash = archive_meta.get('sha256_hash')
     if expected_hash and actual_hash.lower() != expected_hash.lower():
@@ -89,6 +107,9 @@ def safe_member_name(name: str) -> bool:
 def audit(archive_path: Path) -> dict:
     report = {'archive': str(archive_path), 'archive_sha256': sha256_file(archive_path), 'files': [], 'warnings': []}
     with zipfile.ZipFile(archive_path) as archive:
+        bad_member = archive.testzip()
+        if bad_member:
+            raise RuntimeError(f'ZIP CRC check failed for {bad_member}')
         for info in archive.infolist():
             if info.is_dir():
                 continue
