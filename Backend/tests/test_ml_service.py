@@ -76,7 +76,7 @@ class TestMLServiceHTTP(unittest.TestCase):
                 "kyc_verified": True,
             },
         )
-        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.status_code, 503)
 
 
 if __name__ == "__main__":
