@@ -29,3 +29,48 @@ def test_every_graph_relationship_references_known_nodes():
     node_ids = {item["id"] for item in REGULATIONS}
     assert all(source in node_ids and target in node_ids
                for source, _, target in RELATIONSHIPS)
+
+
+def test_vectorstore_rejects_ambiguous_source_without_regulation_id():
+    from ml.build_vectorstore import prepare_chunks
+
+    chunks = [{
+        "text": "Example KYC text",
+        "source": "Rbi Kyc Master Direction",
+        "section": "chunk_10",
+    }]
+    try:
+        prepare_chunks(chunks)
+    except ValueError as exc:
+        assert "ambiguous ID" in str(exc)
+    else:
+        raise AssertionError("Ambiguous RBI KYC source must not be assigned a guessed ID")
+
+
+def test_vectorstore_maps_only_exact_known_source_labels():
+    from ml.build_vectorstore import prepare_chunks
+
+    chunks = [{
+        "text": "Example KYC text",
+        "source": "Rbi Kyc 2025",
+        "section": "chunk_10",
+    }]
+    prepared = prepare_chunks(chunks)
+    assert prepared[0]["regulation_id"] == "rbi_kyc_2025"
+
+
+def test_vectorstore_rejects_ids_outside_canonical_registry():
+    from ml.build_vectorstore import prepare_chunks
+
+    chunks = [{
+        "text": "Example KYC text",
+        "source": "Rbi Kyc 2025",
+        "regulation_id": "rbi_kyc_unknown",
+        "section": "chunk_10",
+    }]
+    try:
+        prepare_chunks(chunks)
+    except ValueError as exc:
+        assert "not in canonical registry" in str(exc)
+    else:
+        raise AssertionError("Unknown regulation IDs must be rejected")
