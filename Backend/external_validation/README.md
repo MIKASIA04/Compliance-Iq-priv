@@ -11,12 +11,10 @@
 - **Published:** 27 November 2026
 - **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0)
 - **Data type:** Fully synthetic; India-centred banking ecosystem, not records from real Indian banks.
-- **Published transaction population:** 100,057 transactions from 2024-01-01 through 2024-12-31.
-- **Published fraud labels:** 3,557 (approximately 3.555%).
-- **Published fraud typologies:** ACCOUNT_TAKEOVER (1,050), HIGH_VELOCITY (702), SHARED_DEVICE_MULE (558), SMURFING (527), MERCHANT_FRAUD (368), CIRCULAR_TRANSFER (352).
-- **Related entity tables:** customers, bank accounts, devices, IP addresses, merchants, account-device links and account-IP links.
+- **Published population counts, fraud counts, typology counts and exact file inventory:** not yet independently verified from the versioned dataset metadata and downloaded archive. Do not quote any counts or schema until the source metadata and files are acquired and audited.
+- **Related entity tables and exact feature definitions:** pending verification from the dataset's data dictionary and files.
 
-These are publisher-reported characteristics. They must be checked against the downloaded files and their checksums before analysis. Do not describe the data as real bank transactions or claim operational representativeness.
+Do not describe the data as real bank transactions or claim operational representativeness. A previous working note mentioned population and label counts, but these are deliberately excluded from the protocol until checked against the primary source.
 
 ## Data isolation and preservation rules
 
@@ -82,4 +80,4 @@ Do not score records until the data dictionary and raw columns confirm these map
 
 ## Current status
 
-Protocol and source selection recorded. The external dataset archive and its actual file schema have **not yet been acquired or verified** in this repository. No external performance metrics have been produced. The existing internal dataset and frozen artifacts are out of scope and must remain unchanged.
+Protocol and candidate source selection recorded. The Mendeley API documentation confirms public-dataset metadata, file-listing, file-detail and ZIP-archive endpoints, but direct access to this specific record and its archive was not available through the current retrieval environment. The external dataset archive and its actual file schema have **not yet been acquired or verified** in this repository. No external performance metrics have been produced. Obtain the versioned metadata and archive via the dataset landing page or Mendeley Data API before proceeding. The existing internal dataset and frozen artifacts are out of scope and must remain unchanged.
