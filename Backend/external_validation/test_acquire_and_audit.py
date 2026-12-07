@@ -1,9 +1,23 @@
+import os
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 from pathlib import Path
 
 from . import acquire_and_audit as tool
+
+
+class TestMendeleyAuthentication(unittest.TestCase):
+    def test_api_headers_omit_authorization_without_token(self):
+        with patch.dict(os.environ, {}, clear=True):
+            headers = tool.api_headers()
+        self.assertNotIn("Authorization", headers)
+
+    def test_api_headers_use_bearer_token_from_environment(self):
+        with patch.dict(os.environ, {"MENDELEY_ACCESS_TOKEN": "ci-placeholder-token"}, clear=True):
+            headers = tool.api_headers()
+        self.assertEqual(headers["Authorization"], "Bearer ci-placeholder-token")
 
 
 class TestArchiveSafety(unittest.TestCase):
