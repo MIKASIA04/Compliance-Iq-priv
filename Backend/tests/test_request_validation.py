@@ -13,7 +13,16 @@ from app.main import (
     ChatbotRequest,
     CreateUserRequest,
     TransactionCheckRequest,
+    password_fits_bcrypt,
 )
+
+
+class TestPasswordBoundary(unittest.TestCase):
+    def test_accepts_password_at_bcrypt_byte_limit(self):
+        self.assertTrue(password_fits_bcrypt("a" * 72))
+
+    def test_rejects_password_over_bcrypt_byte_limit(self):
+        self.assertFalse(password_fits_bcrypt("é" * 37))
 
 
 class TestCreateUserRequest(unittest.TestCase):
