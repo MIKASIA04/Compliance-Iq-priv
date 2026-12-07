@@ -460,8 +460,8 @@ def login(
 
     Try it in /docs:
         POST /auth/login
-        Body: {"email": "admin@complianceiq.com", "password": "Admin@1234"}
-        Response: {"access_token": "eyJ...", "role": "admin", ...}
+        Use OAuth2 form fields: username=<provisioned email>, password=<password>.
+        Demo users exist only when explicitly provisioned with CREATE_DEMO_USERS=true.
     """
     ip = req.client.host
 
@@ -605,15 +605,43 @@ def check_transaction(
         result = analyze_transaction(tx_data)
         if not isinstance(result, dict):
             raise RuntimeError("ML pipeline returned an invalid response.")
-        if not {"risk_level", "ml_probability", "flagged"}.issubset(result):
+        required_fields = {
+            "risk_level",
+            "ml_probability",
+            "flagged",
+            "rule_violations",
+            "shap_explanation",
+            "summary",
+        }
+        if not required_fields.issubset(result):
             raise RuntimeError("ML pipeline response is missing required fields.")
         if result["risk_level"] not in {"HIGH", "MEDIUM", "LOW"}:
             raise RuntimeError("ML pipeline returned an unsupported risk level.")
         probability = result["ml_probability"]
-        if isinstance(probability, bool) or not isinstance(probability, (int, float)) or not 0 <= probability <= 1:
+        if (
+            isinstance(probability, bool)
+            or not isinstance(probability, (int, float))
+            or not 0 <= probability <= 1
+        ):
             raise RuntimeError("ML pipeline returned an invalid risk probability.")
         if not isinstance(result["flagged"], bool):
             raise RuntimeError("ML pipeline returned an invalid flagged value.")
+        if not isinstance(result["rule_violations"], list) or not all(
+            isinstance(item, dict) for item in result["rule_violations"]
+        ):
+            raise RuntimeError("ML pipeline returned invalid rule findings.")
+        if not isinstance(result["shap_explanation"], list) or not all(
+            isinstance(item, dict) for item in result["shap_explanation"]
+        ):
+            raise RuntimeError("ML pipeline returned invalid SHAP explanations.")
+        if not isinstance(result["summary"], str):
+            raise RuntimeError("ML pipeline returned an invalid summary.")
+        expected_flagged = (
+            result["risk_level"] in {"HIGH", "MEDIUM"}
+            or bool(result["rule_violations"])
+        )
+        if result["flagged"] != expected_flagged:
+            raise RuntimeError("ML pipeline returned an inconsistent flagged value.")
     except Exception as exc:
         db.rollback()
         logger.exception("Transaction inference failed; transaction was rolled back")
@@ -816,7 +844,7 @@ def resolve_alert(
     Also writes to the audit log.
 
     Try it in /docs:
-        First log in as officer@complianceiq.com / Officer@1234
+        First log in using a provisioned officer or administrator account.
         Then: PUT /alerts/{alert_id}/resolve
         Body: {"notes": "Verified with customer. Legitimate payment."}
     """
@@ -905,9 +933,9 @@ def create_user(
     Create a new user account. ONLY admins can do this.
 
     Try it in /docs:
-        Log in as admin@complianceiq.com
+        Log in using a provisioned administrator account.
         POST /users
-        Body: {"email": "john@company.com", "password": "Pass@1234", "role": "analyst"}
+        Body: {"email": "john@company.com", "password": "<unique password, 12+ chars>", "role": "analyst"}
     """
     if db.query(User).filter(User.email == body.email).first():
         raise HTTPException(status_code=400, detail="Email already exists.")
