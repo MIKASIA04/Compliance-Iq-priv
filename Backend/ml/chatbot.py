@@ -597,8 +597,13 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
                 old_id for new_id, relation, old_id in RELATIONSHIPS
                 if relation == "SUPERSEDES" and new_id == target_id
             ]
+            successor_ids = [
+                new_id for new_id, relation, old_id in RELATIONSHIPS
+                if relation == "SUPERSEDES" and old_id == target_id
+            ]
             historical_ids = list(dict.fromkeys(
-                predecessor_ids + ([original_id] if original_id != target_id else [])
+                predecessor_ids + successor_ids
+                + ([original_id] if original_id != target_id else [])
             ))
             for historical_id in historical_ids:
                 old_docs, old_metas = _get_current_regulation_chunks(
