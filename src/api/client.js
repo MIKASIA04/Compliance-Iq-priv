@@ -505,16 +505,21 @@ export async function getAuditLogs({ limit = 100, action = "" } = {}) {
   }
 }
 
-export async function askChatbot(question, { useGraph = true } = {}) {
+export async function askChatbot(question, {
+  useGraph = true,
+  asOf = "",
+  institution = "",
+  compareVersions = false,
+} = {}) {
   const normalizedQuestion = String(question || "").trim();
-  if (!normalizedQuestion) {
-    throw new Error("Enter a compliance question before submitting.");
-  }
-
+  if (!normalizedQuestion) throw new Error("Enter a compliance question before submitting.");
   try {
     const response = await API.post("/chatbot/ask", {
       question: normalizedQuestion,
       use_graph: Boolean(useGraph),
+      ...(asOf ? { as_of: asOf } : {}),
+      ...(institution ? { institution } : {}),
+      compare_versions: Boolean(compareVersions),
     });
     const data = response.data || {};
     return {
@@ -528,16 +533,12 @@ export async function askChatbot(question, { useGraph = true } = {}) {
       demo: Boolean(data.demo),
     };
   } catch (error) {
-    // Preserve real API errors; only use the explicit offline demo fallback.
     if (error.response || !isDemoMode()) throw error;
     return {
       question: normalizedQuestion,
       answer: "The compliance assistant is in demo mode because the backend is unavailable. No regulation-backed answer has been generated or verified.",
-      sources: [],
-      citations: [],
-      retrieval_mode: "demo",
-      found_in_regulations: false,
-      demo: true,
+      sources: [], citations: [], retrieval_mode: "demo",
+      found_in_regulations: false, demo: true,
     };
   }
 }
