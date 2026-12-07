@@ -28,6 +28,37 @@ class TestMLServiceHTTP(unittest.TestCase):
             "summary": "No risk indicators.",
         }
 
+    def test_predict_rejects_invalid_transaction_payload(self):
+        response = self.client.post(
+            "/predict",
+            json={
+                "sender_account": "   ",
+                "receiver_account": "ACC002",
+                "amount": 0,
+                "transaction_type": "unknown",
+                "hour_of_day": 24,
+                "tx_count_7d": -1,
+                "kyc_verified": True,
+            },
+        )
+        self.assertEqual(response.status_code, 422)
+
+    def test_predict_rejects_unexpected_request_fields(self):
+        response = self.client.post(
+            "/predict",
+            json={
+                "sender_account": "ACC001",
+                "receiver_account": "ACC002",
+                "amount": 1000,
+                "transaction_type": "transfer",
+                "hour_of_day": 12,
+                "tx_count_7d": 1,
+                "kyc_verified": True,
+                "risk_override": "LOW",
+            },
+        )
+        self.assertEqual(response.status_code, 422)
+
     @patch("ml_service.model_loader.analyze_transaction", return_value={
         "risk_level": "INVALID",
         "ml_probability": 0.12,
