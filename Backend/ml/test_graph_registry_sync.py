@@ -74,3 +74,15 @@ def test_vectorstore_rejects_ids_outside_canonical_registry():
         assert "not in canonical registry" in str(exc)
     else:
         raise AssertionError("Unknown regulation IDs must be rejected")
+
+
+def test_vectorstore_maps_uploaded_rbi_master_direction_to_2016():
+    from ml.build_vectorstore import prepare_chunks
+
+    chunks = [{
+        "text": "RBI Master Direction - KYC text amended through August 2025",
+        "source": "Rbi Kyc Master Direction",
+        "section": "chunk_69",
+    }]
+    prepared = prepare_chunks(chunks)
+    assert prepared[0]["regulation_id"] == "rbi_kyc_2016"
