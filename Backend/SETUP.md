@@ -37,6 +37,7 @@ DEMO_ADMIN_PASSWORD=choose-a-unique-password-12-chars-min
 DEMO_OFFICER_PASSWORD=choose-another-unique-password
 DEMO_ANALYST_PASSWORD=choose-a-third-unique-password
 GROQ_API_KEY=your-groq-key-here
+CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 NEO4J_URI=your-existing-neo4j-uri
 NEO4J_USERNAME=your-existing-neo4j-username
 NEO4J_PASSWORD=your-existing-neo4j-password
@@ -44,6 +45,7 @@ NEO4J_PASSWORD=your-existing-neo4j-password
 - `SECRET_KEY`: use a cryptographically random secret of at least 32 UTF-8 bytes; never commit it. Set `ENVIRONMENT=production` in production; startup rejects a missing, placeholder, or shorter production secret.
 - Demo accounts are **not created automatically**. For a disposable local demo only, set `CREATE_DEMO_USERS=true` and provide three unique `DEMO_*_PASSWORD` values of at least 12 characters. Turn this off after initial setup. For real deployments, provision the first administrator through a controlled one-time process.
 - `GROQ_API_KEY`: get a key at https://console.groq.com/ → API Keys. It is used to generate a concise answer from retrieved regulation excerpts. Without it, the chatbot returns the retrieved regulation text instead of a generated answer.
+- `CORS_ORIGINS`: comma-separated exact browser origins allowed to call the API, with no trailing paths (for example, `https://your-frontend.example`). Set this to the deployed frontend origin(s) in production. Do not use wildcard origins when credentials are enabled.
 - `NEO4J_*`: used when the chatbot attempts graph-based regulation-version resolution. If these values are absent or Neo4j is unreachable, the chatbot falls back to the original retrieved regulation. Do not rebuild or modify the existing graph as part of backend validation.
 
 ## 6. Create the database
@@ -85,12 +87,17 @@ uvicorn ml_service.main:app --port 8001 --reload
 ```
 Runs on http://localhost:8001 — docs at http://localhost:8001/docs
 
-## 12. Run the isolated request-validation tests
+## 12. Run the isolated backend tests
 From `Backend/`, with the virtual environment active:
 ```
 python -m unittest discover -s tests -v
 ```
-These tests validate request schemas only. They do not start the API, connect to Neo4j, use IFCB-10K, or load/retrain model artifacts.
+For a lightweight test-only environment, install `requirements-test.txt` instead of the full ML/runtime stack:
+```
+pip install -r requirements-test.txt
+python -m unittest discover -s tests -v
+```
+The test suite uses disposable in-memory SQLite databases and mocked inference. It does not start production services, connect to Neo4j, access IFCB-10K, or load/retrain/modify the frozen model artifacts. GitHub Actions runs this same isolated suite on pushes and pull requests.
 
 ## 13. Run the live API integration script (separate, optional)
 `test_everything.py` exercises a running API and creates test users/transactions/alerts. Run it only against a disposable local database, never production. Start the API first, then configure `TEST_ADMIN_PASSWORD`, `TEST_OFFICER_PASSWORD`, and `TEST_ANALYST_PASSWORD` in the environment to match the opt-in demo users before running:
