@@ -46,7 +46,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
+import re
 from sqlalchemy.orm import Session
 import logging
 from app.ml_client import call_ml_pipeline
@@ -216,7 +217,6 @@ def write_audit_log(
         ip_address=ip,
     )
     db.add(log)
-    db.commit()
 
 
 # â”€â”€ REQUEST / RESPONSE SCHEMAS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -236,25 +236,48 @@ class LoginResponse(BaseModel):
     role: str
 
 class CreateUserRequest(BaseModel):
-    email: str
-    password: str
-    role: str = "analyst"   # default to lowest privilege
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=12, max_length=72)
+    role: str = "analyst"
+
+    @field_validator("email")
+    @classmethod
+    def validate_email(cls, value: str) -> str:
+        value = value.strip().lower()
+        if not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", value):
+            raise ValueError("A valid email address is required.")
+        return value
+
+    @field_validator("role")
+    @classmethod
+    def validate_role(cls, value: str) -> str:
+        if value not in {"analyst", "officer", "admin"}:
+            raise ValueError("Role must be analyst, officer, or admin.")
+        return value
 
 class AlertResolveRequest(BaseModel):
-    notes: str = ""   # officer can add optional notes
+    notes: str = Field(default="", max_length=2000)
 
 class TransactionCheckRequest(BaseModel):
     """What you send when submitting a transaction for checking."""
-    sender_account: str
-    receiver_account: str
-    amount: float
-    transaction_type: str = "transfer"
-    hour_of_day: int = 12       # default noon if not provided
-    tx_count_7d: int = 1        # default 1 transaction this week
+    sender_account: str = Field(min_length=1, max_length=128)
+    receiver_account: str = Field(min_length=1, max_length=128)
+    amount: float = Field(gt=0, le=1_000_000_000_000, allow_inf_nan=False)
+    transaction_type: str = Field(default="transfer", pattern="^(transfer|payment|withdrawal|deposit)$")
+    hour_of_day: int = Field(default=12, ge=0, le=23)
+    tx_count_7d: int = Field(default=1, ge=0, le=100_000)
     kyc_verified: bool = True
 
+    @field_validator("sender_account", "receiver_account")
+    @classmethod
+    def validate_account_identifiers(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Account identifier cannot be blank.")
+        return value
+
 class ChatbotRequest(BaseModel):
-    question: str
+    question: str = Field(min_length=3, max_length=4000)
 
 
 # â”€â”€ APP STARTUP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -269,34 +292,28 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     logger.info("  Database tables ready.")
 
-    # Create default users if none exist yet.
-    # This means on your very first run, you can immediately log in
-    # without manually creating users in the database.
+    # Demo accounts are opt-in and must never be created implicitly.
     db = next(get_db())
     try:
-        if not db.query(User).filter(User.email == "admin@complianceiq.com").first():
-            db.add(User(
-                email="admin@complianceiq.com",
-                hashed_password=hash_password("Admin@1234"),
-                role="admin",
-            ))
-            db.add(User(
-                email="officer@complianceiq.com",
-                hashed_password=hash_password("Officer@1234"),
-                role="officer",
-            ))
-            db.add(User(
-                email="analyst@complianceiq.com",
-                hashed_password=hash_password("Analyst@1234"),
-                role="analyst",
-            ))
+        if os.getenv("CREATE_DEMO_USERS", "false").lower() == "true":
+            demo_users = [
+                ("admin@complianceiq.com", "admin"),
+                ("officer@complianceiq.com", "officer"),
+                ("analyst@complianceiq.com", "analyst"),
+            ]
+            for email, role in demo_users:
+                if not db.query(User).filter(User.email == email).first():
+                    password = os.getenv(f"DEMO_{role.upper()}_PASSWORD")
+                    if not password or len(password) < 12:
+                        raise RuntimeError(
+                            f"Set DEMO_{role.upper()}_PASSWORD (at least 12 characters) "
+                            "when CREATE_DEMO_USERS=true."
+                        )
+                    db.add(User(email=email, hashed_password=hash_password(password), role=role))
             db.commit()
-            logger.info("  Default users created:")
-            logger.info("    admin@complianceiq.com   / Admin@1234")
-            logger.info("    officer@complianceiq.com / Officer@1234")
-            logger.info("    analyst@complianceiq.com / Analyst@1234")
+            logger.warning("Opt-in demo users configured; disable CREATE_DEMO_USERS after setup.")
         else:
-            logger.info("  Users already exist â€” skipping.")
+            logger.info("Demo account creation disabled.")
     finally:
         db.close()
 
@@ -450,18 +467,17 @@ def login(
                 status_code=429,
                 detail="Account locked for 15 minutes after 5 failed attempts.",
             )
-        db.commit()
         write_audit_log(db, "login_failed", f"Failed attempt {user.failed_login_count}/5", user_id=user.id, ip=ip)
+        db.commit()
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 
     # Step 5: Login successful!
     user.failed_login_count = 0
     user.locked_until = None
     user.last_login_at = datetime.utcnow()
-    db.commit()
-
     token = create_access_token(user.id, user.email, user.role)
     write_audit_log(db, "login_success", f"Successful login from {ip}", user_id=user.id, ip=ip)
+    db.commit()
 
     return LoginResponse(
         access_token=token,
@@ -741,14 +757,13 @@ def resolve_alert(
     alert.resolved_by = current_user.id
     alert.resolved_at = datetime.utcnow()
     alert.resolution_notes = body.notes
-    db.commit()
-
     write_audit_log(
         db,
         action="alert_resolved",
         detail=f"Alert {alert_id} resolved by {current_user.email}. Notes: {body.notes}",
         user_id=current_user.id,
     )
+    db.commit()
 
     return {"message": "Alert resolved.", "alert_id": alert_id}
 
@@ -765,9 +780,11 @@ def escalate_alert(
     if not alert:
         raise HTTPException(status_code=404, detail="Alert not found.")
 
+    if alert.status != "open":
+        raise HTTPException(status_code=400, detail="Only open alerts can be escalated.")
     alert.status = "escalated"
-    db.commit()
     write_audit_log(db, "alert_escalated", f"Alert {alert_id} escalated", user_id=current_user.id)
+    db.commit()
     return {"message": "Alert escalated.", "alert_id": alert_id}
 
 
@@ -830,14 +847,13 @@ def create_user(
         role=body.role,
     )
     db.add(new_user)
-    db.commit()
-    db.refresh(new_user)
-
     write_audit_log(
         db, "user_created",
         f"User {body.email} created with role {body.role}",
         user_id=current_user.id,
     )
+    db.commit()
+    db.refresh(new_user)
 
     return {
         "message": "User created.",
@@ -883,9 +899,11 @@ def deactivate_user(
     if not user:
         raise HTTPException(status_code=404, detail="User not found.")
 
+    if not user.is_active:
+        raise HTTPException(status_code=400, detail="User is already deactivated.")
     user.is_active = False
-    db.commit()
     write_audit_log(db, "user_deactivated", f"User {user.email} deactivated", user_id=current_user.id)
+    db.commit()
     return {"message": f"User {user.email} deactivated."}
 
 
