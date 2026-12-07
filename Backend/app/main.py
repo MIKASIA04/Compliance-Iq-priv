@@ -251,6 +251,7 @@ class TransactionCheckRequest(BaseModel):
 
 class ChatbotRequest(BaseModel):
     question: str
+    use_graph: bool = True
 
 
 # â”€â”€ APP STARTUP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -902,7 +903,19 @@ def chatbot_ask(
     db: Session = Depends(get_db),
 ):
     from ml.chatbot import answer_question
-    result = answer_question(body.question)
+    question = body.question.strip()
+    if not question:
+        raise HTTPException(status_code=422, detail="Question cannot be empty.")
+
+    result = answer_question(question, use_graph=body.use_graph)
+    # Keep a stable response contract for the React client while preserving
+    # the detailed citation metadata returned by the retrieval layer.
+    result.setdefault("question", question)
+    result.setdefault("answer", "No answer was returned by the regulation assistant.")
+    result.setdefault("sources", [])
+    result.setdefault("citations", [])
+    result.setdefault("retrieval_mode", "graph_rag" if body.use_graph else "flat_rag")
+    result.setdefault("found_in_regulations", False)
     return result
 
 
