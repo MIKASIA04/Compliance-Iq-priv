@@ -528,7 +528,7 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
 
         try:
             target_id = applicable_version(original_id, requested_date)
-            status = status_as_of(original_id, requested_date)
+            status = status_as_of(target_id, requested_date)
         except (KeyError, ValueError):
             target_id, status = None, None
 
@@ -560,29 +560,36 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             continue
 
         reg = REGISTRY_BY_ID[target_id]
-        current_docs, current_metas = [], []
         if target_id not in processed:
             current_docs, current_metas = _get_current_regulation_chunks(
                 collection, target_id, question, TOP_K
             )
-            # Historical retrieval uses the exact original regulation ID.
-            if compare_versions and original_id != target_id:
-                old_docs, old_metas = _get_current_regulation_chunks(
-                    collection, original_id, question, TOP_K
+            valid_pairs = [
+                (doc, meta) for doc, meta in zip(current_docs, current_metas)
+                if meta.get("regulation_id") == target_id
+            ]
+            processed[target_id] = (
+                [doc for doc, _ in valid_pairs],
+                [meta for _, meta in valid_pairs],
+            )
+            for current_doc, current_meta in valid_pairs:
+                graph_context_parts.append(
+                    f"[APPLICABLE REGULATION: {reg.name} | {target_id} | as of {requested_date.isoformat()}]\n"
+                    f"[{current_meta.get('source', source)} — {current_meta.get('section', section)}]\n"
+                    f"{current_doc}"
                 )
-                for old_doc, old_meta in zip(old_docs, old_metas):
-                    historical_context_parts.append(
-                        f"[HISTORICAL: {original_id} | {old_meta.get('section', '')}]\n{old_doc}"
-                    )
+        current_docs, current_metas = processed[target_id]
 
-            if current_docs:
-                for current_doc, current_meta in zip(current_docs, current_metas):
-                    graph_context_parts.append(
-                        f"[APPLICABLE REGULATION: {reg.name} | {target_id} | as of {requested_date.isoformat()}]\n"
-                        f"[{current_meta.get('source', source)} — {current_meta.get('section', section)}]\n"
-                        f"{current_doc}"
-                    )
-                processed.add(target_id)
+        # Historical text is returned as comparison material only; it is
+        # never mixed into the context used to generate the current-law answer.
+        if compare_versions and original_id != target_id:
+            old_docs, old_metas = _get_current_regulation_chunks(
+                collection, original_id, question, TOP_K
+            )
+            for old_doc, old_meta in zip(old_docs, old_metas):
+                historical_context_parts.append(
+                    f"[HISTORICAL — NOT CURRENT AUTHORITY: {original_id} | {old_meta.get('section', '')}]\n{old_doc}"
+                )
 
         citations.append({
             "source": source,
@@ -634,6 +641,7 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
         "institution": institution,
         "version_comparison_included": bool(compare_versions and historical_context_parts),
         "historical_context_count": len(historical_context_parts),
+        "historical_comparison": historical_context_parts,
         "citation_support": support,
     }
 
