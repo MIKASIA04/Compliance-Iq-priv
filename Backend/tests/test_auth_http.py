@@ -148,6 +148,35 @@ class TestAuthHTTP(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 403)
 
+    def test_cors_allows_configured_frontend_origin(self):
+        response = self.client.options(
+            "/auth/me",
+            headers={
+                "Origin": "http://localhost:5173",
+                "Access-Control-Request-Method": "GET",
+                "Access-Control-Request-Headers": "authorization",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.headers.get("access-control-allow-origin"),
+            "http://localhost:5173",
+        )
+
+    def test_cors_does_not_reflect_unconfigured_origin(self):
+        response = self.client.options(
+            "/auth/me",
+            headers={
+                "Origin": "https://attacker.invalid",
+                "Access-Control-Request-Method": "GET",
+                "Access-Control-Request-Headers": "authorization",
+            },
+        )
+        self.assertNotEqual(
+            response.headers.get("access-control-allow-origin"),
+            "https://attacker.invalid",
+        )
+
     def test_expired_jwt_is_rejected(self):
         from app.main import ALGORITHM, SECRET_KEY
         from jose import jwt
