@@ -572,14 +572,14 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
                 )
                 for old_doc, old_meta in zip(old_docs, old_metas):
                     historical_context_parts.append(
-                        f"[HISTORICAL: {original_id} | {old_meta.get('section', '')}]\\n{old_doc}"
+                        f"[HISTORICAL: {original_id} | {old_meta.get('section', '')}]\n{old_doc}"
                     )
 
             if current_docs:
                 for current_doc, current_meta in zip(current_docs, current_metas):
                     graph_context_parts.append(
-                        f"[APPLICABLE REGULATION: {reg.name} | {target_id} | as of {requested_date.isoformat()}]\\n"
-                        f"[{current_meta.get('source', source)} — {current_meta.get('section', section)}]\\n"
+                        f"[APPLICABLE REGULATION: {reg.name} | {target_id} | as of {requested_date.isoformat()}]\n"
+                        f"[{current_meta.get('source', source)} — {current_meta.get('section', section)}]\n"
                         f"{current_doc}"
                     )
                 processed.add(target_id)
@@ -615,10 +615,10 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             "institution": institution,
         }
 
-    context_text = "\\n\\n".join(graph_context_parts)
+    context_text = "\n\n".join(graph_context_parts)
     if compare_versions and historical_context_parts:
-        context_text += "\\n\\nCOMPARISON — HISTORICAL TEXT (not used as current authority):\\n"
-        context_text += "\\n\\n".join(historical_context_parts)
+        context_text += "\n\nCOMPARISON — HISTORICAL TEXT (not used as current authority):\n"
+        context_text += "\n\n".join(historical_context_parts)
     answer = _call_groq(question, context_text)
     support = validate_answer_support(answer, context_text)
 
