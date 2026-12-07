@@ -605,9 +605,13 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
                 for old_doc, old_meta in zip(old_docs, old_metas):
                     if old_meta.get("regulation_id") != historical_id:
                         continue
-                    historical_context_parts.append(
-                        f"[HISTORICAL — NOT CURRENT AUTHORITY: {historical_id} | {old_meta.get('section', '')}]\n{old_doc}"
-                    )
+                    historical_context_parts.append({
+                        "regulation_id": historical_id,
+                        "section": old_meta.get("section", ""),
+                        "source": old_meta.get("source", ""),
+                        "text": old_doc,
+                        "label": "historical_not_current_authority",
+                    })
 
         citations.append({
             "source": source,
