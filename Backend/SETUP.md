@@ -71,12 +71,8 @@ python ml/build_vectorstore.py
 ```
 The first command works with zero setup (uses built-in demo regulation chunks if no PDFs are added to `data/regulations/`). The second downloads a small (~90MB) embedding model on first run — one-time, automatic, free.
 
-## 10. (Optional) Build the knowledge graph
-Requires Neo4j credentials in `.env` from step 5.
-```
-python ml/build_graph.py
-```
-**Note:** if this fails with an SSL certificate error, run `python -m pip install pip-system-certs` first, then retry. This is a known issue on networks/laptops that intercept HTTPS traffic (common on some college networks or laptops with certain security software).
+## 10. Existing Neo4j knowledge graph
+The backend's regulation chatbot can optionally use the already-configured Neo4j graph. This backend-hardening work does not create, rebuild, migrate, or modify Neo4j data. Do not run `ml/build_graph.py` as part of this validation. Use the existing Neo4j instance and credentials only if graph retrieval is being tested.
 
 ## 11. Run the servers
 
@@ -93,12 +89,19 @@ uvicorn ml_service.main:app --port 8001 --reload
 ```
 Runs on http://localhost:8001 — docs at http://localhost:8001/docs
 
-## 12. Verify everything works
-With the main API running (step 11), in another terminal:
+## 12. Run the isolated request-validation tests
+From `Backend/`, with the virtual environment active:
+```
+python -m unittest discover -s tests -v
+```
+These tests validate request schemas only. They do not start the API, connect to Neo4j, use IFCB-10K, or load/retrain model artifacts.
+
+## 13. Run the live API integration script (separate, optional)
+`test_everything.py` exercises a running API and creates test users/transactions/alerts. Run it only against a disposable local database, never production. Start the API first, then configure `TEST_ADMIN_PASSWORD`, `TEST_OFFICER_PASSWORD`, and `TEST_ANALYST_PASSWORD` in the environment to match the opt-in demo users before running:
 ```
 python test_everything.py
 ```
-Should print `ALL 20 TESTS PASSED ✓`. If anything fails, check that steps 6-8 completed without errors first.
+Do not treat this script as an isolated unit-test suite. Review its expected responses against the current API before relying on its summary.
 
 ## Common errors and fixes
 
