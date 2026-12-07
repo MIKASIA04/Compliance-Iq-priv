@@ -567,7 +567,15 @@ def check_transaction(
     )
 
     db.add(tx)
-    db.flush()
+    try:
+        db.flush()
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Transaction could not be persisted before scoring")
+        raise HTTPException(
+            status_code=503,
+            detail="Transaction could not be accepted because the database is unavailable.",
+        ) from exc
 
     # â”€â”€ PREPARE DATA FOR ML PIPELINE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     tx_data = {
@@ -642,10 +650,17 @@ def check_transaction(
         db.add(alert)
 
     # â”€â”€ SAVE CHANGES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    db.commit()
-
-    if alert:
-        db.refresh(alert)
+    try:
+        db.commit()
+        if alert:
+            db.refresh(alert)
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Transaction result could not be committed")
+        raise HTTPException(
+            status_code=503,
+            detail="Transaction result could not be saved. Please retry safely.",
+        ) from exc
     logger.info(
     "Transaction %s completed | Flagged=%s",
     tx.id,
