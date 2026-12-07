@@ -22,7 +22,7 @@ jobs:
       - name: Compile backend Python modules
         run: python -m compileall -q ml app
       - name: Run offline temporal and citation tests
-        run: python -m pytest -q ml/test_temporal_registry.py
+        run: python -m pytest -q ml/test_temporal_registry.py ml/test_graph_registry_sync.py
 
   frontend-build:
     runs-on: ubuntu-latest
