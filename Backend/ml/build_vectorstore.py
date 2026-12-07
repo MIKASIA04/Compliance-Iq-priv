@@ -86,13 +86,14 @@ def main():
     ]
 
     if missing_ids:
-        print("\nWARNING: Some chunks have no regulation_id.")
-        print("Sources without IDs:")
-        for source in sorted(set(missing_ids)):
-            print(f"  - {source}")
+        missing_sources = sorted(set(missing_ids))
+        raise ValueError(
+            "Vector-store build stopped: chunks are missing unambiguous regulation_id "
+            f"metadata for sources {missing_sources}. Re-run ml/extract_regulations.py "
+            "from the six source PDFs before rebuilding ChromaDB."
+        )
 
-    else:
-        print("All chunks mapped to Neo4j regulation IDs ✓")
+    print("All chunks mapped to stable regulation IDs ✓")
 
     # Embed in batches
     batch_size = 50
