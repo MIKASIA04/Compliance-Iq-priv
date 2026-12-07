@@ -18,12 +18,7 @@ async def call_ml_pipeline(transaction_data: dict) -> dict:
             response.raise_for_status()
             return response.json()
 
-    except Exception as e:
-        return {
-            "risk_level": "UNKNOWN",
-            "ml_probability": 0.0,
-            "rule_violations": [],
-            "shap_explanation": [],
-            "summary": f"ML Service unavailable: {str(e)}",
-            "flagged": False,
-        }
+    except httpx.HTTPError as exc:
+        raise RuntimeError("ML service request failed; transaction was not scored.") from exc
+    except ValueError as exc:
+        raise RuntimeError("ML service returned invalid JSON; transaction was not scored.") from exc
