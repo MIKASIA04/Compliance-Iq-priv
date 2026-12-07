@@ -51,6 +51,13 @@ class TestCreateUserRequest(unittest.TestCase):
         with self.assertRaises(ValidationError):
             CreateUserRequest(email="user@example.com", password="é" * 37)
 
+    def test_accepts_password_at_bcrypt_utf8_byte_limit(self):
+        request = CreateUserRequest(
+            email="user@example.com",
+            password="é" * 36,
+        )
+        self.assertEqual(len(request.password.encode("utf-8")), 72)
+
 
 class TestTransactionCheckRequest(unittest.TestCase):
     def valid_payload(self):
