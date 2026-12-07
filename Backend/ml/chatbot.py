@@ -10,7 +10,7 @@
 #   4. Detect superseded -> current regulation relationships
 #   5. Retrieve CURRENT regulation text from ChromaDB
 #   6. Build grounded context using current regulation text
-#   7. Generate answer using Groq
+#   7. Generate answer using Gemini
 #   8. Return detailed citations and retrieval metadata
 #
 # Supports:
@@ -38,7 +38,7 @@ COLLECTION_NAME = "regulations"
 
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 
-GROQ_MODEL = "openai/gpt-oss-120b"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 TOP_K = 3
 
@@ -290,10 +290,10 @@ def _get_current_regulation_chunks(
 
 
 # ============================================================
-# GROQ
+# GEMINI
 # ============================================================
 
-def _call_groq(question, context_text):
+def _call_gemini(question, context_text):
     """
     Generate a grounded answer using only supplied regulation
     context.
@@ -301,11 +301,11 @@ def _call_groq(question, context_text):
 
     import requests
 
-    api_key = os.getenv("GROQ_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
         return (
-            "GROQ_API_KEY is not set in .env — cannot generate "
+            "GEMINI_API_KEY is not set in .env — cannot generate "
             "an AI answer. Here is the relevant regulation text "
             "found instead:\n\n" + context_text
         )
@@ -337,31 +337,43 @@ Answer in 2-4 sentences with inline source citations.
 
     try:
         response = requests.post(
-            "https://api.groq.com/openai/v1/chat/completions",
+            f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
             headers={
-                "Authorization": f"Bearer {api_key}"
+                "x-goog-api-key": api_key,
+                "Content-Type": "application/json",
             },
             json={
-                "model": GROQ_MODEL,
-                "messages": [
+                "contents": [
                     {
                         "role": "user",
-                        "content": prompt
+                        "parts": [{"text": prompt}],
                     }
                 ],
-                "max_tokens": 400,
-                "temperature": 0.2,
+                "generationConfig": {
+                    "maxOutputTokens": 400,
+                    "temperature": 0.2,
+                },
             },
-            timeout=30,
+            timeout=45,
         )
 
         response.raise_for_status()
-
-        return response.json()["choices"][0]["message"]["content"]
+        payload = response.json()
+        parts = (
+            payload.get("candidates", [{}])[0]
+            .get("content", {})
+            .get("parts", [])
+        )
+        answer = "\n".join(
+            part["text"] for part in parts if part.get("text")
+        ).strip()
+        if not answer:
+            raise ValueError("Gemini returned no text candidate.")
+        return answer
 
     except Exception as e:
         return (
-            f"AI generation unavailable ({e}). "
+            f"Gemini generation unavailable ({e}). "
             "Relevant regulation text:\n\n"
             + context_text
         )
@@ -486,7 +498,7 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
 
         context_text = "\n\n".join(context_parts)
 
-        answer = _call_groq(question, context_text)
+        answer = _call_gemini(question, context_text)
         from ml.citation_validation import validate_answer_support
         evidence_by_citation = {f"{meta.get('source', 'Unknown')} — {meta.get('section', '')}".strip(): doc for doc, meta in zip(documents, metadatas)}
         support = validate_answer_support(answer, context_text, evidence_by_citation=evidence_by_citation)
@@ -701,8 +713,8 @@ if __name__ == "__main__":
     )
 
     print(
-        "GROQ_API_KEY    :",
-        "SET ✓" if os.getenv("GROQ_API_KEY")
+        "GEMINI_API_KEY  :",
+        "SET ✓" if os.getenv("GEMINI_API_KEY")
         else "NOT SET ✗"
     )
 
