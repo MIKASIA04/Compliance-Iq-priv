@@ -22,6 +22,7 @@
 # ============================================================
 
 import os
+from datetime import date
 
 from dotenv import load_dotenv
 
@@ -370,7 +371,7 @@ Answer in 2-4 sentences with inline source citations.
 # MAIN QUESTION ANSWER FUNCTION
 # ============================================================
 
-def answer_question(question, use_graph=True):
+def answer_question(question, use_graph=True, as_of=None, institution=None, compare_versions=False):
     """
     Answer a compliance question.
 
@@ -498,177 +499,136 @@ def answer_question(question, use_graph=True):
         }
 
     # --------------------------------------------------------
-    # GRAPHRAG
+    # DATE-AWARE REGISTRY RAG
     # --------------------------------------------------------
+    from ml.regulation_registry import (
+        REGISTRY_BY_ID, applicable_version, status_as_of,
+        institution_applies,
+    )
+    from ml.citation_validation import validate_answer_support
 
+    requested_date = date.fromisoformat(as_of) if isinstance(as_of, str) else (as_of or date.today())
     graph_context_parts = []
+    historical_context_parts = []
     sources = []
     citations = []
+    processed = set()
 
-    processed_regulations = set()
-
-    for original_doc, original_meta in zip(
-        documents,
-        metadatas
-    ):
-
-        source = original_meta.get(
-            "source",
-            "Unknown"
-        )
-
-        section = original_meta.get(
-            "section",
-            ""
-        )
-
-        original_regulation_id = original_meta.get(
-            "regulation_id",
-            ""
-        )
-
-        # ----------------------------------------------------
-        # STEP 2 — Resolve regulation through Neo4j
-        # ----------------------------------------------------
-
-        current_regulation_id, version_resolved = _resolve_current_version(
-            original_regulation_id
-        )
-        if not version_resolved:
+    for original_doc, original_meta in zip(documents, metadatas):
+        source = original_meta.get("source", "Unknown")
+        section = original_meta.get("section", "")
+        original_id = original_meta.get("regulation_id", "")
+        if original_id not in REGISTRY_BY_ID:
             citations.append({
-                "source": source,
-                "section": section,
-                "original_regulation_id": original_regulation_id,
-                "current_regulation_id": None,
-                "current_regulation_name": "",
-                "current_year": "",
-                "status": "unverified",
-                "retrieval_mode": "graph_rag",
+                "source": source, "section": section,
+                "original_regulation_id": original_id,
+                "status": "unknown_regulation_id",
             })
             continue
 
-        current_details = _get_regulation_details(current_regulation_id)
+        try:
+            target_id = applicable_version(original_id, requested_date)
+            status = status_as_of(original_id, requested_date)
+        except (KeyError, ValueError):
+            target_id, status = None, None
 
-        # ----------------------------------------------------
-        # STEP 3 — Retrieve CURRENT regulation text
-        # ----------------------------------------------------
+        if not target_id or status is None or status.status == "unknown":
+            citations.append({
+                "source": source, "section": section,
+                "original_regulation_id": original_id,
+                "current_regulation_id": None,
+                "status": "unknown",
+                "text_withheld": True,
+                "reason": status.reason if status else "Version resolution failed",
+            })
+            continue
 
-        current_documents, current_metadatas = (
-            _get_current_regulation_chunks(
-                collection,
-                current_regulation_id,
-                question,
-                TOP_K
+        if institution and not institution_applies(target_id, institution):
+            citations.append({
+                "source": source, "section": section,
+                "original_regulation_id": original_id,
+                "current_regulation_id": target_id,
+                "status": "out_of_scope",
+                "institution": institution,
+                "text_withheld": True,
+            })
+            continue
+
+        reg = REGISTRY_BY_ID[target_id]
+        if target_id not in processed:
+            current_docs, current_metas = _get_current_regulation_chunks(
+                collection, target_id, question, TOP_K
             )
-        )
-
-        # If current text is unavailable, fall back to the
-        # originally retrieved text rather than inventing data.
-        if current_documents:
-
-            if current_regulation_id not in processed_regulations:
-
-                for current_doc, current_meta in zip(
-                    current_documents,
-                    current_metadatas
-                ):
-
-                    current_source = current_meta.get(
-                        "source",
-                        "Unknown"
+            # Historical retrieval uses the exact original regulation ID.
+            if compare_versions and original_id != target_id:
+                old_docs, old_metas = _get_current_regulation_chunks(
+                    collection, original_id, question, TOP_K
+                )
+                for old_doc, old_meta in zip(old_docs, old_metas):
+                    historical_context_parts.append(
+                        f"[HISTORICAL: {original_id} | {old_meta.get('section', '')}]\\n{old_doc}"
                     )
 
-                    current_section = current_meta.get(
-                        "section",
-                        ""
-                    )
-
+            if current_docs:
+                for current_doc, current_meta in zip(current_docs, current_metas):
                     graph_context_parts.append(
-                        "[CURRENT REGULATION: "
-                        f"{current_details['name'] if current_details else current_regulation_id}"
-                        "]\n"
-                        f"[{current_source} — {current_section}]\n"
+                        f"[APPLICABLE REGULATION: {reg.name} | {target_id} | as of {requested_date.isoformat()}]\\n"
+                        f"[{current_meta.get('source', source)} — {current_meta.get('section', section)}]\\n"
                         f"{current_doc}"
                     )
+                processed.add(target_id)
 
-                processed_regulations.add(
-                    current_regulation_id
-                )
-
-        else:
-            citations.append({
-                "source": source,
-                "section": section,
-                "original_regulation_id": original_regulation_id,
-                "current_regulation_id": current_regulation_id,
-                "current_regulation_name": current_details["name"] if current_details else "",
-                "current_year": current_details["year"] if current_details else "",
-                "status": "current_text_unavailable",
-                "retrieval_mode": "graph_rag",
-            })
-            continue
-
-        # ----------------------------------------------------
-        # Citation metadata
-        # ----------------------------------------------------
-
-        citation = {
+        citations.append({
             "source": source,
             "section": section,
-            "original_regulation_id": original_regulation_id,
-            "current_regulation_id": (
-                current_details["id"]
-                if current_details
-                else current_regulation_id
-            ),
-            "current_regulation_name": (
-                current_details["name"]
-                if current_details
-                else ""
-            ),
-            "current_year": (
-                current_details["year"]
-                if current_details
-                else ""
-            ),
-            "status": (
-                current_details["status"]
-                if current_details
-                else ""
-            ),
-            "retrieval_mode": "graph_rag",
-        }
-
-        citations.append(citation)
-
-        if source not in sources:
+            "original_regulation_id": original_id,
+            "current_regulation_id": target_id,
+            "current_regulation_name": reg.name,
+            "current_year": reg.year,
+            "status": status.status,
+            "effective_from": reg.effective_from.isoformat() if reg.effective_from else None,
+            "as_of": requested_date.isoformat(),
+            "scope": reg.scope,
+            "institution": institution,
+            "retrieval_mode": "registry_temporal_rag",
+            "text_withheld": not bool(current_docs) if target_id not in processed else False,
+        })
+        if current_docs and source not in sources:
             sources.append(source)
-
-    # --------------------------------------------------------
-    # STEP 4 — Generate answer from current regulation context
-    # --------------------------------------------------------
 
     if not graph_context_parts:
         return {
             "question": question,
-            "answer": "I cannot verify the applicable current regulation text. The version registry or current-edition passages are unavailable, so I am withholding a substantive answer rather than relying on potentially superseded text.",
+            "answer": "I cannot provide a grounded answer for the requested date and institution. The applicable version could not be verified, the institution may be outside its scope, or the applicable text is not indexed. No potentially stale passage was used.",
             "sources": [],
             "citations": citations,
-            "retrieval_mode": "graph_rag",
+            "retrieval_mode": "registry_temporal_rag",
             "found_in_regulations": False,
-            "answer_status": "withheld_unverified_version",
+            "answer_status": "withheld_unverified_or_out_of_scope",
+            "as_of": requested_date.isoformat(),
+            "institution": institution,
         }
 
-    context_text = "\n\n".join(graph_context_parts)
+    context_text = "\\n\\n".join(graph_context_parts)
+    if compare_versions and historical_context_parts:
+        context_text += "\\n\\nCOMPARISON — HISTORICAL TEXT (not used as current authority):\\n"
+        context_text += "\\n\\n".join(historical_context_parts)
     answer = _call_groq(question, context_text)
+    support = validate_answer_support(answer, context_text)
 
     return {
         "question": question,
         "answer": answer,
         "sources": sources,
         "citations": citations,
-        "retrieval_mode": "graph_rag",
+        "retrieval_mode": "registry_temporal_rag",
         "found_in_regulations": True,
+        "answer_status": "generated_with_registry_context",
+        "as_of": requested_date.isoformat(),
+        "institution": institution,
+        "version_comparison_included": bool(compare_versions and historical_context_parts),
+        "historical_context_count": len(historical_context_parts),
+        "citation_support": support,
     }
 
 
