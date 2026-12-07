@@ -171,20 +171,23 @@ class TestAuthHTTP(unittest.TestCase):
         )
 
     def test_production_cors_requires_explicit_origins(self):
-        from unittest.mock import patch
-        import importlib
-        import app.main as main_module
+        import os
+        import subprocess
+        import sys
 
-        with patch.dict("os.environ", {"ENVIRONMENT": "production"}, clear=False):
-            import os
-            os.environ.pop("CORS_ORIGINS", None)
-            with self.assertRaises(RuntimeError):
-                importlib.reload(main_module)
-
-        # Restore the imported module with test/development configuration so
-        # the remaining TestClient cases and dependency overrides remain valid.
-        with patch.dict("os.environ", {"ENVIRONMENT": "test"}, clear=False):
-            importlib.reload(main_module)
+        env = os.environ.copy()
+        env["ENVIRONMENT"] = "production"
+        env["SECRET_KEY"] = "test-production-secret-that-is-at-least-32-bytes"
+        env.pop("CORS_ORIGINS", None)
+        result = subprocess.run(
+            [sys.executable, "-c", "import app.main"],
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("CORS_ORIGINS", result.stderr)
 
     def test_cors_does_not_reflect_unconfigured_origin(self):
         response = self.client.options(
