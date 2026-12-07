@@ -28,8 +28,15 @@ RAW = ROOT / 'data' / 'raw'
 REPORTS = ROOT / 'results'
 MAX_ARCHIVE_BYTES = 2 * 1024 * 1024 * 1024
 
+def api_headers() -> dict:
+    headers = {'Accept': 'application/json', 'User-Agent': 'ComplianceIQ-ExternalValidation/1.0'}
+    token = os.getenv('MENDELEY_ACCESS_TOKEN', '').strip()
+    if token:
+        headers['Authorization'] = f'Bearer {token}'
+    return headers
+
 def get_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'ComplianceIQ-ExternalValidation/1.0'})
+    req = urllib.request.Request(url, headers=api_headers())
     with urllib.request.urlopen(req, timeout=60) as response:
         return json.load(response)
 
