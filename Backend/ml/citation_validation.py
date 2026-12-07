@@ -26,7 +26,7 @@ def validate_answer_support(answer, evidence_text, min_overlap=0.12):
     """Return sentence-level lexical overlap flags and an overall status."""
     evidence_tokens = _tokens(evidence_text)
     sentences = [
-        part.strip() for part in re.split(r"(?<=[.!?])\\s+", str(answer or ""))
+        part.strip() for part in re.split(r"(?<=[.!?])\s+", str(answer or ""))
         if part.strip()
     ]
     checks = []
