@@ -505,17 +505,38 @@ export async function getAuditLogs({ limit = 100, action = "" } = {}) {
   }
 }
 
-export async function askChatbot(question) {
+export async function askChatbot(question, { useGraph = true } = {}) {
+  const normalizedQuestion = String(question || "").trim();
+  if (!normalizedQuestion) {
+    throw new Error("Enter a compliance question before submitting.");
+  }
+
   try {
-    const response = await API.post("/chatbot/ask", { question });
-    return response.data;
+    const response = await API.post("/chatbot/ask", {
+      question: normalizedQuestion,
+      use_graph: Boolean(useGraph),
+    });
+    const data = response.data || {};
+    return {
+      ...data,
+      question: data.question || normalizedQuestion,
+      answer: data.answer || "No answer was returned by the regulation assistant.",
+      sources: Array.isArray(data.sources) ? data.sources : [],
+      citations: Array.isArray(data.citations) ? data.citations : [],
+      retrieval_mode: data.retrieval_mode || (useGraph ? "graph_rag" : "flat_rag"),
+      found_in_regulations: Boolean(data.found_in_regulations),
+      demo: Boolean(data.demo),
+    };
   } catch (error) {
+    // Preserve real API errors; only use the explicit offline demo fallback.
     if (error.response || !isDemoMode()) throw error;
     return {
-      question,
-      answer:
-        "The compliance assistant is in demo mode because the backend is unavailable. The real RAG assistant will answer from the connected regulation sources when that service is running.",
+      question: normalizedQuestion,
+      answer: "The compliance assistant is in demo mode because the backend is unavailable. No regulation-backed answer has been generated or verified.",
       sources: [],
+      citations: [],
+      retrieval_mode: "demo",
+      found_in_regulations: false,
       demo: true,
     };
   }
