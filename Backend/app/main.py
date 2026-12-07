@@ -76,6 +76,10 @@ load_dotenv()
 # Anyone with this string can create fake tokens, so NEVER share it.
 # We load it from the .env file.
 SECRET_KEY = os.getenv("SECRET_KEY", "CHANGE-THIS-IN-PRODUCTION")
+if os.getenv("ENVIRONMENT", "development").lower() == "production" and (
+    not os.getenv("SECRET_KEY") or SECRET_KEY == "CHANGE-THIS-IN-PRODUCTION"
+):
+    raise RuntimeError("A strong SECRET_KEY must be configured in production.")
 ALGORITHM = "HS256"
 TOKEN_EXPIRE_HOURS = 8
 
@@ -367,19 +371,24 @@ def ml_health():
             "kyc_verified": True,
         }
 
+        result = analyze_transaction(sample_transaction)
+        required = {"risk_level", "ml_probability", "flagged"}
+        if not isinstance(result, dict) or not required.issubset(result):
+            raise RuntimeError("ML pipeline returned an incomplete response.")
         return {
-        "status": "healthy",
-        "pipeline": "ML Service Connected"
-    }
+            "status": "healthy",
+            "pipeline": "local inference available",
+            "model_response": "valid",
+        }
 
         
 
     except Exception as e:
-        return {
-            "status": "unhealthy",
-            "pipeline": "failed",
-            "error": str(e),
-        }
+        logger.exception("ML health check failed")
+        raise HTTPException(
+            status_code=503,
+            detail="ML pipeline is unavailable.",
+        )
 
 
 # â”€â”€ LOGIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -506,8 +515,7 @@ async def check_transaction(
     )
 
     db.add(tx)
-    db.commit()
-    db.refresh(tx)
+    db.flush()
 
     # â”€â”€ PREPARE DATA FOR ML PIPELINE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     tx_data = {
@@ -518,7 +526,19 @@ async def check_transaction(
     }
 
     # â”€â”€ RUN ML + RULE ENGINE PIPELINE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    result = analyze_transaction(tx_data)
+    try:
+        result = analyze_transaction(tx_data)
+        if not isinstance(result, dict):
+            raise RuntimeError("ML pipeline returned an invalid response.")
+        if not {"risk_level", "ml_probability", "flagged"}.issubset(result):
+            raise RuntimeError("ML pipeline response is missing required fields.")
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Transaction inference failed; transaction was rolled back")
+        raise HTTPException(
+            status_code=503,
+            detail="Transaction could not be scored because the risk engine is unavailable.",
+        ) from exc
 
         # â”€â”€ EXTRACT RESULTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     is_flagged = result.get("flagged", False)
@@ -624,6 +644,8 @@ def list_alerts(
         query = query.filter(Alert.risk_level == risk_level)
 
     total = query.count()
+    limit = max(1, min(limit, 200))
+    offset = max(0, offset)
     alerts = query.order_by(Alert.created_at.desc()).offset(offset).limit(limit).all()
 
     return {
@@ -880,6 +902,7 @@ def get_audit_logs(
     if action_filter:
         query = query.filter(AuditLog.action == action_filter)
 
+    limit = max(1, min(limit, 500))
     logs = query.order_by(AuditLog.timestamp.desc()).limit(limit).all()
     return [
         {
