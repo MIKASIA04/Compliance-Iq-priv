@@ -366,9 +366,22 @@ _DEFAULT_CORS_ORIGINS = (
     "https://complianceiq.vercel.app,"
     "https://repo-review-hazel.vercel.app"
 )
+_configured_cors_origins = os.getenv("CORS_ORIGINS")
+if os.getenv("ENVIRONMENT", "development").lower() == "production":
+    if not _configured_cors_origins:
+        raise RuntimeError(
+            "Set CORS_ORIGINS to the exact deployed frontend origin(s) in production."
+        )
+    if "*" in _configured_cors_origins.split(","):
+        raise RuntimeError(
+            "Wildcard CORS origins are not allowed when credentials are enabled."
+        )
+
 CORS_ORIGINS = [
     origin.strip().rstrip("/")
-    for origin in os.getenv("CORS_ORIGINS", _DEFAULT_CORS_ORIGINS).split(",")
+    for origin in (
+        _configured_cors_origins or _DEFAULT_CORS_ORIGINS
+    ).split(",")
     if origin.strip()
 ]
 
