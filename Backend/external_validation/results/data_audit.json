@@ -1,0 +1,228 @@
+{
+  "dataset": {
+    "title": "Multi-Dimensional Banking Dataset for Fraud Research",
+    "doi": "10.17632/wsc4tkgk26.1",
+    "version": 1,
+    "archive_bytes": 3630921,
+    "archive_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+    "zip_integrity": "passed",
+    "member_count": 9
+  },
+  "publisher_generation_report": {
+    "customers": 5000,
+    "accounts": 6500,
+    "devices": 5800,
+    "ip_addresses": 8000,
+    "merchants": 1000,
+    "transactions": 100057,
+    "fraud_transactions": 3557,
+    "fraud_rate": 0.03555,
+    "random_seed": 42,
+    "transaction_window": "2024-01-01T00:00:00 to 2024-12-31T23:59:59",
+    "fraud_scenario_breakdown": {
+      "ACCOUNT_TAKEOVER": 1050,
+      "HIGH_VELOCITY": 702,
+      "SHARED_DEVICE_MULE": 558,
+      "SMURFING": 527,
+      "MERCHANT_FRAUD": 368,
+      "CIRCULAR_TRANSFER": 352
+    }
+  },
+  "actual_transaction_audit": {
+    "rows": 100057,
+    "unique_transaction_ids": 100057,
+    "duplicate_transaction_ids": 0,
+    "timestamp_min": "2024-01-01 07:06:01",
+    "timestamp_max": "2024-12-31 23:59:59",
+    "fraud_labels": {
+      "0": 96500,
+      "1": 3557
+    },
+    "fraud_scenarios": {
+      "NORMAL": 96500,
+      "ACCOUNT_TAKEOVER": 1050,
+      "HIGH_VELOCITY": 702,
+      "SHARED_DEVICE_MULE": 558,
+      "SMURFING": 527,
+      "MERCHANT_FRAUD": 368,
+      "CIRCULAR_TRANSFER": 352
+    },
+    "label_scenario_mismatches": 0,
+    "currencies": {
+      "INR": 100057
+    },
+    "transaction_types": {
+      "TRANSFER": 56453,
+      "PAYMENT": 36488,
+      "WITHDRAWAL": 7116
+    },
+    "statuses": {
+      "SUCCESS": 95048,
+      "FAILED": 3997,
+      "REVERSED": 1012
+    },
+    "amount_min_inr": 27.81,
+    "amount_median_inr": 4597.02,
+    "amount_max_inr": 6744952.05,
+    "invalid_amount_rows": 0,
+    "missing_merchant_id": 63569,
+    "missing_receiver_account": 43604,
+    "sender_accounts": 6128
+  },
+  "related_tables": {
+    "merchants": {
+      "rows": 1000,
+      "columns": [
+        "merchant_id",
+        "merchant_name",
+        "merchant_category",
+        "country",
+        "city",
+        "merchant_risk_level",
+        "onboarding_date",
+        "status"
+      ]
+    },
+    "devices": {
+      "rows": 5800,
+      "columns": [
+        "device_id",
+        "device_type",
+        "os",
+        "browser",
+        "device_fingerprint",
+        "first_seen",
+        "last_seen"
+      ],
+      "missing_values": {
+        "first_seen": 2041,
+        "last_seen": 2041
+      }
+    },
+    "customers": {
+      "rows": 5000,
+      "columns": [
+        "customer_id",
+        "full_name",
+        "dob",
+        "gender",
+        "occupation",
+        "annual_income",
+        "risk_segment",
+        "kyc_level",
+        "city",
+        "state",
+        "country",
+        "customer_since",
+        "status"
+      ]
+    },
+    "account_device_map": {
+      "rows": 16637,
+      "columns": [
+        "account_id",
+        "device_id",
+        "first_used",
+        "last_used",
+        "usage_count"
+      ]
+    },
+    "accounts": {
+      "rows": 6500,
+      "columns": [
+        "account_id",
+        "customer_id",
+        "account_number",
+        "account_type",
+        "bank_name",
+        "branch",
+        "ifsc_code",
+        "opened_date",
+        "current_balance",
+        "account_status"
+      ]
+    },
+    "ip_addresses": {
+      "rows": 8000,
+      "columns": [
+        "ip_id",
+        "ip_address",
+        "country",
+        "state",
+        "city",
+        "isp",
+        "ip_type",
+        "vpn",
+        "tor",
+        "hosting_provider",
+        "first_seen",
+        "last_seen"
+      ],
+      "missing_values": {
+        "hosting_provider": 7570,
+        "first_seen": 3162,
+        "last_seen": 3162
+      }
+    },
+    "account_ip_map": {
+      "rows": 20419,
+      "columns": [
+        "account_id",
+        "ip_id",
+        "first_seen",
+        "last_seen",
+        "usage_count"
+      ]
+    }
+  },
+  "referential_integrity": {
+    "duplicate_account_ids": 0,
+    "duplicate_customer_ids": 0,
+    "account_customer_missing": 0,
+    "unknown_sender_account_refs": 0,
+    "unknown_receiver_account_refs": 0,
+    "unknown_merchant_refs": 0,
+    "unknown_device_refs": 0,
+    "unknown_ip_refs": 0
+  },
+  "kyc_join": {
+    "join_path": "transactions.sender_account -> accounts.account_id -> accounts.customer_id -> customers.customer_id",
+    "transaction_counts_by_kyc_level": {
+      "Full": 79903,
+      "Partial": 15305,
+      "Minimal": 4849
+    },
+    "customer_kyc_level_counts": {
+      "Full": 4004,
+      "Partial": 760,
+      "Minimal": 236
+    },
+    "binary_mapping": "NOT ESTABLISHED: no supplied definition maps these categories to verified/unverified."
+  },
+  "derived_tx_count_7d": {
+    "interval": "[t - 7 days, t)",
+    "sender_accounts": 6128,
+    "mean": 0.486262,
+    "median": 0,
+    "p95": 2,
+    "max": 29,
+    "zero_count": 70620,
+    "greater_than_20_count": 100
+  },
+  "feature_mapping_gate": {
+    "amount": "Mapped: amount is numeric, positive and all currency values are INR.",
+    "hour_of_day": "Derivable from timestamp; timezone is unspecified, so retain as source-local hour and do not label UTC.",
+    "tx_count_7d": "Derivable from strictly prior sender-account transactions in [t-7 days,t); current/future rows excluded.",
+    "kyc_verified": "BLOCKED: source provides categorical kyc_level Full/Partial/Minimal, with no definition for binary verified status.",
+    "overall": "Do not score the frozen four-feature model until KYC semantics are confirmed."
+  },
+  "limitations": [
+    "Synthetic dataset; not real bank operational records.",
+    "No separate data dictionary was present in the supplied ZIP; generation_report.json was the only descriptive metadata.",
+    "merchant_id and receiver_account are frequently absent; this appears structurally related to transaction records and needs type-specific handling.",
+    "Frozen model expects binary kyc_verified but external source only provides categorical kyc_level.",
+    "Original model training script generates tx_count_7d independently at random; external count is derived from historical sender-account activity, creating feature-distribution shift.",
+    "Timestamp strings have no timezone marker."
+  ],
+  "status": "DATA_AUDIT_COMPLETE_FEATURE_MAPPING_BLOCKED_NO_MODEL_SCORING_PERFORMED"
+}
