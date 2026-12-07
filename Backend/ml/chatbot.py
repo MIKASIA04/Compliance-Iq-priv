@@ -519,7 +519,7 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
     historical_context_parts = []
     sources = []
     citations = []
-    processed = set()
+    processed = {}
 
     for original_doc, original_meta in zip(documents, metadatas):
         source = original_meta.get("source", "Unknown")
