@@ -33,7 +33,7 @@
 #     ✓ Create user
 #     ✓ List users
 #     ✓ Get audit logs
-#     ✓ Chatbot placeholder
+#     ✓ Chatbot endpoint
 #
 #     ALL 16 TESTS PASSED ✓
 #
@@ -43,6 +43,7 @@
 import requests
 import json
 import sys
+import os
 
 BASE = "http://localhost:8000"
 
@@ -86,14 +87,14 @@ test("Health check", r.status_code == 200 and r.json()["status"] == "running",
      f"Got {r.status_code}: {r.text[:100]}")
 
 # ── TEST 2-4: Login ──────────────────────────────────────────────────────────
-admin_token = get_token("admin@complianceiq.com", "Admin@1234")
+admin_token = get_token("admin@complianceiq.com", os.getenv("TEST_ADMIN_PASSWORD", ""))
 test("Login as admin", admin_token is not None,
-     "Login failed — check the server is running and default users exist")
+     "Set TEST_ADMIN_PASSWORD and ensure the opt-in test accounts exist.")
 
-officer_token = get_token("officer@complianceiq.com", "Officer@1234")
+officer_token = get_token("officer@complianceiq.com", os.getenv("TEST_OFFICER_PASSWORD", ""))
 test("Login as officer", officer_token is not None)
 
-analyst_token = get_token("analyst@complianceiq.com", "Analyst@1234")
+analyst_token = get_token("analyst@complianceiq.com", os.getenv("TEST_ANALYST_PASSWORD", ""))
 test("Login as analyst", analyst_token is not None)
 
 if not admin_token:
@@ -215,7 +216,7 @@ import time
 test_email = f"testuser_{int(time.time())}@test.com"
 r = requests.post(f"{BASE}/users",
     headers=headers(admin_token),
-    json={"email": test_email, "password": "Test@1234", "role": "analyst"}
+    json={"email": test_email, "password": "TestUser@2026Secure", "role": "analyst"}
 )
 test("Admin creates user",
      r.status_code == 201 and r.json().get("email") == test_email,
@@ -244,7 +245,7 @@ r = requests.post(f"{BASE}/chatbot/ask",
     headers=headers(analyst_token),
     json={"question": "What is the KYC rule for transfers above 10 lakh?"}
 )
-test("Chatbot placeholder works",
+test("Chatbot endpoint responds",
      r.status_code == 200 and "question" in r.json() and "answer" in r.json(),
      f"Got {r.status_code}: {r.text[:200]}")
 
