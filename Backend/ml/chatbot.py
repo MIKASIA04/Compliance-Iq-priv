@@ -543,7 +543,12 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             })
             continue
 
-        if institution and not institution_applies(target_id, institution):
+        restricted_scope = REGISTRY_BY_ID[target_id].scope not in {
+            "all", "regulated_entities", "legacy-regulated-entities"
+        }
+        if (restricted_scope and not institution) or (
+            institution and not institution_applies(target_id, institution)
+        ):
             citations.append({
                 "source": source, "section": section,
                 "original_regulation_id": original_id,
