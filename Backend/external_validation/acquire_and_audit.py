@@ -48,6 +48,8 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 def acquire(wait_seconds: int) -> Path:
+    if not os.getenv('MENDELEY_ACCESS_TOKEN', '').strip():
+        raise RuntimeError('Mendeley public dataset API requests require OAuth2 according to the current API documentation. Set MENDELEY_ACCESS_TOKEN after registering an API client, or download the versioned archive manually from the official dataset page and run the audit action.')
     RAW.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
     metadata_url = f'{API}/datasets/{DATASET_ID}?version={VERSION}&fields=*'
