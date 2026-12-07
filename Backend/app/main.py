@@ -382,13 +382,13 @@ if os.getenv("ENVIRONMENT", "development").lower() == "production":
             "Wildcard CORS origins are not allowed when credentials are enabled."
         )
     if any(
-        not (origin.startswith("https://") or origin.startswith("http://"))
+        not origin.startswith("https://")
         or "://" not in origin
         or "/" in origin.split("://", 1)[1]
         for origin in _configured_origin_list
     ):
         raise RuntimeError(
-            "CORS_ORIGINS entries must be exact HTTP(S) origins without paths."
+            "Production CORS_ORIGINS entries must be exact HTTPS origins without paths."
         )
 
 CORS_ORIGINS = _configured_origin_list
