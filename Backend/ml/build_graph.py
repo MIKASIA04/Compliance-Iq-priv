@@ -24,30 +24,17 @@ NEO4J_URI = os.getenv("NEO4J_URI")
 NEO4J_USERNAME = os.getenv("NEO4J_USERNAME")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 
-# Regulation nodes: (id, name, year, status)
+# Keep graph IDs and supersession edges in sync with the date-aware registry.
+from ml.regulation_registry import REGULATIONS as REGISTRY, RELATIONSHIPS as REGISTRY_RELATIONSHIPS
+
 REGULATIONS = [
-    ("rbi_kyc_2016", "RBI KYC Master Direction 2016", 2016, "superseded"),
-    ("rbi_kyc_2023", "RBI KYC Master Direction 2023", 2023, "current"),
-    ("pmla_2002", "Prevention of Money Laundering Act 2002", 2002, "current"),
-    ("pmla_2013_amend", "PMLA Amendment 2013", 2013, "current"),
-    ("pmla_2019_amend", "PMLA Amendment 2019", 2019, "current"),
-    ("rbi_digital_lending_2022", "RBI Digital Lending Guidelines 2022", 2022, "superseded"),
-    ("rbi_digital_lending_2025", "RBI Digital Lending Directions 2025", 2025, "current"),
-    ("rbi_fraud_2016", "RBI Fraud Circular 2016", 2016, "current"),
-    ("dpdp_2023", "Digital Personal Data Protection Act 2023", 2023, "current"),
-    ("dpdp_rules_2025", "DPDP Rules 2025", 2025, "current"),
+    (r.id, r.name, r.year, "phased" if r.phased else "registered")
+    for r in REGISTRY
 ]
 
-# Relationships: (from_id, relationship_type, to_id)
 RELATIONSHIPS = [
-    ("rbi_kyc_2023", "SUPERSEDES", "rbi_kyc_2016"),
-    ("pmla_2013_amend", "AMENDS", "pmla_2002"),
-    ("pmla_2019_amend", "AMENDS", "pmla_2002"),
-    ("rbi_digital_lending_2025", "SUPERSEDES", "rbi_digital_lending_2022"),
-    ("dpdp_rules_2025", "VERSION_OF", "dpdp_2023"),
-    ("rbi_fraud_2016", "REFERENCES", "pmla_2002"),
-    ("rbi_kyc_2023", "REFERENCES", "pmla_2002"),
-    ("rbi_digital_lending_2025", "REFERENCES", "rbi_kyc_2023"),
+    (new_id, relation, old_id)
+    for new_id, relation, old_id in REGISTRY_RELATIONSHIPS
 ]
 
 
@@ -71,7 +58,7 @@ def main():
         for reg_id, name, year, status in REGULATIONS:
             session.run(
                 """
-                CREATE (r:Regulation {
+                MERGE (r:Regulation {
                     id: $id, name: $name, year: $year, status: $status
                 })
                 """,
@@ -85,7 +72,7 @@ def main():
             session.run(
                 f"""
                 MATCH (a:Regulation {{id: $from_id}}), (b:Regulation {{id: $to_id}})
-                CREATE (a)-[:{rel_type}]->(b)
+                MERGE (a)-[:{rel_type}]->(b)
                 """,
                 from_id=from_id, to_id=to_id,
             )
