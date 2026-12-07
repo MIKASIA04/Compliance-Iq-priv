@@ -51,11 +51,12 @@ Creates `complianceiq.db` with default users:
 | officer@complianceiq.com | Officer@1234 | officer |
 | analyst@complianceiq.com | Analyst@1234 | analyst |
 
-## 7. Train the ML model
-```
-python ml/train_model.py
-```
-Takes 2-3 minutes. Creates `ml/model.pkl`, `ml/shap_explainer.pkl`, and `dataset/transactions.csv`.
+## 7. Verify the approved ML artifacts
+Confirm that both existing files are present:
+- `ml/model.pkl`
+- `ml/shap_explainer.pkl`
+
+**Do not run `ml/train_model.py` for normal setup or backend testing.** The approved model and SHAP artifacts are frozen project assets and must not be overwritten. If either file is missing, restore the exact approved version from the repository or its verified backup.
 
 ## 8. Seed demo data (optional but recommended)
 ```
