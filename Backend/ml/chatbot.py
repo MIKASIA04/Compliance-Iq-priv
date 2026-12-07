@@ -617,7 +617,7 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             "scope": reg.scope,
             "institution": institution,
             "retrieval_mode": "registry_temporal_rag",
-            "text_withheld": not bool(current_docs) if target_id not in processed else False,
+            "text_withheld": not bool(current_docs),
         })
         if current_docs and source not in sources:
             sources.append(source)
