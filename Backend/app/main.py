@@ -76,9 +76,13 @@ load_dotenv()
 # We load it from the .env file.
 SECRET_KEY = os.getenv("SECRET_KEY", "CHANGE-THIS-IN-PRODUCTION")
 if os.getenv("ENVIRONMENT", "development").lower() == "production" and (
-    not os.getenv("SECRET_KEY") or SECRET_KEY == "CHANGE-THIS-IN-PRODUCTION"
+    not os.getenv("SECRET_KEY")
+    or SECRET_KEY == "CHANGE-THIS-IN-PRODUCTION"
+    or len(SECRET_KEY.encode("utf-8")) < 32
 ):
-    raise RuntimeError("A strong SECRET_KEY must be configured in production.")
+    raise RuntimeError(
+        "A production SECRET_KEY must be configured and contain at least 32 UTF-8 bytes."
+    )
 ALGORITHM = "HS256"
 TOKEN_EXPIRE_HOURS = 8
 
@@ -449,9 +453,17 @@ def login(
     ip = req.client.host
 
     # Step 1: Find user by email
-    user = db.query(User).filter(User.email == form_data.username).first()
+    user = db.query(User).filter(User.email == form_data.username.strip().lower()).first()
     if not user:
-        # Do not reveal whether an account exists.
+        # Record unknown-account attempts without revealing account existence.
+        write_audit_log(
+            db,
+            "login_failed",
+            "Failed login for unknown account",
+            user_id=None,
+            ip=ip,
+        )
+        db.commit()
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 
     # Step 2: Check if account is active
@@ -469,8 +481,14 @@ def login(
             detail=f"Account locked. Try again in {mins} minute(s).",
         )
 
-    # Step 4: Verify password
-    if not verify_password(form_data.password, user.hashed_password):
+    # Step 4: Verify password. bcrypt accepts at most 72 UTF-8 bytes.
+    # Treat oversized input as a failed login instead of passing it to bcrypt.
+    password_bytes = form_data.password.encode("utf-8")
+    password_matches = (
+        len(password_bytes) <= 72
+        and verify_password(form_data.password, user.hashed_password)
+    )
+    if not password_matches:
         user.failed_login_count += 1
         if user.failed_login_count >= 5:
             # Lock the account for 15 minutes
