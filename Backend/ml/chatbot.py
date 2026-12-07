@@ -439,7 +439,9 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
     # FLAT RAG BASELINE
     # --------------------------------------------------------
 
-    if not use_graph:
+    # Temporal and institution filters must never be silently ignored by
+    # the flat retrieval baseline.
+    if not use_graph and not (as_of or institution or compare_versions):
 
         context_parts = []
         sources = []
