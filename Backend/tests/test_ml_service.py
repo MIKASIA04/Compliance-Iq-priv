@@ -133,6 +133,32 @@ class TestMLServiceHTTP(unittest.TestCase):
         self.assertEqual(response.json()["status"], "healthy")
         mocked.assert_called_once()
 
+    @patch("ml_service.model_loader.analyze_transaction", return_value={
+        "risk_level": "LOW",
+        "ml_probability": 0.12,
+        "flagged": True,
+        "rule_violations": [],
+        "shap_explanation": [],
+        "summary": "Inconsistent flag.",
+    })
+    def test_health_rejects_inconsistent_flag(self, mocked):
+        response = self.client.get("/health")
+        self.assertEqual(response.status_code, 503)
+        mocked.assert_called_once()
+
+    @patch("ml_service.model_loader.analyze_transaction", return_value={
+        "risk_level": "LOW",
+        "ml_probability": 0.12,
+        "flagged": False,
+        "rule_violations": [],
+        "shap_explanation": "not-a-list",
+        "summary": "Invalid SHAP output.",
+    })
+    def test_health_rejects_malformed_shap_output(self, mocked):
+        response = self.client.get("/health")
+        self.assertEqual(response.status_code, 503)
+        mocked.assert_called_once()
+
     @patch("ml_service.model_loader.analyze_transaction", side_effect=FileNotFoundError("frozen artifact missing"))
     def test_health_reports_unavailable_when_pipeline_cannot_load(self, mocked):
         response = self.client.get("/health")
