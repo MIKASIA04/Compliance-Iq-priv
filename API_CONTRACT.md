@@ -35,7 +35,7 @@ Response `200`:
   "access_token": "eyJ...",
   "token_type": "bearer",
   "user_id": "uuid",
-  "email": "admin@complianceiq.com",
+  "email": "provisioned-user@example.com",
   "role": "admin"
 }
 ```
