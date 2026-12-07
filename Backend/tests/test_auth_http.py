@@ -189,6 +189,25 @@ class TestAuthHTTP(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("CORS_ORIGINS", result.stderr)
 
+    def test_production_cors_rejects_http_origins(self):
+        import os
+        import subprocess
+        import sys
+
+        env = os.environ.copy()
+        env["ENVIRONMENT"] = "production"
+        env["SECRET_KEY"] = "test-production-secret-that-is-at-least-32-bytes"
+        env["CORS_ORIGINS"] = "http://frontend.example.test"
+        result = subprocess.run(
+            [sys.executable, "-c", "import app.main"],
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("HTTPS", result.stderr)
+
     def test_production_cors_rejects_wildcard_and_path_origins(self):
         import os
         import subprocess
