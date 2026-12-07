@@ -1,0 +1,94 @@
+{
+  "evaluation": "External dataset descriptive evaluation of existing deterministic rules only; no model or SHAP artifact loaded.",
+  "dataset_doi": "10.17632/wsc4tkgk26.1",
+  "n": 100057,
+  "positives": 3557,
+  "negatives": 96500,
+  "rules_included": [
+    "R001",
+    "R002",
+    "R003",
+    "R005",
+    "R006"
+  ],
+  "rule_R004": "Excluded because external categorical kyc_level cannot yet be defensibly mapped to binary kyc_verified.",
+  "feature_note": "R005 uses sender-account transaction count derived strictly from prior events in [t-7 days,t). This differs from the original training generator's independently sampled tx_count_7d feature.",
+  "metrics": {
+    "confusion_matrix": {
+      "tn": 96274,
+      "fp": 226,
+      "fn": 2616,
+      "tp": 941
+    },
+    "precision": 0.806341,
+    "recall": 0.264549,
+    "f1": 0.398391,
+    "false_positive_rate": 0.002342,
+    "specificity": 0.997658,
+    "accuracy": 0.971596,
+    "wilson_95_ci": {
+      "precision": [
+        0.782678,
+        0.827993
+      ],
+      "recall": [
+        0.250313,
+        0.279293
+      ],
+      "false_positive_rate": [
+        0.002056,
+        0.002667
+      ],
+      "specificity": [
+        0.997333,
+        0.997944
+      ]
+    }
+  },
+  "fraud_scenario_recall": {
+    "ACCOUNT_TAKEOVER": {
+      "n": 1050,
+      "detected": 843,
+      "recall": 0.802857
+    },
+    "CIRCULAR_TRANSFER": {
+      "n": 352,
+      "detected": 0,
+      "recall": 0
+    },
+    "HIGH_VELOCITY": {
+      "n": 702,
+      "detected": 95,
+      "recall": 0.135328
+    },
+    "MERCHANT_FRAUD": {
+      "n": 368,
+      "detected": 1,
+      "recall": 0.002717
+    },
+    "SHARED_DEVICE_MULE": {
+      "n": 558,
+      "detected": 2,
+      "recall": 0.003584
+    },
+    "SMURFING": {
+      "n": 527,
+      "detected": 0,
+      "recall": 0
+    }
+  },
+  "rule_fire_counts": {
+    "R001": 733,
+    "R002": 266,
+    "R003": 572,
+    "R005": 100,
+    "R006": 0
+  },
+  "interpretation": [
+    "Precision is relatively high while recall is low: this subset of fixed rules catches a minority of all synthetic fraud labels.",
+    "Detection is strongly concentrated in ACCOUNT_TAKEOVER, indicating poor coverage of several other dataset fraud scenarios.",
+    "This is not the full deployed combined system because the KYC rule is omitted and the frozen ML model was not evaluated.",
+    "Do not describe these figures as the external performance of the complete ComplianceIQ system."
+  ],
+  "status": "RULE_ONLY_PARTIAL_EXTERNAL_EVALUATION_COMPLETE_FULL_MODEL_EVALUATION_BLOCKED"
+}
