@@ -121,6 +121,29 @@ def _get_neo4j_driver():
 # NEO4J — CURRENT VERSION RESOLUTION
 # ============================================================
 
+def _resolve_current_version(regulation_id):
+    """Resolve current edition; unavailable graph data is not proof of currency."""
+    driver = _get_neo4j_driver()
+    if driver is None or not regulation_id:
+        return None, False
+    query = """
+    MATCH (regulation:Regulation {id: $id})
+    OPTIONAL MATCH (regulation)<-[:SUPERSEDES*1..]-(current:Regulation)
+    WITH regulation, current
+    ORDER BY CASE WHEN current IS NULL THEN regulation.year ELSE current.year END DESC
+    RETURN COALESCE(current.id, regulation.id) AS current_id
+    LIMIT 1
+    """
+    try:
+        with driver.session() as session:
+            result = session.run(query, id=regulation_id).single()
+            if result and result.get("current_id"):
+                return result["current_id"], True
+    except Exception:
+        pass
+    return None, False
+
+
 def _get_current_version(regulation_id):
     """
     Resolve a regulation to its latest current version.
@@ -508,13 +531,23 @@ def answer_question(question, use_graph=True):
         # STEP 2 — Resolve regulation through Neo4j
         # ----------------------------------------------------
 
-        current_regulation_id = _get_current_version(
+        current_regulation_id, version_resolved = _resolve_current_version(
             original_regulation_id
         )
+        if not version_resolved:
+            citations.append({
+                "source": source,
+                "section": section,
+                "original_regulation_id": original_regulation_id,
+                "current_regulation_id": None,
+                "current_regulation_name": "",
+                "current_year": "",
+                "status": "unverified",
+                "retrieval_mode": "graph_rag",
+            })
+            continue
 
-        current_details = _get_regulation_details(
-            current_regulation_id
-        )
+        current_details = _get_regulation_details(current_regulation_id)
 
         # ----------------------------------------------------
         # STEP 3 — Retrieve CURRENT regulation text
@@ -563,13 +596,17 @@ def answer_question(question, use_graph=True):
                 )
 
         else:
-
-            graph_context_parts.append(
-                "[CURRENT REGULATION TEXT NOT FOUND IN "
-                "VECTOR STORE]\n"
-                f"[Original source: {source} — {section}]\n"
-                f"{original_doc}"
-            )
+            citations.append({
+                "source": source,
+                "section": section,
+                "original_regulation_id": original_regulation_id,
+                "current_regulation_id": current_regulation_id,
+                "current_regulation_name": current_details["name"] if current_details else "",
+                "current_year": current_details["year"] if current_details else "",
+                "status": "current_text_unavailable",
+                "retrieval_mode": "graph_rag",
+            })
+            continue
 
         # ----------------------------------------------------
         # Citation metadata
@@ -611,14 +648,19 @@ def answer_question(question, use_graph=True):
     # STEP 4 — Generate answer from current regulation context
     # --------------------------------------------------------
 
-    context_text = "\n\n".join(
-        graph_context_parts
-    )
+    if not graph_context_parts:
+        return {
+            "question": question,
+            "answer": "I cannot verify the applicable current regulation text. The version registry or current-edition passages are unavailable, so I am withholding a substantive answer rather than relying on potentially superseded text.",
+            "sources": [],
+            "citations": citations,
+            "retrieval_mode": "graph_rag",
+            "found_in_regulations": False,
+            "answer_status": "withheld_unverified_version",
+        }
 
-    answer = _call_groq(
-        question,
-        context_text
-    )
+    context_text = "\n\n".join(graph_context_parts)
+    answer = _call_groq(question, context_text)
 
     return {
         "question": question,
