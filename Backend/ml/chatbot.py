@@ -547,8 +547,8 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             continue
 
         try:
-            target_id = applicable_version(original_id, requested_date)
-            status = status_as_of(target_id, requested_date)
+            target_id = applicable_version(original_id, requested_date, institution or None)
+            status = status_as_of(target_id, requested_date, institution or None)
         except (KeyError, ValueError):
             target_id, status = None, None
 
