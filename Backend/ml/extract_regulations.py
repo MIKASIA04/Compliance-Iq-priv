@@ -143,7 +143,17 @@ def extract_from_pdfs() -> list[dict]:
                 continue
 
             source_name = filename.replace(".pdf", "").replace("_", " ").title()
+            filename_to_regulation_id = {
+                "dpdp_2023.pdf": "dpdp_2023",
+                "pmla_2002.pdf": "pmla_2002",
+                "rbi_kyc_2016.pdf": "rbi_kyc_2016",
+                "rbi_kyc_2025.pdf": "rbi_kyc_2025",
+                "rbi_fraud_2024.pdf": "rbi_fraud_2024",
+                "rbi_fraud_2026.pdf": "rbi_fraud_2026",
+            }
             chunks = chunk_text(full_text, source_name)
+            for chunk in chunks:
+                chunk["regulation_id"] = filename_to_regulation_id.get(filename.lower(), "")
             all_chunks.extend(chunks)
             print(f"  Processing {filename}... {len(chunks)} chunks")
         except Exception as e:
