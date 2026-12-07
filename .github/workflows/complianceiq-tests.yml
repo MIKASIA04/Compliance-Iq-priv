@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [complianceiq/integration-hardening]
+    branches: [complianceiq/integration-hardening, complianceiq/external-validation-protocol]
 
 jobs:
   temporal-registry:
@@ -21,6 +21,9 @@ jobs:
         run: python -m pip install --upgrade pip pytest
       - name: Compile backend Python modules
         run: python -m compileall -q ml app
+      - name: Run isolated external dataset audit tests
+        run: python -m unittest external_validation.test_acquire_and_audit -v
+
       - name: Run offline temporal and citation tests
         run: python -m pytest -q ml/test_temporal_registry.py ml/test_graph_registry_sync.py ml/test_extraction_vectorstore.py
 
