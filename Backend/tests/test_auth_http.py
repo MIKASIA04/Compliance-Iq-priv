@@ -41,6 +41,13 @@ class TestAuthHTTP(unittest.TestCase):
                     role="officer",
                     is_active=True,
                 ),
+                User(
+                    id="http-admin",
+                    email="admin@example.test",
+                    hashed_password=hash_password("AdminPassword@2026"),
+                    role="admin",
+                    is_active=True,
+                ),
             ])
             db.commit()
 
@@ -176,6 +183,68 @@ class TestAuthHTTP(unittest.TestCase):
             response.headers.get("access-control-allow-origin"),
             "https://attacker.invalid",
         )
+
+    def test_non_admin_cannot_list_users_or_audit_logs(self):
+        token = self.token_for("officer@example.test", "OfficerPassword@2026")
+        headers = {"Authorization": f"Bearer {token}"}
+        users = self.client.get("/users", headers=headers)
+        logs = self.client.get("/audit-logs", headers=headers)
+        self.assertEqual(users.status_code, 403)
+        self.assertEqual(logs.status_code, 403)
+
+    def test_admin_can_create_user_and_audit_creation(self):
+        token = self.token_for("admin@example.test", "AdminPassword@2026")
+        response = self.client.post(
+            "/users",
+            json={
+                "email": "new.analyst@example.test",
+                "password": "NewAnalystPassword@2026",
+                "role": "analyst",
+            },
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        self.assertEqual(response.status_code, 201, response.text)
+        self.assertEqual(response.json()["email"], "new.analyst@example.test")
+        with self.Session() as db:
+            created = db.query(User).filter_by(email="new.analyst@example.test").one()
+            self.assertTrue(created.hashed_password != "NewAnalystPassword@2026")
+            db.query(AuditLog).filter_by(action="user_created").one()
+
+    def test_admin_cannot_create_duplicate_email(self):
+        token = self.token_for("admin@example.test", "AdminPassword@2026")
+        response = self.client.post(
+            "/users",
+            json={
+                "email": "analyst@example.test",
+                "password": "AnotherPassword@2026",
+                "role": "analyst",
+            },
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_admin_can_deactivate_other_user_and_audit(self):
+        token = self.token_for("admin@example.test", "AdminPassword@2026")
+        response = self.client.put(
+            "/users/http-analyst/deactivate",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        with self.Session() as db:
+            user = db.query(User).filter_by(id="http-analyst").one()
+            self.assertFalse(user.is_active)
+            db.query(AuditLog).filter_by(action="user_deactivated").one()
+
+    def test_admin_cannot_deactivate_self(self):
+        token = self.token_for("admin@example.test", "AdminPassword@2026")
+        response = self.client.put(
+            "/users/http-admin/deactivate",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        self.assertEqual(response.status_code, 400)
+        with self.Session() as db:
+            admin = db.query(User).filter_by(id="http-admin").one()
+            self.assertTrue(admin.is_active)
 
     def test_expired_jwt_is_rejected(self):
         from app.main import ALGORITHM, SECRET_KEY
