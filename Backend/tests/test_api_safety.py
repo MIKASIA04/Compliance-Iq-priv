@@ -117,6 +117,26 @@ class TestApiSafety(unittest.TestCase):
         self.assertEqual(caught.exception.status_code, 503)
         self.assertEqual(self.db.query(Transaction).count(), 0)
 
+    def test_ml_health_rejects_malformed_inference_result(self):
+        with patch.object(main, "analyze_transaction", return_value={"risk_level": "LOW"}):
+            with self.assertRaises(HTTPException) as caught:
+                main.ml_health()
+        self.assertEqual(caught.exception.status_code, 503)
+
+    def test_ml_health_accepts_valid_inference_result(self):
+        with patch.object(main, "analyze_transaction", return_value=self.clean_result()):
+            response = main.ml_health()
+        self.assertEqual(response["status"], "healthy")
+
+    def test_transaction_rejects_inconsistent_flagged_result(self):
+        result = self.clean_result()
+        result["flagged"] = True
+        with patch.object(main, "analyze_transaction", return_value=result):
+            with self.assertRaises(HTTPException) as caught:
+                main.check_transaction(self.request(), self.user, self.db)
+        self.assertEqual(caught.exception.status_code, 503)
+        self.assertEqual(self.db.query(Transaction).count(), 0)
+
     def test_ml_health_returns_503_when_inference_fails(self):
         with patch.object(main, "analyze_transaction", side_effect=RuntimeError("artifact unavailable")):
             with self.assertRaises(HTTPException) as caught:
