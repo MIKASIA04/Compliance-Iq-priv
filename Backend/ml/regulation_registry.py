@@ -19,7 +19,7 @@ class Regulation:
     phased: bool = False
 
 REGULATIONS = [
-    Regulation("rbi_kyc_2016","RBI Master Direction - KYC 2016",2016,"kyc",date(2016,2,25),date(2025,11,28),"legacy-regulated-entities"),
+    Regulation("rbi_kyc_2016","RBI Master Direction - KYC 2016",2016,"kyc",date(2016,2,25),scope="legacy-regulated-entities"),
     Regulation("rbi_kyc_2025","RBI (Commercial Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="commercial_banks"),
     Regulation("pmla_2002","Prevention of Money Laundering Act 2002",2002,"pmla",date(2005,7,1)),
     Regulation("rbi_digital_lending_2022","RBI Digital Lending Guidelines 2022",2022,"lending",date(2022,9,2),date(2025,5,8),"regulated_entities"),
