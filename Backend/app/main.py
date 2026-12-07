@@ -367,23 +367,31 @@ _DEFAULT_CORS_ORIGINS = (
     "https://repo-review-hazel.vercel.app"
 )
 _configured_cors_origins = os.getenv("CORS_ORIGINS")
+_configured_origin_list = [
+    origin.strip().rstrip("/")
+    for origin in (_configured_cors_origins or _DEFAULT_CORS_ORIGINS).split(",")
+    if origin.strip()
+]
 if os.getenv("ENVIRONMENT", "development").lower() == "production":
-    if not _configured_cors_origins:
+    if not _configured_origin_list:
         raise RuntimeError(
             "Set CORS_ORIGINS to the exact deployed frontend origin(s) in production."
         )
-    if "*" in _configured_cors_origins.split(","):
+    if "*" in _configured_origin_list:
         raise RuntimeError(
             "Wildcard CORS origins are not allowed when credentials are enabled."
         )
+    if any(
+        not (origin.startswith("https://") or origin.startswith("http://"))
+        or "://" not in origin
+        or "/" in origin.split("://", 1)[1]
+        for origin in _configured_origin_list
+    ):
+        raise RuntimeError(
+            "CORS_ORIGINS entries must be exact HTTP(S) origins without paths."
+        )
 
-CORS_ORIGINS = [
-    origin.strip().rstrip("/")
-    for origin in (
-        _configured_cors_origins or _DEFAULT_CORS_ORIGINS
-    ).split(",")
-    if origin.strip()
-]
+CORS_ORIGINS = _configured_origin_list
 
 app.add_middleware(
     CORSMiddleware,
