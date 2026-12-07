@@ -31,19 +31,36 @@ def health():
         result = model.predict(sample)
         if not isinstance(result, dict):
             raise RuntimeError("Inference returned a non-object response.")
-        if not {"risk_level", "ml_probability", "flagged"}.issubset(result):
+        required = {
+            "risk_level",
+            "ml_probability",
+            "flagged",
+            "rule_violations",
+            "shap_explanation",
+            "summary",
+        }
+        if not required.issubset(result):
             raise RuntimeError("Inference returned an incomplete response.")
         probability = result["ml_probability"]
         if (
-            isinstance(probability, bool)
+            result["risk_level"] not in {"HIGH", "MEDIUM", "LOW"}
+            or isinstance(probability, bool)
             or not isinstance(probability, (int, float))
             or not 0 <= probability <= 1
+            or not isinstance(result["flagged"], bool)
+            or not isinstance(result["rule_violations"], list)
+            or not all(isinstance(item, dict) for item in result["rule_violations"])
+            or not isinstance(result["shap_explanation"], list)
+            or not all(isinstance(item, dict) for item in result["shap_explanation"])
+            or not isinstance(result["summary"], str)
         ):
-            raise RuntimeError("Inference returned an invalid probability.")
-        if result["risk_level"] not in {"HIGH", "MEDIUM", "LOW"}:
-            raise RuntimeError("Inference returned an invalid risk level.")
-        if not isinstance(result["flagged"], bool):
-            raise RuntimeError("Inference returned an invalid flag.")
+            raise RuntimeError("Inference returned an invalid response.")
+        expected_flagged = (
+            result["risk_level"] in {"HIGH", "MEDIUM"}
+            or bool(result["rule_violations"])
+        )
+        if result["flagged"] != expected_flagged:
+            raise RuntimeError("Inference returned an inconsistent flag.")
     except Exception as exc:
         raise HTTPException(
             status_code=503,
