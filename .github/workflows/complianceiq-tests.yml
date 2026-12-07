@@ -23,3 +23,16 @@ jobs:
         run: python -m compileall -q ml app
       - name: Run offline temporal and citation tests
         run: python -m pytest -q ml/test_temporal_registry.py
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build frontend
+        run: npm run build
