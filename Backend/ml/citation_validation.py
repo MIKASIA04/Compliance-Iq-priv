@@ -1,18 +1,21 @@
-"""Conservative lexical support checks for regulation-grounded answers.
+"""Claim-level citation screening for ComplianceIQ.
 
-This is a deterministic screening aid, not a semantic entailment model or
-legal verification. It flags answer sentences with little vocabulary overlap
-with the retrieved evidence so the UI/evaluator can distinguish weakly
-supported output from retrieved context.
+This module checks that each answer sentence has at least one citation and
+that cited evidence has lexical support for the sentence. It is a conservative
+screening layer, not semantic entailment or legal verification.
 """
 import re
+from collections import defaultdict
 
 _STOPWORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
-    "has", "have", "in", "into", "is", "it", "of", "on", "or", "that",
-    "the", "their", "this", "to", "under", "was", "were", "what", "when",
-    "which", "who", "with", "you", "your", "shall", "must", "may",
+    "a", "an", "and", "are", "as", "at", "be", "been", "being", "by",
+    "for", "from", "has", "have", "had", "in", "into", "is", "it",
+    "of", "on", "or", "that", "the", "their", "this", "to", "under",
+    "was", "were", "what", "when", "which", "who", "with", "you",
+    "your", "shall", "must", "may", "can", "could", "would", "should",
+    "will", "not", "than", "then", "there", "these", "those",
 }
+_CITATION_RE = re.compile(r"\[([^\[\]]{2,160})\]|\(([^()]{2,160})\)")
 
 
 def _tokens(text):
@@ -22,31 +25,99 @@ def _tokens(text):
     }
 
 
-def validate_answer_support(answer, evidence_text, min_overlap=0.12):
-    """Return sentence-level lexical overlap flags and an overall status."""
-    evidence_tokens = _tokens(evidence_text)
-    sentences = [
-        part.strip() for part in re.split(r"(?<=[.!?])\s+", str(answer or ""))
-        if part.strip()
-    ]
+def _sentences(text):
+    # Avoid treating decimal points and common legal abbreviations as sentence ends.
+    text = re.sub(r"\b(?:No| nos|Dr|Mr|Mrs|Ms|Sec|S|Art|cl)\.", lambda m: m.group(0).replace(".", "<DOT>"), str(text or ""), flags=re.I)
+    parts = re.split(r"(?<=[.!?])\s+|\n+", text)
+    return [p.replace("<DOT>", ".").strip() for p in parts if p.strip()]
+
+
+def _citation_labels(sentence):
+    labels = []
+    for match in _CITATION_RE.finditer(sentence):
+        label = (match.group(1) or match.group(2) or "").strip()
+        if label:
+            labels.append(label)
+    return labels
+
+
+def validate_answer_support(answer, evidence_text, min_overlap=0.12, evidence_by_citation=None):
+    """Return claim-level lexical support, citation presence and citation mapping.
+
+    evidence_by_citation maps a citation label or source identifier to text.
+    When it is absent, aggregate evidence can be checked, but individual
+    citation-to-source attribution is reported as unverified.
+    """
+    evidence_by_citation = evidence_by_citation or {}
+    aggregate_tokens = _tokens(evidence_text)
+    evidence_norm = {str(k).casefold(): str(v or "") for k, v in evidence_by_citation.items()}
     checks = []
-    for sentence in sentences:
-        claim_tokens = _tokens(sentence)
-        overlap = claim_tokens & evidence_tokens
-        ratio = len(overlap) / max(1, len(claim_tokens))
+
+    for sentence in _sentences(answer):
+        labels = _citation_labels(sentence)
+        claim = re.sub(r"\[[^\[\]]+\]|\([^()]+\)", "", sentence).strip()
+        claim_tokens = _tokens(claim)
+        aggregate_overlap = claim_tokens & aggregate_tokens
+        ratio = len(aggregate_overlap) / max(1, len(claim_tokens))
+
+        matched_sources = []
+        citation_support = []
+        for label in labels:
+            candidate = evidence_norm.get(label.casefold())
+            if candidate is None:
+                # Permit a citation label to match a source key by containment.
+                candidate = next((v for k, v in evidence_norm.items()
+                                  if k in label.casefold() or label.casefold() in k), None)
+            if candidate is None:
+                citation_support.append({"citation": label, "mapped": False, "supported_lexically": False})
+                continue
+            source_tokens = _tokens(candidate)
+            source_overlap = claim_tokens & source_tokens
+            source_ratio = len(source_overlap) / max(1, len(claim_tokens))
+            supported = bool(claim_tokens and source_tokens and source_ratio >= min_overlap)
+            citation_support.append({
+                "citation": label, "mapped": True,
+                "overlap_ratio": round(source_ratio, 3),
+                "matched_terms": sorted(source_overlap),
+                "supported_lexically": supported,
+            })
+            if supported:
+                matched_sources.append(label)
+
+        has_citation = bool(labels)
+        mapped_citation = any(item["mapped"] for item in citation_support)
+        claim_supported = bool(claim_tokens and aggregate_tokens and ratio >= min_overlap)
+        if evidence_by_citation and has_citation:
+            claim_supported = bool(matched_sources)
+
         checks.append({
             "claim": sentence,
+            "citation_labels": labels,
+            "has_citation": has_citation,
+            "citation_mapped": mapped_citation,
             "overlap_ratio": round(ratio, 3),
-            "matched_terms": sorted(overlap),
-            "supported_lexically": bool(evidence_tokens and claim_tokens and ratio >= min_overlap),
+            "matched_terms": sorted(aggregate_overlap),
+            "supported_lexically": claim_supported,
+            "citation_checks": citation_support,
         })
 
     unsupported = [item for item in checks if not item["supported_lexically"]]
+    missing_citations = [item for item in checks if not item["has_citation"]]
+    unmapped_citations = [
+        item for item in checks if item["has_citation"] and not item["citation_mapped"]
+    ]
     return {
-        "method": "lexical_overlap_screen",
+        "method": "claim_level_lexical_and_citation_screen",
         "is_lexically_supported": bool(checks) and not unsupported,
+        "citation_complete": bool(checks) and not missing_citations,
+        "all_citations_mapped": not unmapped_citations,
         "checked_claims": len(checks),
         "unsupported_claims": unsupported,
+        "claims_missing_citations": missing_citations,
+        "claims_with_unmapped_citations": unmapped_citations,
         "claim_checks": checks,
-        "limitation": "Lexical overlap is not semantic entailment and does not establish legal correctness.",
+        "limitation": (
+            "Lexical overlap and citation mapping are screening signals only; "
+            "they do not establish semantic entailment, source authority, or legal correctness."
+        ),
     }
