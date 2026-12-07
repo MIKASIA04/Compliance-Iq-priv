@@ -488,7 +488,8 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
 
         answer = _call_groq(question, context_text)
         from ml.citation_validation import validate_answer_support
-        support = validate_answer_support(answer, context_text)
+        evidence_by_citation = {f"{meta.get('source', 'Unknown')} — {meta.get('section', '')}".strip(): doc for doc, meta in zip(documents, metadatas)}
+        support = validate_answer_support(answer, context_text, evidence_by_citation=evidence_by_citation)
 
         return {
             "question": question,
@@ -499,9 +500,9 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             "found_in_regulations": True,
             "citation_support": support,
             "citation_support_status": (
-                "weak_support_detected"
-                if support["unsupported_claims"]
-                else "no_weak_overlap_detected"
+                "citation_review_required"
+                if (support["unsupported_claims"] or not support["citation_complete"] or not support["all_citations_mapped"])
+                else "lexical_screen_passed"
             ),
         }
 
@@ -635,8 +636,11 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             "retrieval_mode": "registry_temporal_rag",
             "text_withheld": not bool(current_docs),
         })
-        if current_docs and source not in sources:
-            sources.append(source)
+        if current_docs:
+            for current_meta in current_metas:
+                current_source = current_meta.get('source', 'Unknown')
+                if current_source not in sources:
+                    sources.append(current_source)
 
     if not graph_context_parts:
         return {
@@ -655,7 +659,12 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
     # Historical text is returned separately for side-by-side review.
     context_text = "\n\n".join(graph_context_parts)
     answer = _call_groq(question, context_text)
-    support = validate_answer_support(answer, context_text)
+    evidence_by_citation = {}
+    for current_docs, current_metas in processed.values():
+        for current_doc, current_meta in zip(current_docs, current_metas):
+            label = f"{current_meta.get('source', 'Unknown')} — {current_meta.get('section', '')}".strip()
+            evidence_by_citation[label] = current_doc
+    support = validate_answer_support(answer, context_text, evidence_by_citation=evidence_by_citation)
 
     return {
         "question": question,
