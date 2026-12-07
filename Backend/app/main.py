@@ -1008,8 +1008,15 @@ def chatbot_ask(
     db: Session = Depends(get_db),
 ):
     from ml.chatbot import answer_question
-    result = answer_question(body.question)
-    return result
+
+    try:
+        return answer_question(body.question)
+    except Exception as exc:
+        logger.exception("Compliance chatbot retrieval failed")
+        raise HTTPException(
+            status_code=503,
+            detail="The regulation assistant is temporarily unavailable.",
+        ) from exc
 
 
 # â”€â”€ START THE SERVER (when running this file directly) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
