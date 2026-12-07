@@ -99,6 +99,8 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 def hash_password(plain_password: str) -> str:
     """Convert a plain password into a bcrypt hash for safe storage."""
+    if len(plain_password.encode("utf-8")) > 72:
+        raise ValueError("Password must be no more than 72 UTF-8 bytes for bcrypt.")
     return pwd_context.hash(plain_password)
 
 
@@ -246,6 +248,13 @@ class CreateUserRequest(BaseModel):
             raise ValueError("A valid email address is required.")
         return value
 
+    @field_validator("password")
+    @classmethod
+    def validate_password_bytes(cls, value: str) -> str:
+        if len(value.encode("utf-8")) > 72:
+            raise ValueError("Password must be no more than 72 UTF-8 bytes.")
+        return value
+
     @field_validator("role")
     @classmethod
     def validate_role(cls, value: str) -> str:
@@ -276,6 +285,14 @@ class TransactionCheckRequest(BaseModel):
 
 class ChatbotRequest(BaseModel):
     question: str = Field(min_length=3, max_length=4000)
+
+    @field_validator("question")
+    @classmethod
+    def validate_question_not_blank(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 3:
+            raise ValueError("Question must contain at least 3 non-whitespace characters.")
+        return value
 
 
 # â”€â”€ APP STARTUP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
