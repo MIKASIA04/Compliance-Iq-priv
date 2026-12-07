@@ -582,14 +582,27 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
 
         # Historical text is returned as comparison material only; it is
         # never mixed into the context used to generate the current-law answer.
-        if compare_versions and original_id != target_id:
-            old_docs, old_metas = _get_current_regulation_chunks(
-                collection, original_id, question, TOP_K
-            )
-            for old_doc, old_meta in zip(old_docs, old_metas):
-                historical_context_parts.append(
-                    f"[HISTORICAL — NOT CURRENT AUTHORITY: {original_id} | {old_meta.get('section', '')}]\n{old_doc}"
+        if compare_versions:
+            # Compare against the immediate predecessor even when initial
+            # semantic retrieval already found the applicable/current edition.
+            from ml.regulation_registry import RELATIONSHIPS
+            predecessor_ids = [
+                old_id for new_id, relation, old_id in RELATIONSHIPS
+                if relation == "SUPERSEDES" and new_id == target_id
+            ]
+            historical_ids = list(dict.fromkeys(
+                predecessor_ids + ([original_id] if original_id != target_id else [])
+            ))
+            for historical_id in historical_ids:
+                old_docs, old_metas = _get_current_regulation_chunks(
+                    collection, historical_id, question, TOP_K
                 )
+                for old_doc, old_meta in zip(old_docs, old_metas):
+                    if old_meta.get("regulation_id") != historical_id:
+                        continue
+                    historical_context_parts.append(
+                        f"[HISTORICAL — NOT CURRENT AUTHORITY: {historical_id} | {old_meta.get('section', '')}]\n{old_doc}"
+                    )
 
         citations.append({
             "source": source,
@@ -642,6 +655,11 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
         "historical_context_count": len(historical_context_parts),
         "historical_comparison": historical_context_parts,
         "citation_support": support,
+        "citation_support_status": (
+            "weak_support_detected"
+            if support["unsupported_claims"]
+            else "no_weak_overlap_detected"
+        ),
     }
 
 
