@@ -16,9 +16,12 @@
 # ============================================================
 
 import os
-from dotenv import load_dotenv
-
-load_dotenv()
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    # Registry-sync tests do not need dotenv; runtime graph builds still read os.environ.
+    pass
 
 NEO4J_URI = os.getenv("NEO4J_URI")
 NEO4J_USERNAME = os.getenv("NEO4J_USERNAME")
