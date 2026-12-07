@@ -39,7 +39,7 @@
 import os
 import json
 from contextlib import asynccontextmanager
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -252,7 +252,7 @@ class TransactionCheckRequest(BaseModel):
 class ChatbotRequest(BaseModel):
     question: str
     use_graph: bool = True
-    as_of: str | None = None
+    as_of: date | None = None
     institution: str | None = None
     compare_versions: bool = False
 
