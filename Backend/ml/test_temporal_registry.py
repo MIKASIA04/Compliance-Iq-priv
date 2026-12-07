@@ -60,3 +60,41 @@ def test_fraud_2024_applies_to_sfb_before_commercial_bank_2026_edition():
 def test_unknown_institution_does_not_match_restricted_scope():
     assert not institution_applies("rbi_kyc_2025", "")
     assert not institution_applies("rbi_kyc_2025", "unknown_entity")
+
+
+
+def test_claim_level_citation_completeness_and_source_mapping():
+    result = validate_answer_support(
+        "The Act requires notice [DPDP Act — Section 5]. "
+        "Every bank must file Form X within 48 hours [RBI KYC — Section 10].",
+        "The Act requires notice to the data principal describing personal data and purpose.",
+        evidence_by_citation={
+            "DPDP Act — Section 5": "The Act requires notice to the data principal describing personal data and purpose.",
+            "RBI KYC — Section 10": "A regulated entity shall verify identity using officially valid documents.",
+        },
+    )
+    assert result["checked_claims"] == 2
+    assert result["citation_complete"]
+    assert not result["all_citations_mapped"] is False
+    assert result["unsupported_claims"]
+    assert result["claim_checks"][0]["citation_checks"][0]["supported_lexically"]
+    assert not result["claim_checks"][1]["citation_checks"][0]["supported_lexically"]
+
+
+def test_claim_without_citation_is_flagged():
+    result = validate_answer_support(
+        "The Act requires notice.",
+        "The Act requires notice to the data principal.",
+    )
+    assert not result["citation_complete"]
+    assert result["claims_missing_citations"]
+
+
+def test_unknown_citation_is_not_treated_as_supported():
+    result = validate_answer_support(
+        "A bank must file a report [Unknown Circular].",
+        "A bank shall maintain records of transactions.",
+        evidence_by_citation={"PMLA": "A bank shall maintain records of transactions."},
+    )
+    assert not result["all_citations_mapped"]
+    assert result["unsupported_claims"]
