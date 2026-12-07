@@ -117,3 +117,15 @@ def test_kyc_scope_unknown_does_not_assume_commercial_bank_replacement():
     assert applicable_version(
         "rbi_kyc_2016", date(2025, 11, 28), "unknown_entity"
     ) == "rbi_kyc_2016"
+
+
+def test_retrieved_2025_kcy_chunk_resolves_to_2016_for_sfb():
+    assert applicable_version(
+        "rbi_kyc_2025", date(2025, 12, 1), "sfb"
+    ) == "rbi_kyc_2016"
+
+
+def test_retrieved_2025_kcy_chunk_is_withheld_for_unknown_institution():
+    assert applicable_version(
+        "rbi_kyc_2025", date(2025, 12, 1), "unknown_entity"
+    ) is None
