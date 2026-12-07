@@ -25,10 +25,20 @@ NEO4J_USERNAME = os.getenv("NEO4J_USERNAME")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 
 # Keep graph IDs and supersession edges in sync with the date-aware registry.
-from ml.regulation_registry import REGULATIONS as REGISTRY, RELATIONSHIPS as REGISTRY_RELATIONSHIPS
+try:
+    from ml.regulation_registry import REGULATIONS as REGISTRY, RELATIONSHIPS as REGISTRY_RELATIONSHIPS
+except ModuleNotFoundError:
+    from regulation_registry import REGULATIONS as REGISTRY, RELATIONSHIPS as REGISTRY_RELATIONSHIPS
 
 REGULATIONS = [
-    (r.id, r.name, r.year, "phased" if r.phased else "registered")
+    {
+        "id": r.id, "name": r.name, "year": r.year,
+        "status": "phased" if r.phased else "registered",
+        "family": r.family,
+        "effective_from": r.effective_from.isoformat() if r.effective_from else None,
+        "repealed_on": r.repealed_on.isoformat() if r.repealed_on else None,
+        "scope": r.scope, "phased": r.phased,
+    }
     for r in REGISTRY
 ]
 
@@ -52,20 +62,20 @@ def main():
 
     with driver.session() as session:
         print("Clearing existing graph...")
-        session.run("MATCH (n) DETACH DELETE n")
+        session.run("MATCH (n:Regulation) DETACH DELETE n")
 
         print("Creating regulation nodes...")
-        for reg_id, name, year, status in REGULATIONS:
+        for regulation in REGULATIONS:
             session.run(
                 """
-                MERGE (r:Regulation {
-                    id: $id, name: $name, year: $year, status: $status
-                })
+                MERGE (r:Regulation {id: $id})
+                SET r.name = $name, r.year = $year, r.status = $status,
+                    r.family = $family, r.effective_from = $effective_from,
+                    r.repealed_on = $repealed_on, r.scope = $scope, r.phased = $phased
                 """,
-                id=reg_id, name=name, year=year, status=status,
+                **regulation,
             )
-            marker = "(current)" if status == "current" else f"({status})"
-            print(f"  + {name} {marker}")
+            print(f"  + {regulation['name']} ({regulation['status']})")
 
         print("Creating relationships...")
         for from_id, rel_type, to_id in RELATIONSHIPS:
