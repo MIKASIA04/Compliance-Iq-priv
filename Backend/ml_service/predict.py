@@ -13,10 +13,9 @@ router = APIRouter()
 )
 def predict(request: PredictionRequest):
     """
-    Temporary prediction endpoint.
-
-    This placeholder will be replaced with the trained ML model
-    during the next stage.
+    Run the existing local transaction-analysis pipeline through the
+    ML service adapter. The adapter delegates to ml.pipeline and does
+    not train or modify the frozen model artifacts.
     """
     result = model.predict(request)
 
