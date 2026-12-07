@@ -19,9 +19,14 @@ Login form is **form-urlencoded**, not JSON (OAuth2 standard).
 Request (form fields):
 
 ```text
-username = "admin@complianceiq.com"
-password = "Admin@1234"
+username = "<email of an account provisioned by your administrator>"
+password = "<that account's password>"
 ```
+
+The API does not ship with default login accounts. For a disposable local demo,
+accounts can be explicitly provisioned using `CREATE_DEMO_USERS=true` and the
+three `DEMO_*_PASSWORD` environment variables described in
+`Backend/SETUP.md`. Disable demo provisioning after setup.
 
 Response `200`:
 
@@ -34,14 +39,6 @@ Response `200`:
   "role": "admin"
 }
 ```
-
-Default accounts:
-
-| Email                                                       | Password     | Role    |
-| ----------------------------------------------------------- | ------------ | ------- |
-| [admin@complianceiq.com](mailto:admin@complianceiq.com)     | Admin@1234   | admin   |
-| [officer@complianceiq.com](mailto:officer@complianceiq.com) | Officer@1234 | officer |
-| [analyst@complianceiq.com](mailto:analyst@complianceiq.com) | Analyst@1234 | analyst |
 
 ### GET `/auth/me`
 
