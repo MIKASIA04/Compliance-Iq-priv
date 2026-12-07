@@ -31,6 +31,20 @@ class TestChatbotRetrieval(unittest.TestCase):
         self.assertEqual(result["sources"], [])
         self.assertIn("knowledge base", result["answer"].lower())
 
+    def test_missing_vectorstore_does_not_recommend_rebuilding_assets(self):
+        with patch.object(chatbot, "_get_collection", return_value=None):
+            result = chatbot.answer_question("What is KYC?")
+        self.assertIn("Restore or reconnect", result["answer"])
+        self.assertNotIn("build_vectorstore", result["answer"])
+        self.assertFalse(result["found_in_regulations"])
+
+    def test_groq_failure_does_not_expose_provider_exception(self):
+        with patch("requests.post", side_effect=RuntimeError("sensitive provider response")):
+            result = chatbot._call_groq("What is KYC?", "Retrieved regulation text")
+        self.assertNotIn("sensitive provider response", result)
+        self.assertIn("AI answer generation is temporarily unavailable", result)
+        self.assertIn("Retrieved regulation text", result)
+
     @patch.object(chatbot, "_call_groq", return_value="Grounded answer [RBI KYC Master Direction].")
     @patch.object(chatbot, "_get_collection", return_value=FakeCollection())
     def test_flat_rag_returns_source_and_citation(self, collection, llm):
