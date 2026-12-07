@@ -38,7 +38,10 @@ def main():
     source_to_regulation_id = {
         "Dpdp 2023": "dpdp_2023",
         "Pmla 2002": "pmla_2002",
-        "Rbi Kyc Master Direction": "rbi_kyc_2023",
+        "Rbi Kyc 2016": "rbi_kyc_2016",
+        "Rbi Kyc 2025": "rbi_kyc_2025",
+        "Rbi Fraud 2024": "rbi_fraud_2024",
+        "Rbi Fraud 2026": "rbi_fraud_2026",
     }
 
     embedder = embedding_functions.SentenceTransformerEmbeddingFunction(
