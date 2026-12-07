@@ -622,10 +622,9 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             "institution": institution,
         }
 
+    # Generate the current-law answer from applicable passages only.
+    # Historical text is returned separately for side-by-side review.
     context_text = "\n\n".join(graph_context_parts)
-    if compare_versions and historical_context_parts:
-        context_text += "\n\nCOMPARISON — HISTORICAL TEXT (not used as current authority):\n"
-        context_text += "\n\n".join(historical_context_parts)
     answer = _call_groq(question, context_text)
     support = validate_answer_support(answer, context_text)
 
