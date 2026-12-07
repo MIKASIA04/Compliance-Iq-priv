@@ -41,10 +41,10 @@ NEO4J_URI=your-existing-neo4j-uri
 NEO4J_USERNAME=your-existing-neo4j-username
 NEO4J_PASSWORD=your-existing-neo4j-password
 ```
-- `SECRET_KEY`: use a cryptographically random secret of at least 32 bytes; never commit it. Set `ENVIRONMENT=production` in production, where the placeholder secret is rejected.
+- `SECRET_KEY`: use a cryptographically random secret of at least 32 UTF-8 bytes; never commit it. Set `ENVIRONMENT=production` in production; startup rejects a missing, placeholder, or shorter production secret.
 - Demo accounts are **not created automatically**. For a disposable local demo only, set `CREATE_DEMO_USERS=true` and provide three unique `DEMO_*_PASSWORD` values of at least 12 characters. Turn this off after initial setup. For real deployments, provision the first administrator through a controlled one-time process.
-- `GROQ_API_KEY`: free, get one at https://console.groq.com/ → API Keys. Required for the chatbot to generate real answers (without it, the chatbot still works but returns raw regulation text instead of a written answer).
-- `NEO4J_*`: only needed if you want to rebuild the knowledge graph (`ml/build_graph.py`). Get a free instance at https://neo4j.com/cloud/aura-free/. Not required for the core API, auth, transactions, or chatbot to work.
+- `GROQ_API_KEY`: get a key at https://console.groq.com/ → API Keys. It is used to generate a concise answer from retrieved regulation excerpts. Without it, the chatbot returns the retrieved regulation text instead of a generated answer.
+- `NEO4J_*`: used when the chatbot attempts graph-based regulation-version resolution. If these values are absent or Neo4j is unreachable, the chatbot falls back to the original retrieved regulation. Do not rebuild or modify the existing graph as part of backend validation.
 
 ## 6. Create the database
 ```
@@ -64,15 +64,11 @@ Confirm that both existing files are present:
 python seed_data.py
 ```
 
-## 9. Build the RAG chatbot's knowledge base
-```
-python ml/extract_regulations.py
-python ml/build_vectorstore.py
-```
-The first command works with zero setup (uses built-in demo regulation chunks if no PDFs are added to `data/regulations/`). The second downloads a small (~90MB) embedding model on first run — one-time, automatic, free.
+## 9. Chatbot knowledge-base prerequisite
+The chatbot requires the existing ChromaDB collection at `./chroma_db` and the `regulations` collection. If it is absent, the API returns a knowledge-base-not-built response rather than performing retrieval. Building or replacing this knowledge base is separate from backend hardening; do not run extraction or vector-store build commands as part of this validation unless you explicitly intend to regenerate those assets.
 
 ## 10. Existing Neo4j knowledge graph
-The backend's regulation chatbot can optionally use the already-configured Neo4j graph. This backend-hardening work does not create, rebuild, migrate, or modify Neo4j data. Do not run `ml/build_graph.py` as part of this validation. Use the existing Neo4j instance and credentials only if graph retrieval is being tested.
+The regulation chatbot can optionally use the already-configured Neo4j graph to resolve superseded regulations to current versions. This backend-hardening work does not create, rebuild, migrate, or modify Neo4j data. Do not run `ml/build_graph.py` as part of this validation. Use the existing Neo4j instance and credentials only if graph retrieval is being tested.
 
 ## 11. Run the servers
 
