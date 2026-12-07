@@ -48,7 +48,6 @@ from pydantic import BaseModel, Field, field_validator
 import re
 from sqlalchemy.orm import Session
 import logging
-from app.ml_client import call_ml_pipeline
 from ml.pipeline import analyze_transaction
 from app.database import (
     Alert, AuditLog, Base, Transaction, User, engine, get_db
@@ -359,17 +358,26 @@ app = FastAPI(
 # Without this, your React frontend (on port 5173) CANNOT call this server
 # (on port 8000). Browsers block it as a security measure.
 # This tells the browser: "yes, requests from these origins are allowed."
+# Comma-separated exact origins. Keep localhost defaults for development;
+# production deployments should set CORS_ORIGINS to their deployed frontend(s).
+_DEFAULT_CORS_ORIGINS = (
+    "http://localhost:5173,"
+    "http://localhost:3000,"
+    "https://complianceiq.vercel.app,"
+    "https://repo-review-hazel.vercel.app"
+)
+CORS_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", _DEFAULT_CORS_ORIGINS).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",            # React dev server (Vite)
-        "http://localhost:3000",            # React dev server (CRA)
-        "https://complianceiq.vercel.app",  # Deployed frontend (update later)
-        "https://repo-review-hazel.vercel.app",  # Nidhi's frontend review build
-    ],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
 
 
