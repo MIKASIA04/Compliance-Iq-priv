@@ -68,6 +68,24 @@ Do not score records until the data dictionary and raw columns confirm these map
 - Record excluded rows and reasons. Publish both the original population counts and the scored population counts.
 - Treat linked-account, device and IP relationships as potential additional analysis, not as inputs to the four-feature frozen model unless the model architecture explicitly supports them.
 
+## Acquisition and audit commands
+
+From the repository's `Backend/` directory, run:
+
+```bash
+python external_validation/acquire_and_audit.py all
+```
+
+The utility uses only the Python standard library. It obtains the versioned metadata and archive URL from the Mendeley public API, applies a 2 GiB download limit, checks the publisher-provided SHA-256 when available, and audits CSV headers, row counts and missing values directly from the ZIP without extracting or altering project data.
+
+It writes only under `Backend/external_validation/data/raw/` and `Backend/external_validation/results/`. It refuses to overwrite an existing archive. If the API/archive endpoint is inaccessible, stop and obtain the versioned archive through the official dataset landing page; do not substitute a different dataset or mirror without documenting and approving the source change.
+
+Offline unit tests:
+
+```bash
+python -m unittest external_validation.test_acquire_and_audit -v
+```
+
 ## Required outputs
 
 1. `source_manifest.json` — source identity, version, licence, file names, hashes, sizes and publisher-reported facts.
