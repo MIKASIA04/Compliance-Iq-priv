@@ -80,12 +80,17 @@ uvicorn app.main:app --reload
 ```
 Runs on http://localhost:8000 — docs at http://localhost:8000/docs
 
-**ML microservice (optional, only if you want the separate MLOps service):**
+The main API currently calls the local `analyze_transaction()` pipeline directly.
+It does **not** require the optional HTTP ML microservice on port 8001.
+
+**Optional standalone ML microservice (only for separate service/API testing):**
 In a second terminal (repeat steps 3's activation first):
 ```
 uvicorn ml_service.main:app --port 8001 --reload
 ```
 Runs on http://localhost:8001 — docs at http://localhost:8001/docs
+
+The standalone service uses the same `ml.pipeline.analyze_transaction()` implementation and the same frozen artifacts. It does not load a second copy of the model.
 
 ## 12. Run the isolated backend tests
 From `Backend/`, with the virtual environment active:
