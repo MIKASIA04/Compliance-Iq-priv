@@ -506,7 +506,7 @@ def get_my_profile(current_user: User = Depends(get_current_user)):
 
 # â”€â”€ CHECK A TRANSACTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 @app.post("/transactions/check", tags=["transactions"])
-async def check_transaction(
+def check_transaction(
     request: TransactionCheckRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -548,6 +548,13 @@ async def check_transaction(
             raise RuntimeError("ML pipeline returned an invalid response.")
         if not {"risk_level", "ml_probability", "flagged"}.issubset(result):
             raise RuntimeError("ML pipeline response is missing required fields.")
+        if result["risk_level"] not in {"HIGH", "MEDIUM", "LOW"}:
+            raise RuntimeError("ML pipeline returned an unsupported risk level.")
+        probability = result["ml_probability"]
+        if isinstance(probability, bool) or not isinstance(probability, (int, float)) or not 0 <= probability <= 1:
+            raise RuntimeError("ML pipeline returned an invalid risk probability.")
+        if not isinstance(result["flagged"], bool):
+            raise RuntimeError("ML pipeline returned an invalid flagged value.")
     except Exception as exc:
         db.rollback()
         logger.exception("Transaction inference failed; transaction was rolled back")
