@@ -19,77 +19,7 @@ REGULATIONS_DIR = "data/regulations"
 OUTPUT_FILE = "data/chunks.json"
 CHUNK_WORD_SIZE = 500
 
-DEMO_CHUNKS = [
-    {
-        "text": "RBI Master Direction on KYC 2023, Section 16(3): Regulated entities shall "
-                "undertake Enhanced Due Diligence for any single transaction exceeding "
-                "Rs. 5,00,000 where the customer's identity has not been verified in "
-                "accordance with prescribed KYC norms.",
-        "source": "RBI KYC Master Direction 2023",
-        "section": "Section 16(3)",
-        "status": "current",
-    },
-    {
-        "text": "RBI Master Direction on KYC 2016, Section 16(3): Regulated entities shall "
-                "undertake due diligence for high value transactions. (Superseded by the "
-                "2023 Master Direction.)",
-        "source": "RBI KYC Master Direction 2016",
-        "section": "Section 16(3)",
-        "status": "superseded",
-    },
-    {
-        "text": "Prevention of Money Laundering Act 2002, Section 3: Whosoever directly or "
-                "indirectly attempts to indulge, knowingly assists, or is a party to any "
-                "process connected with the proceeds of crime, including structuring "
-                "transactions to evade reporting thresholds, commits the offence of "
-                "money laundering.",
-        "source": "PMLA 2002",
-        "section": "Section 3",
-        "status": "current",
-    },
-    {
-        "text": "Prevention of Money Laundering Act 2002, Rule 7: Every reporting entity "
-                "shall furnish information to the Financial Intelligence Unit-India (FIU-IND) "
-                "for all cash transactions of value more than Rs. 10,00,000 or its equivalent "
-                "in foreign currency.",
-        "source": "PMLA 2002",
-        "section": "Rule 7",
-        "status": "current",
-    },
-    {
-        "text": "RBI Digital Lending Guidelines 2022, Section 8: Digital lending apps and "
-                "their partner lenders must complete KYC verification before disbursal of "
-                "any loan amount exceeding Rs. 50,000, regardless of the loan tenure.",
-        "source": "RBI Digital Lending Guidelines 2022",
-        "section": "Section 8",
-        "status": "superseded",
-    },
-    {
-        "text": "RBI Digital Lending Directions 2025 update and supersede the 2022 "
-                "guidelines, extending KYC and disclosure requirements to all digital "
-                "lending platforms including those operating via mobile applications.",
-        "source": "RBI Digital Lending Directions 2025",
-        "section": "General",
-        "status": "current",
-    },
-    {
-        "text": "RBI Fraud Circular 2016: Banks shall treat transactions occurring between "
-                "midnight and 5 AM involving amounts above Rs. 5,00,000 as requiring "
-                "additional scrutiny for potential fraudulent activity.",
-        "source": "RBI Fraud Circular 2016",
-        "section": "General",
-        "status": "current",
-    },
-    {
-        "text": "Digital Personal Data Protection Act 2023: Data fiduciaries must obtain "
-                "verifiable consent before processing personal data, and must implement "
-                "reasonable security safeguards to prevent personal data breaches. Rules "
-                "notified in 2025 are being brought into force in phases.",
-        "source": "DPDP Act 2023 (Rules 2025)",
-        "section": "General",
-        "status": "phased_commencement",
-    },
-]
+# No synthetic regulatory chunks are permitted in the production corpus.
 
 
 def chunk_text(text: str, source_name: str) -> list[dict]:
@@ -102,7 +32,7 @@ def chunk_text(text: str, source_name: str) -> list[dict]:
             "text": " ".join(chunk_words),
             "source": source_name,
             "section": f"chunk_{i // CHUNK_WORD_SIZE + 1}",
-            "status": "current",
+            "status": "unverified",
         })
     return chunks
 
