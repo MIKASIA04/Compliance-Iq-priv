@@ -484,10 +484,9 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
 
         context_text = "\n\n".join(context_parts)
 
-        answer = _call_groq(
-            question,
-            context_text
-        )
+        answer = _call_groq(question, context_text)
+        from ml.citation_validation import validate_answer_support
+        support = validate_answer_support(answer, context_text)
 
         return {
             "question": question,
@@ -496,6 +495,12 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             "citations": citations,
             "retrieval_mode": "flat_rag",
             "found_in_regulations": True,
+            "citation_support": support,
+            "citation_support_status": (
+                "weak_support_detected"
+                if support["unsupported_claims"]
+                else "no_weak_overlap_detected"
+            ),
         }
 
     # --------------------------------------------------------
