@@ -373,13 +373,13 @@ _configured_origin_list = [
     if origin.strip()
 ]
 if os.getenv("ENVIRONMENT", "development").lower() == "production":
-    if not _configured_origin_list:
+    if not _configured_cors_origins or not _configured_cors_origins.strip():
         raise RuntimeError(
             "Set CORS_ORIGINS to the exact deployed frontend origin(s) in production."
         )
     if "*" in _configured_origin_list:
         raise RuntimeError(
-            "Wildcard CORS origins are not allowed when credentials are enabled."
+            "CORS_ORIGINS must not contain a wildcard when credentials are enabled."
         )
     if any(
         not origin.startswith("https://")
