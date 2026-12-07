@@ -25,13 +25,16 @@ except ModuleNotFoundError:
 
 
 # Only exact, unambiguous source labels are mapped here. In particular,
-# labels such as "Rbi Kyc Master Direction" are intentionally NOT mapped:
-# they do not distinguish the 2016 and 2025 instruments.
+# The 2016 Master Direction and the separate 2025 Commercial Banks
+# Directions have distinct exact aliases. Never map one to the other.
 SOURCE_TO_REGULATION_ID = {
     "Dpdp 2023": "dpdp_2023",
     "Pmla 2002": "pmla_2002",
     "Rbi Kyc 2016": "rbi_kyc_2016",
+    "Rbi Kyc Master Direction": "rbi_kyc_2016",
+    "RBI Master Direction - KYC 2016": "rbi_kyc_2016",
     "Rbi Kyc 2025": "rbi_kyc_2025",
+    "RBI (Commercial Banks - KYC) Directions 2025": "rbi_kyc_2025",
     "Rbi Fraud 2024": "rbi_fraud_2024",
     "Rbi Fraud 2026": "rbi_fraud_2026",
 }
