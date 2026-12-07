@@ -421,9 +421,36 @@ def ml_health():
         }
 
         result = analyze_transaction(sample_transaction)
-        required = {"risk_level", "ml_probability", "flagged"}
+        required = {
+            "risk_level",
+            "ml_probability",
+            "flagged",
+            "rule_violations",
+            "shap_explanation",
+            "summary",
+        }
         if not isinstance(result, dict) or not required.issubset(result):
             raise RuntimeError("ML pipeline returned an incomplete response.")
+        probability = result["ml_probability"]
+        if (
+            result["risk_level"] not in {"HIGH", "MEDIUM", "LOW"}
+            or isinstance(probability, bool)
+            or not isinstance(probability, (int, float))
+            or not 0 <= probability <= 1
+            or not isinstance(result["flagged"], bool)
+            or not isinstance(result["rule_violations"], list)
+            or not all(isinstance(item, dict) for item in result["rule_violations"])
+            or not isinstance(result["shap_explanation"], list)
+            or not all(isinstance(item, dict) for item in result["shap_explanation"])
+            or not isinstance(result["summary"], str)
+        ):
+            raise RuntimeError("ML pipeline returned an invalid response.")
+        expected_flagged = (
+            result["risk_level"] in {"HIGH", "MEDIUM"}
+            or bool(result["rule_violations"])
+        )
+        if result["flagged"] != expected_flagged:
+            raise RuntimeError("ML pipeline returned an inconsistent flag.")
         return {
             "status": "healthy",
             "pipeline": "local inference available",
