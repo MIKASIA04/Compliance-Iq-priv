@@ -18,6 +18,9 @@ function sourceLabel(source) {
 
 export default function Chatbot() {
   const [question, setQuestion] = useState("");
+  const [asOf, setAsOf] = useState("");
+  const [institution, setInstitution] = useState("");
+  const [compareVersions, setCompareVersions] = useState(false);
   const [messages, setMessages] = useState([]);
   const [submitting, setSubmitting] = useState(false);
 
@@ -31,7 +34,11 @@ export default function Chatbot() {
     setQuestion("");
 
     try {
-      const response = await askChatbot(trimmed);
+      const response = await askChatbot(trimmed, {
+        asOf,
+        institution,
+        compareVersions,
+      });
       const isPlaceholder = response.answer?.toLowerCase().includes("will be active");
       setMessages((current) => [
         ...current,
@@ -76,7 +83,34 @@ export default function Chatbot() {
             {submitting && <div className="flex items-center gap-2 text-sm text-slate-500"><Loader2 size={16} className="animate-spin" /> Checking the compliance knowledge base…</div>}
           </div>
 
-          <form onSubmit={submitQuestion} className="flex gap-3 border-t border-slate-200 p-5 dark:border-slate-800"><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask a compliance question…" className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:ring-violet-950" /><button disabled={!question.trim() || submitting} className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"><Send size={16} /> Ask</button></form>
+          <form onSubmit={submitQuestion} className="space-y-3 border-t border-slate-200 p-5 dark:border-slate-800">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="space-y-1 text-xs font-medium text-slate-500">Regulation applicable on
+                <input type="date" value={asOf} onChange={(event) => setAsOf(event.target.value)} className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" />
+              </label>
+              <label className="space-y-1 text-xs font-medium text-slate-500">Institution type
+                <select value={institution} onChange={(event) => setInstitution(event.target.value)} className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <option value="">Not specified</option>
+                  <option value="commercial_bank">Commercial bank</option>
+                  <option value="sfb">Small finance bank</option>
+                  <option value="payments_bank">Payments bank</option>
+                  <option value="lab">Local area bank</option>
+                  <option value="rrb">Regional rural bank</option>
+                  <option value="foreign_bank">Foreign bank</option>
+                  <option value="aifi">All India Financial Institution</option>
+                  <option value="nbfc">NBFC</option>
+                </select>
+              </label>
+            </div>
+            <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+              <input type="checkbox" checked={compareVersions} onChange={(event) => setCompareVersions(event.target.checked)} />
+              Include historical text comparison when an earlier version is retrieved
+            </label>
+            <div className="flex gap-3">
+              <input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask a compliance question…" className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:ring-violet-950" />
+              <button disabled={!question.trim() || submitting} className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"><Send size={16} /> Ask</button>
+            </div>
+          </form>
         </section>
       </div>
     </Layout>
