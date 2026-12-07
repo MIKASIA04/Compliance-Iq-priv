@@ -1,0 +1,39 @@
+{
+  "dataset_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+  "note": "KYC scenarios are hypothetical sensitivity bounds, not source-supported mappings and not approved model inputs. No frozen model used.",
+  "base_non_kyc_rules": {"n":100057,"positive":3557,"TP":941,"FP":226,"FN":2616,"TN":96274,"precision":0.8063410454,"recall":0.2645487771,"f1":0.3983911939,"fpr":0.0023419689},
+  "kyc_rule_sensitivity": {
+    "Candidate_A_Full_verified_else_unverified": {"TP":1459,"FP":19613,"FN":2098,"TN":76887,"precision":0.0692388003,"recall":0.4101771155,"f1":0.1184782167,"fpr":0.2032435233},
+    "Candidate_B_Full_or_Partial_verified": {"TP":1070,"FP":4890,"FN":2487,"TN":91610,"precision":0.1795302013,"recall":0.3008152938,"f1":0.2248607755,"fpr":0.0506735751},
+    "Candidate_C_Partial_only_verified": {"TP":3168,"FP":81777,"FN":389,"TN":14723,"precision":0.0372947201,"recall":0.8906381782,"f1":0.0715916024,"fpr":0.8474300518},
+    "KYC_rule_disabled": {"TP":941,"FP":226,"FN":2616,"TN":96274,"precision":0.8063410454,"recall":0.2645487771,"f1":0.3983911939,"fpr":0.0023419689}
+  },
+  "by_status": {
+    "FAILED":{"n":3997,"positive":233,"TP":19,"FP":10,"FN":214,"TN":3754,"precision":0.6551724138,"recall":0.0815450644,"f1":0.1450381679,"fpr":0.0026567481},
+    "REVERSED":{"n":1012,"positive":108,"TP":88,"FP":3,"FN":20,"TN":901,"precision":0.967032967,"recall":0.8148148148,"f1":0.8844221106,"fpr":0.0033185841},
+    "SUCCESS":{"n":95048,"positive":3216,"TP":834,"FP":213,"FN":2382,"TN":91619,"precision":0.7965616046,"recall":0.2593283582,"f1":0.3912737509,"fpr":0.0023194529}
+  },
+  "by_month": {
+    "2024-01":{"n":8432,"positive":306,"TP":69,"FP":10,"FN":237,"TN":8116,"precision":0.8734177215,"recall":0.2254901961,"f1":0.3584415584,"fpr":0.0012306178},
+    "2024-02":{"n":8094,"positive":298,"TP":72,"FP":16,"FN":226,"TN":7780,"precision":0.8181818182,"recall":0.2416107383,"f1":0.3730569948,"fpr":0.0020523345},
+    "2024-03":{"n":8496,"positive":290,"TP":73,"FP":26,"FN":217,"TN":8180,"precision":0.7373737374,"recall":0.2517241379,"f1":0.3753213368,"fpr":0.0031684134},
+    "2024-04":{"n":8152,"positive":261,"TP":85,"FP":26,"FN":176,"TN":7865,"precision":0.7657657658,"recall":0.3256704981,"f1":0.4569892473,"fpr":0.0032948929},
+    "2024-05":{"n":8477,"positive":284,"TP":92,"FP":25,"FN":192,"TN":8168,"precision":0.7863247863,"recall":0.323943662,"f1":0.4588528678,"fpr":0.0030513853},
+    "2024-06":{"n":8207,"positive":330,"TP":70,"FP":20,"FN":260,"TN":7857,"precision":0.7777777778,"recall":0.2121212121,"f1":0.3333333333,"fpr":0.0025390377},
+    "2024-07":{"n":8514,"positive":301,"TP":90,"FP":16,"FN":211,"TN":8197,"precision":0.8490566038,"recall":0.2990033223,"f1":0.4422604423,"fpr":0.001948131},
+    "2024-08":{"n":8616,"positive":273,"TP":80,"FP":18,"FN":193,"TN":8325,"precision":0.8163265306,"recall":0.293040293,"f1":0.4312668464,"fpr":0.0021574973},
+    "2024-09":{"n":8240,"positive":327,"TP":77,"FP":15,"FN":250,"TN":7898,"precision":0.8369565217,"recall":0.2354740061,"f1":0.3675417661,"fpr":0.0018956148},
+    "2024-10":{"n":8312,"positive":366,"TP":74,"FP":17,"FN":292,"TN":7929,"precision":0.8131868132,"recall":0.2021857923,"f1":0.3238512035,"fpr":0.0021394412},
+    "2024-11":{"n":8128,"positive":227,"TP":76,"FP":19,"FN":151,"TN":7882,"precision":0.8,"recall":0.3348017621,"f1":0.4720496894,"fpr":0.0024047589},
+    "2024-12":{"n":8389,"positive":294,"TP":83,"FP":18,"FN":211,"TN":8077,"precision":0.8217821782,"recall":0.2823129252,"f1":0.4202531646,"fpr":0.0022235948}
+  },
+  "by_scenario": {
+    "ACCOUNT_TAKEOVER":{"n":1050,"TP":843,"FP":0,"FN":207,"TN":0,"recall":0.8028571429},
+    "CIRCULAR_TRANSFER":{"n":352,"TP":0,"FP":0,"FN":352,"TN":0,"recall":0},
+    "HIGH_VELOCITY":{"n":702,"TP":95,"FP":0,"FN":607,"TN":0,"recall":0.1353276353},
+    "MERCHANT_FRAUD":{"n":368,"TP":1,"FP":0,"FN":367,"TN":0,"recall":0.0027173913},
+    "SHARED_DEVICE_MULE":{"n":558,"TP":2,"FP":0,"FN":556,"TN":0,"recall":0.0035842294},
+    "SMURFING":{"n":527,"TP":0,"FP":0,"FN":527,"TN":0,"recall":0}
+  },
+  "derived_tx_count_7d":{"mean":0.4862628302,"median":0,"p95":2,"max":29,"zero":70620,"gt20":100}
+}
