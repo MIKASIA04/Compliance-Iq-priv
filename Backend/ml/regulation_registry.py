@@ -75,6 +75,14 @@ def status_as_of(reg_id, as_of, institution=None):
     return StatusResult("current", since=reg.effective_from)
 
 def applicable_version(reg_id, as_of, institution=None):
+    """Resolve the applicable edition for a date and, when known, institution.
+
+    Supersession edges are not assumed to replace an instrument for entities
+    outside the successor's stated scope. If retrieval starts from an
+    out-of-scope successor, walk back to the nearest in-scope predecessor.
+    """
+    if reg_id not in REGISTRY_BY_ID:
+        raise KeyError(reg_id)
     seen, current = set(), reg_id
     while current not in seen:
         seen.add(current)
@@ -84,7 +92,13 @@ def applicable_version(reg_id, as_of, institution=None):
         if reg.effective_from and as_of < reg.effective_from:
             prior = _predecessors(current)
             if not prior:
-                return current
+                return current if institution is None or institution_applies(current, institution) else None
+            current = prior[0]
+            continue
+        if institution is not None and not institution_applies(current, institution):
+            prior = _predecessors(current)
+            if not prior:
+                return None
             current = prior[0]
             continue
         active = [
