@@ -37,6 +37,11 @@ class TestCreateUserRequest(unittest.TestCase):
         with self.assertRaises(ValidationError):
             CreateUserRequest(email="user@example.com", password="short")
 
+    def test_rejects_password_over_bcrypt_utf8_byte_limit(self):
+        # 36 two-byte characters fit the character limit but exceed 72 UTF-8 bytes.
+        with self.assertRaises(ValidationError):
+            CreateUserRequest(email="user@example.com", password="é" * 36)
+
 
 class TestTransactionCheckRequest(unittest.TestCase):
     def valid_payload(self):
@@ -96,6 +101,10 @@ class TestChatbotRequest(unittest.TestCase):
     def test_accepts_normal_question(self):
         request = ChatbotRequest(question="What is the KYC requirement?")
         self.assertIn("KYC", request.question)
+
+    def test_rejects_whitespace_only_question(self):
+        with self.assertRaises(ValidationError):
+            ChatbotRequest(question="   ")
 
 
 if __name__ == "__main__":
