@@ -24,7 +24,7 @@ REGULATIONS = [
     Regulation("pmla_2002","Prevention of Money Laundering Act 2002",2002,"pmla",date(2005,7,1)),
     Regulation("rbi_digital_lending_2022","RBI Digital Lending Guidelines 2022",2022,"lending",date(2022,9,2),date(2025,5,8),"regulated_entities"),
     Regulation("rbi_digital_lending_2025","RBI Digital Lending Directions 2025",2025,"lending",date(2025,5,8),scope="regulated_entities"),
-    Regulation("rbi_fraud_2016","RBI Master Directions on Frauds 2016",2016,"fraud",date(2016,7,1),scope="legacy-banking-entities"),
+    Regulation("rbi_fraud_2016","RBI Master Directions on Frauds 2016",2016,"fraud",date(2016,7,1),scope="banks_and_select_fis"),
     Regulation("rbi_fraud_2024","RBI Fraud Risk Management Directions 2024",2024,"fraud",date(2024,7,15),scope="banks_and_select_fis"),
     Regulation("rbi_fraud_2026","RBI (Commercial Banks - Fraud Risk Management) Directions 2026",2026,"fraud",date(2026,7,31),scope="commercial_banks"),
     Regulation("dpdp_2023","Digital Personal Data Protection Act 2023",2023,"dpdp",phased=True,scope="phased_commencement"),
