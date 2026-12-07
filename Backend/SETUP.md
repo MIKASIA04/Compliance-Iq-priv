@@ -9,8 +9,8 @@ Follow these steps in order on a fresh clone. Skipping steps will cause errors.
 
 ## 2. Clone and enter the Backend folder
 ```
-git clone https://github.com/MIKASIA04/Compliance-Iq.git
-cd Compliance-Iq/Backend
+git clone https://github.com/MIKASIA04/Compliance-Iq-priv.git
+cd Compliance-Iq-priv/Backend
 ```
 
 ## 3. Create and activate a virtual environment
@@ -30,13 +30,19 @@ pip install -r requirements.txt
 ## 5. Create your own `.env` file
 This is **not** in the repo (secrets aren't committed). Create `Backend/.env` with:
 ```
-SECRET_KEY=any-random-string-here
+SECRET_KEY=generate-a-long-random-secret
+ENVIRONMENT=development
+CREATE_DEMO_USERS=true
+DEMO_ADMIN_PASSWORD=choose-a-unique-password-12-chars-min
+DEMO_OFFICER_PASSWORD=choose-another-unique-password
+DEMO_ANALYST_PASSWORD=choose-a-third-unique-password
 GROQ_API_KEY=your-groq-key-here
-NEO4J_URI=neo4j+s://xxxxx.databases.neo4j.io
-NEO4J_USERNAME=neo4j
-NEO4J_PASSWORD=your-neo4j-password
+NEO4J_URI=your-existing-neo4j-uri
+NEO4J_USERNAME=your-existing-neo4j-username
+NEO4J_PASSWORD=your-existing-neo4j-password
 ```
-- `SECRET_KEY`: make up any random string, used to sign login tokens.
+- `SECRET_KEY`: use a cryptographically random secret of at least 32 bytes; never commit it. Set `ENVIRONMENT=production` in production, where the placeholder secret is rejected.
+- Demo accounts are **not created automatically**. For a disposable local demo only, set `CREATE_DEMO_USERS=true` and provide three unique `DEMO_*_PASSWORD` values of at least 12 characters. Turn this off after initial setup. For real deployments, provision the first administrator through a controlled one-time process.
 - `GROQ_API_KEY`: free, get one at https://console.groq.com/ → API Keys. Required for the chatbot to generate real answers (without it, the chatbot still works but returns raw regulation text instead of a written answer).
 - `NEO4J_*`: only needed if you want to rebuild the knowledge graph (`ml/build_graph.py`). Get a free instance at https://neo4j.com/cloud/aura-free/. Not required for the core API, auth, transactions, or chatbot to work.
 
@@ -44,12 +50,7 @@ NEO4J_PASSWORD=your-neo4j-password
 ```
 python app/database.py
 ```
-Creates `complianceiq.db` with default users:
-| Email | Password | Role |
-|---|---|---|
-| admin@complianceiq.com | Admin@1234 | admin |
-| officer@complianceiq.com | Officer@1234 | officer |
-| analyst@complianceiq.com | Analyst@1234 | analyst |
+Creates the database tables. It does **not** create default users unless the opt-in demo settings above are configured before starting the API.
 
 ## 7. Verify the approved ML artifacts
 Confirm that both existing files are present:
