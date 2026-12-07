@@ -555,6 +555,7 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             continue
 
         reg = REGISTRY_BY_ID[target_id]
+        current_docs, current_metas = [], []
         if target_id not in processed:
             current_docs, current_metas = _get_current_regulation_chunks(
                 collection, target_id, question, TOP_K
