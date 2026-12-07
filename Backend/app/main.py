@@ -498,6 +498,13 @@ def login(
             # Lock the account for 15 minutes
             user.locked_until = datetime.utcnow() + timedelta(minutes=15)
             user.failed_login_count = 0
+            write_audit_log(
+                db,
+                "login_locked",
+                "Account locked for 15 minutes after repeated failed login attempts",
+                user_id=user.id,
+                ip=ip,
+            )
             db.commit()
             raise HTTPException(
                 status_code=429,
