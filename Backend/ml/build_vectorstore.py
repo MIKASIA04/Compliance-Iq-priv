@@ -70,7 +70,7 @@ def main():
             "source": c.get("source", "Unknown"),
             "section": c.get("section", ""),
             "status": c.get("status", "current"),
-            "regulation_id": source_to_regulation_id.get(
+            "regulation_id": c.get("regulation_id") or source_to_regulation_id.get(
                 c.get("source", ""),
                 ""
             ),
@@ -82,7 +82,7 @@ def main():
     missing_ids = [
         c.get("source", "Unknown")
         for c in chunks
-        if not source_to_regulation_id.get(c.get("source", ""), "")
+        if not (c.get("regulation_id") or source_to_regulation_id.get(c.get("source", ""), ""))
     ]
 
     if missing_ids:
