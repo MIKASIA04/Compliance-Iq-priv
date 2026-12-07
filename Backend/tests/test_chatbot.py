@@ -3,6 +3,7 @@
 All ChromaDB, Neo4j and LLM dependencies are mocked. These tests do not
 rebuild or modify the knowledge base or existing Neo4j graph.
 """
+import os
 import unittest
 from unittest.mock import patch
 
@@ -39,8 +40,9 @@ class TestChatbotRetrieval(unittest.TestCase):
         self.assertFalse(result["found_in_regulations"])
 
     def test_groq_failure_does_not_expose_provider_exception(self):
-        with patch("requests.post", side_effect=RuntimeError("sensitive provider response")):
-            result = chatbot._call_groq("What is KYC?", "Retrieved regulation text")
+        with patch.dict(os.environ, {"GROQ_API_KEY": "ci-test-key"}):
+            with patch("requests.post", side_effect=RuntimeError("sensitive provider response")):
+                result = chatbot._call_groq("What is KYC?", "Retrieved regulation text")
         self.assertNotIn("sensitive provider response", result)
         self.assertIn("AI answer generation is temporarily unavailable", result)
         self.assertIn("Retrieved regulation text", result)
