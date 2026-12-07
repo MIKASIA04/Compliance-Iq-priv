@@ -51,7 +51,7 @@ def _successors(reg_id):
 def _predecessors(reg_id):
     return [old for new, rel, old in RELATIONSHIPS if rel == "SUPERSEDES" and new == reg_id]
 
-def status_as_of(reg_id, as_of):
+def status_as_of(reg_id, as_of, institution=None):
     reg = REGISTRY_BY_ID[reg_id]
     if reg.phased:
         return StatusResult("unknown", reason="Phased commencement is not modelled at provision level.")
@@ -60,15 +60,21 @@ def status_as_of(reg_id, as_of):
     successors = _successors(reg_id)
     if any(REGISTRY_BY_ID[s].effective_from is None for s in successors):
         return StatusResult("unknown", reason="A superseding instrument has no verified effective date.")
-    active = [REGISTRY_BY_ID[s] for s in successors if REGISTRY_BY_ID[s].effective_from <= as_of]
+    active = [
+        REGISTRY_BY_ID[s] for s in successors
+        if REGISTRY_BY_ID[s].effective_from <= as_of
+        and (institution is None or institution_applies(s, institution))
+    ]
     if active:
         latest = max(active, key=lambda x:x.effective_from)
         return StatusResult("superseded", latest.id, latest.effective_from)
-    if reg.repealed_on and as_of >= reg.repealed_on:
+    if reg.repealed_on and as_of >= reg.repealed_on and (
+        institution is None or institution_applies(reg_id, institution)
+    ):
         return StatusResult("repealed", since=reg.repealed_on)
     return StatusResult("current", since=reg.effective_from)
 
-def applicable_version(reg_id, as_of):
+def applicable_version(reg_id, as_of, institution=None):
     seen, current = set(), reg_id
     while current not in seen:
         seen.add(current)
@@ -81,8 +87,12 @@ def applicable_version(reg_id, as_of):
                 return current
             current = prior[0]
             continue
-        active = [REGISTRY_BY_ID[s] for s in _successors(current)
-                  if REGISTRY_BY_ID[s].effective_from and REGISTRY_BY_ID[s].effective_from <= as_of]
+        active = [
+            REGISTRY_BY_ID[s] for s in _successors(current)
+            if REGISTRY_BY_ID[s].effective_from
+            and REGISTRY_BY_ID[s].effective_from <= as_of
+            and (institution is None or institution_applies(s, institution))
+        ]
         if not active:
             return current
         current = max(active, key=lambda x:x.effective_from).id
