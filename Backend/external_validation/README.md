@@ -76,9 +76,17 @@ From the repository's `Backend/` directory, run:
 python external_validation/acquire_and_audit.py all
 ```
 
-The utility uses only the Python standard library. It obtains the versioned metadata and archive URL from the Mendeley public API, applies a 2 GiB download limit, checks the publisher-provided SHA-256 when available, and audits CSV headers, row counts and missing values directly from the ZIP without extracting or altering project data.
+The utility uses only the Python standard library. The Mendeley Data API documentation specifies OAuth2/OIDC authentication for dataset metadata and archive endpoints. API access requires a registered client; Mendeley currently asks users to contact `data-queries@mendeley.com` with a contact email, name, and brief use case to register one. Do not use legacy Mendeley OAuth clients.
 
-It writes only under `Backend/external_validation/data/raw/` and `Backend/external_validation/results/`. It refuses to overwrite an existing archive. If the API/archive endpoint is inaccessible, stop and obtain the versioned archive through the official dataset landing page; do not substitute a different dataset or mirror without documenting and approving the source change.
+After obtaining an access token through the documented OIDC/OAuth2 flow, set `MENDELEY_ACCESS_TOKEN` in the local environment. The utility applies a 2 GiB download limit, checks archive size and publisher-provided SHA-256 when available, and audits CSV headers, row counts and missing values directly from the ZIP without extracting or altering project data. The token is not written to the manifest.
+
+If API client registration is not practical, download the versioned ZIP manually from the official [dataset landing page](https://data.mendeley.com/datasets/wsc4tkgk26/1), then audit it with:
+
+```bash
+python external_validation/acquire_and_audit.py audit --archive /path/to/downloaded_dataset.zip
+```
+
+The audit writes only under `Backend/external_validation/results/`. Do not substitute a different dataset or mirror without documenting and approving the source change.
 
 Offline unit tests:
 
