@@ -252,6 +252,9 @@ class TransactionCheckRequest(BaseModel):
 class ChatbotRequest(BaseModel):
     question: str
     use_graph: bool = True
+    as_of: str | None = None
+    institution: str | None = None
+    compare_versions: bool = False
 
 
 # â”€â”€ APP STARTUP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -907,7 +910,13 @@ def chatbot_ask(
     if not question:
         raise HTTPException(status_code=422, detail="Question cannot be empty.")
 
-    result = answer_question(question, use_graph=body.use_graph)
+    result = answer_question(
+        question,
+        use_graph=body.use_graph,
+        as_of=body.as_of,
+        institution=body.institution,
+        compare_versions=body.compare_versions,
+    )
     # Keep a stable response contract for the React client while preserving
     # the detailed citation metadata returned by the retrieval layer.
     result.setdefault("question", question)
