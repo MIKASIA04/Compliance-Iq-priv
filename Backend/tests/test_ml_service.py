@@ -28,6 +28,52 @@ class TestMLServiceHTTP(unittest.TestCase):
             "summary": "No risk indicators.",
         }
 
+    @patch("ml_service.model_loader.analyze_transaction", return_value={
+        "risk_level": "INVALID",
+        "ml_probability": 0.12,
+        "flagged": False,
+        "rule_violations": [],
+        "shap_explanation": [],
+        "summary": "Invalid risk label.",
+    })
+    def test_predict_rejects_invalid_risk_level(self, mocked):
+        response = self.client.post(
+            "/predict",
+            json={
+                "sender_account": "ACC001",
+                "receiver_account": "ACC002",
+                "amount": 1000,
+                "transaction_type": "transfer",
+                "hour_of_day": 12,
+                "tx_count_7d": 1,
+                "kyc_verified": True,
+            },
+        )
+        self.assertEqual(response.status_code, 503)
+
+    @patch("ml_service.model_loader.analyze_transaction", return_value={
+        "risk_level": "LOW",
+        "ml_probability": 1.5,
+        "flagged": False,
+        "rule_violations": [],
+        "shap_explanation": [],
+        "summary": "Invalid probability.",
+    })
+    def test_predict_rejects_probability_out_of_range(self, mocked):
+        response = self.client.post(
+            "/predict",
+            json={
+                "sender_account": "ACC001",
+                "receiver_account": "ACC002",
+                "amount": 1000,
+                "transaction_type": "transfer",
+                "hour_of_day": 12,
+                "tx_count_7d": 1,
+                "kyc_verified": True,
+            },
+        )
+        self.assertEqual(response.status_code, 503)
+
     @patch("ml_service.model_loader.analyze_transaction")
     def test_predict_returns_pipeline_result(self, mocked):
         mocked.return_value = self.inference_result()
