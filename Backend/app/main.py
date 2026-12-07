@@ -117,6 +117,11 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
 
 
+def password_fits_bcrypt(plain_password: str) -> bool:
+    """Return whether a password fits bcrypt's 72-byte UTF-8 input limit."""
+    return len(plain_password.encode("utf-8")) <= 72
+
+
 def create_access_token(user_id: str, email: str, role: str) -> str:
     """
     Create a JWT token â€” a signed "ID badge" valid for 8 hours.
@@ -483,9 +488,8 @@ def login(
 
     # Step 4: Verify password. bcrypt accepts at most 72 UTF-8 bytes.
     # Treat oversized input as a failed login instead of passing it to bcrypt.
-    password_bytes = form_data.password.encode("utf-8")
     password_matches = (
-        len(password_bytes) <= 72
+        password_fits_bcrypt(form_data.password)
         and verify_password(form_data.password, user.hashed_password)
     )
     if not password_matches:
