@@ -74,6 +74,15 @@ def status_as_of(reg_id, as_of, institution=None):
         return StatusResult("repealed", since=reg.repealed_on)
     return StatusResult("current", since=reg.effective_from)
 
+_KNOWN_INSTITUTIONS = {
+    "commercial_bank", "commercial_banks", "bank", "sbi", "new_bank",
+    "sfb", "small_finance_bank", "payments_bank", "payment_bank",
+    "lab", "local_area_bank", "rrb", "foreign_bank", "aifi",
+    "nbfc", "housing_finance_company", "cooperative_bank",
+    "urban_cooperative_bank", "rural_cooperative_bank",
+}
+
+
 def applicable_version(reg_id, as_of, institution=None):
     """Resolve the applicable edition for a date and, when known, institution.
 
@@ -83,6 +92,10 @@ def applicable_version(reg_id, as_of, institution=None):
     """
     if reg_id not in REGISTRY_BY_ID:
         raise KeyError(reg_id)
+    if institution is not None:
+        entity = institution.strip().lower().replace(" ", "_")
+        if entity not in _KNOWN_INSTITUTIONS:
+            return None
     seen, current = set(), reg_id
     while current not in seen:
         seen.add(current)
