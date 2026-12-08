@@ -117,9 +117,9 @@ The checked-in output `results/reproducible_external_ml_results.json` was genera
 | New external-only model | Precision | Recall | F1 | FPR | ROC-AUC | PR-AUC |
 |---|---:|---:|---:|---:|---:|---:|
 | Four-feature baseline | 0.9272 | 0.5601 | 0.6984 | 0.00155 | 0.8927 | 0.6824 |
-| 18 prior-only temporal features | 0.8872 | 0.3343 | 0.4856 | 0.00150 | 0.8420 | 0.5134 |
+| 18 prior-only temporal features (verified rerun) | 0.8902 | 0.3328 | 0.4845 | 0.00145 | 0.8396 | 0.5083 |
 
-These results supersede neither the old saved working-paper numbers nor the separate deterministic-rule evaluation. They are a fresh experiment, with a different explicit feature definition and pinned environment. The four-feature baseline outperforms the 18-feature model on this holdout. In particular, the 18-feature model's recall falls substantially for account takeover; neither model detects merchant-fraud or circular-transfer positives at threshold 0.50. The additional features therefore do **not** demonstrate an improvement and must not be presented as a superior network model.
+These results supersede neither the old saved working-paper numbers nor the separate deterministic-rule evaluation. They are a fresh experiment, with a different explicit feature definition and pinned environment. The four-feature baseline outperforms the 18-feature model on this holdout. In the verified rerun, the 18-feature model's recall is especially low for account takeover (12.4%); neither model detects merchant-fraud or circular-transfer positives at threshold 0.50. The 18-feature model detects 35/100 shared-device-mule positives (35.0%). The additional features therefore do **not** demonstrate an improvement and must not be presented as a superior network model.
 
 The 18 features summarize sender, receiver, device, IP, and sender-receiver-pair activity over prior 7- or 30-day windows. KYC is excluded because the dataset does not define a valid Boolean mapping. The models are external-only XGBoost models; they are not GNNs and do not test transfer of the frozen IFCB model.
 
