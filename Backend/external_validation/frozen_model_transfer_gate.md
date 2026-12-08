@@ -12,6 +12,16 @@ The committed IFCB artifacts are read-only inputs for this work:
 
 Do not retrain, replace, rewrite, or reserialize either artifact. The model's expected feature order in `Backend/ml/pipeline.py` is `amount`, `hour_of_day`, `tx_count_7d`, `kyc_verified`.
 
+## Original training dataset preservation
+
+The original training dataset is also a protected, read-only artifact:
+
+- `Backend/dataset/transactions.csv` — Git blob SHA `63eaea6d3c58efe8a3682fd92cd9e84fb9492d9f`
+
+This SHA was checked on the current backend-hardening branch on 8 December 2026. The current backend PR and external-validation PR changed-file lists do not include this dataset. The model and SHAP artifact Git blob SHAs remain `de4dd9226adc682b1b2f06c55cab603e81ca9f79` and `cd82b0f4c1de65d2e42eff8adc841358d7048d4a`, respectively.
+
+All transfer diagnostics must operate on the separate external archive or disposable derived files. Do not regenerate, overwrite, normalize in place, or commit a modified copy over the original dataset. Any future training-data inspection must be read-only; any transformed analysis copy must be written outside `Backend/dataset/`.
+
 ## Feature-by-feature transfer validity
 
 | Model input | Candidate external construction | Decision |
