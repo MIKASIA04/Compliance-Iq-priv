@@ -119,3 +119,48 @@ The RBI amendment index now lists **27 November 2026** KYC amendment directions 
 The umbrella circular is now identified, but predecessor mapping is **not yet complete**. Next inspect its annex for the exact withdrawn KYC circulars/instructions and map each entry to the relevant institution class. For each entity-specific 2025 direction, record (a) its own scope, (b) its repeal clause, (c) annex-listed predecessor circular IDs relevant to that class, (d) amendment instruments and paragraph-level effects, and (e) the consolidated version date. Only then create registry edges. Keep legacy documents queryable for historical as-of dates and preserve the distinction between repeal of a circular and a later direction superseding a particular instrument.
 
 No production registry, extraction allow-list, source PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
+
+
+## Addendum — annex-level predecessor evidence (8 December 2026)
+
+### The RBI annex does identify the 2016 KYC Master Direction
+
+The annex linked from RBI/2025-26/100 was opened and searched directly. It lists:
+
+- Annex item 94: **DBR.AML.BC.No.81/14.01.001/2015-16**, *Master Direction - Know Your Customer (KYC) Direction, 2016 (Updated as on 06-11-2024)*, dated 6 November 2024.
+- Annex item 95: **DOR.AML.REC.49/14.01.001/2024-25**, *Amendment to the Master Direction - Know Your Customer (KYC) Direction, 2016*, dated 6 November 2024.
+- Annex item 407: the same KYC Master Direction, earlier updated as on 9 August 2019.
+- Annex item 408: **DBR.AML.BC.No.11/14.01.001/2019-20**, *Amendment to Master Direction (MD) on KYC*, dated 9 August 2019.
+- Annex item 514: **DBR.AML.BC.48/14.01.01/2016-17**, *Compliance to Provisions of Master Direction on Know Your Customer (KYC)*, dated 15 December 2016.
+- Annex item 515: **DBR.AML.BC.47/14.01.01/2016-17**, *Amendment to Master Direction on Know Your Customer*, dated 8 December 2016.
+
+RBI annex source: https://www.rbi.org.in/Scripts/NotificationUserWithdrawnCircular.aspx
+
+This establishes that the 2016 Master Direction and at least these listed amendments are among the circulars withdrawn by the umbrella circular with immediate effect. It does **not** establish that the 2016 Master Direction was the sole predecessor for every institution class: the same annex also lists distinct older institution/department-specific KYC material, including RRB/RCB and UCB circulars.
+
+### Evidence of additional institution-specific legacy instructions
+
+The annex includes older RRB/RCB KYC material, for example:
+
+- **RPCD.RRB.RCB.AML.BC.No.39/07.51.018/2014-15**, dated 31 October 2014, concerning KYC/AML/CFT clarifications for RRBs and RCBs.
+- **RPCD.RRB.RCB.AML.BC.No.31/07.51.018/2014-15**, dated 9 September 2014, concerning customer due diligence measures.
+- **RPCD.RRB.RCB.AML.BC.No.14/07.51.018/2014-15**, dated 21 July 2014, concerning KYC/AML/CFT and PMLA obligations.
+
+The annex also includes historic UCB KYC circulars, for example **UBD.BPD.(PCB).MC.No./12.05.001/2010-2011**, dated 1 July 2010, and **UBD.BPD.(PCB).MC.No.16/12.05.001/2010-2011**, also dated 1 July 2010.
+
+Therefore the correct data model is not simply “all 2025 instruments supersede one 2016 ID”. The registry should represent (i) the 2016 Master Direction withdrawal, (ii) legacy class-specific circular withdrawals, and (iii) each entity-specific 2025 KYC direction as a current consolidated instrument, with source-specific relationships and evidence. A withdrawal event is not automatically identical to a direct one-to-one supersession edge.
+
+### Cross-check from RBI's separate authorised-person circular
+
+RBI/2025-26/99, dated 28 November 2025, says the 2016 Master Direction has been substituted by KYC instructions applicable separately to each type of DoR-regulated entity. For authorised persons not regulated by DoR, the circular directs application of the NBFC KYC Directions, 2025. This is useful explicit transition evidence for that circular's stated authorised-person scope, but should not be stretched beyond its scope.
+
+Official RBI source: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13169&Mode=0
+
+### Updated implementation decision
+
+- The 2016 KYC Master Direction is now confirmed in the withdrawal annex; the prior audit's statement that predecessor identities were wholly unresolved should be narrowed accordingly.
+- The 2016 direction can be recorded as a withdrawn historical instrument, with withdrawal effective 28 November 2025 under RBI/2025-26/100.
+- Do not yet create a blanket direct `SUPERSEDES` edge from every 2025 institution-specific direction to the 2016 ID. The annex shows additional class-specific legacy circulars, and a complete predecessor map requires matching the relevant annex entries to each class and checking each direction's repeal clause.
+- Do not delete historical instruments or their source text: historical as-of retrieval and the RBI saving clause require retention of legacy content, with current-status metadata distinguished from historical validity and saved proceedings.
+
+No application code, registry, source PDFs, vector store, graph database, IFCB-10K, frozen model artifacts or frontend source was modified.
