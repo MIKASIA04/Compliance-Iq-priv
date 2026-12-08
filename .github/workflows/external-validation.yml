@@ -31,3 +31,27 @@ jobs:
         run: |
           python -m unittest external_validation.test_evaluate_rules -v
           python -m unittest external_validation.test_reproducible_benchmark -v
+
+  frozen-model-sensitivity:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install frozen inference dependencies
+        run: python -m pip install -r requirements-ml-smoke.txt requests==2.34.2
+      - name: Run read-only frozen-model KYC sensitivity experiment
+        run: |
+          python -m external_validation.run_frozen_model_sensitivity \
+            --model ml/model.pkl \
+            --output external_validation/results/frozen_model_kyc_sensitivity.json
+      - name: Upload exploratory sensitivity results
+        uses: actions/upload-artifact@v4
+        with:
+          name: frozen-model-kyc-sensitivity
+          path: Backend/external_validation/results/frozen_model_kyc_sensitivity.json
+          if-no-files-found: error
