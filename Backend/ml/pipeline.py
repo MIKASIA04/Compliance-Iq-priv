@@ -43,11 +43,17 @@ def _load_models():
             "do not retrain or overwrite them during runtime startup."
         )
 
+    # Load both artifacts into local variables first. If the explainer is
+    # corrupt or incompatible, do not leave a half-initialized global model
+    # that makes later calls skip the loader and fail unpredictably in SHAP.
     with open(model_path, "rb") as f:
-        _model = pickle.load(f)
+        loaded_model = pickle.load(f)
 
     with open(explainer_path, "rb") as f:
-        _explainer = pickle.load(f)
+        loaded_explainer = pickle.load(f)
+
+    _model = loaded_model
+    _explainer = loaded_explainer
 
 # â”€â”€ SHAP explanation helper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
