@@ -13,6 +13,12 @@ on:
       - "Backend/external_validation/**"
       - "Backend/ml/rule_engine.py"
       - ".github/workflows/external-validation.yml"
+  workflow_dispatch:
+    inputs:
+      dataset_release_url:
+        description: "Direct URL to the audited ZIP asset attached to a GitHub Release"
+        required: true
+        type: string
 
 jobs:
   offline-tests:
@@ -33,6 +39,7 @@ jobs:
           python -m unittest external_validation.test_reproducible_benchmark -v
 
   frozen-model-sensitivity:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -44,12 +51,18 @@ jobs:
           python-version: "3.11"
       - name: Install frozen inference dependencies
         run: python -m pip install -r requirements-ml-smoke.txt requests==2.34.2
-      - name: Run read-only frozen-model KYC sensitivity experiment
+      - name: Download and verify audited external dataset
         env:
-          MENDELEY_ACCESS_TOKEN: ${{ secrets.MENDELEY_ACCESS_TOKEN }}
+          DATASET_RELEASE_URL: ${{ inputs.dataset_release_url }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output external_validation/mendeley_dataset_v1.zip "$DATASET_RELEASE_URL"
+          echo "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b  external_validation/mendeley_dataset_v1.zip" | sha256sum --check
+      - name: Run read-only frozen-model KYC sensitivity experiment
         run: |
           python -m external_validation.run_frozen_model_sensitivity \
             --model ml/model.pkl \
+            --dataset-zip external_validation/mendeley_dataset_v1.zip \
             --output external_validation/results/frozen_model_kyc_sensitivity.json
       - name: Upload exploratory sensitivity results
         uses: actions/upload-artifact@v4
