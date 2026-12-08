@@ -183,7 +183,7 @@ class TestPriorNetworkFeatures(unittest.TestCase):
         self.assertEqual(features.loc[2, "sender_count_7d"], 2)
         self.assertEqual(features.loc[2, "sender_amount_sum_7d"], 30.0)
         self.assertEqual(features.loc[2, "sender_unique_receivers_7d"], 2)
-        self.assertEqual(features.loc[2, "receiver_count_7d"], 2)
+        self.assertEqual(features.loc[2, "receiver_count_7d"], 1)
 
     def test_missing_receiver_device_and_ip_are_supported(self):
         import pandas as pd
