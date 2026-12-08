@@ -31,11 +31,23 @@ def _sentences(text):
 
 
 def _citation_labels(sentence):
+    """Extract bracket citations and citation-shaped parenthetical references.
+
+    Ordinary prose parentheses must not make a claim appear cited.
+    """
     labels = []
     for match in _CITATION_RE.finditer(sentence):
-        label = (match.group(1) or match.group(2) or "").strip()
-        if label:
-            labels.append(label)
+        square_label, paren_label = match.groups()
+        label = (square_label or paren_label or "").strip()
+        if not label:
+            continue
+        if paren_label and not re.search(
+            r"\b(?:section|sec\.?|rule|article|art\.?|clause|paragraph|schedule|regulation|direction|circular|notification|order|guideline|rbi|pmla|dpdp|act)\b|§|\b(?:19|20)\d{2}\b",
+            label,
+            flags=re.I,
+        ):
+            continue
+        labels.append(label)
     return labels
 
 
@@ -120,7 +132,7 @@ def validate_answer_support(answer, evidence_text, min_overlap=0.12, evidence_by
         "method": "claim_level_lexical_and_citation_screen",
         "is_lexically_supported": bool(checks) and not unsupported,
         "citation_complete": bool(checks) and not missing_citations,
-        "all_citations_mapped": not unmapped_citation_items,
+        "all_citations_mapped": bool(checks) and not unmapped_citation_items,
         "checked_claims": len(checks),
         "unsupported_claims": unsupported,
         "claims_missing_citations": missing_citations,
