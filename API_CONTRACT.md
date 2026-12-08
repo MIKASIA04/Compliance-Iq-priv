@@ -19,8 +19,8 @@ Login form is **form-urlencoded**, not JSON (OAuth2 standard).
 Request (form fields):
 
 ```text
-username = "admin@complianceiq.com"
-password = "Admin@1234"
+username = "<email of an administrator-provisioned account>"
+password = "<that account's password>"
 ```
 
 Response `200`:
@@ -39,9 +39,6 @@ Default accounts:
 
 | Email                                                       | Password     | Role    |
 | ----------------------------------------------------------- | ------------ | ------- |
-| [admin@complianceiq.com](mailto:admin@complianceiq.com)     | Admin@1234   | admin   |
-| [officer@complianceiq.com](mailto:officer@complianceiq.com) | Officer@1234 | officer |
-| [analyst@complianceiq.com](mailto:analyst@complianceiq.com) | Analyst@1234 | analyst |
 
 ### GET `/auth/me`
 
