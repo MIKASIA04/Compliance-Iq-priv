@@ -4,7 +4,10 @@ on:
   pull_request:
     paths:
       - "Backend/ml_service/**"
+      - "Backend/ml/chatbot.py"
+      - "Backend/ml/citation_validation.py"
       - "Backend/tests/test_ml_service.py"
+      - "Backend/tests/test_chatbot_citation_screening.py"
       - ".github/workflows/ml-service-safety.yml"
   push:
     branches: [main]
@@ -31,4 +34,6 @@ jobs:
       - name: Run ML service safety tests
         env:
           PYTHONPATH: .
-        run: python -m unittest tests.test_ml_service -v
+        run: |
+          python -m unittest tests.test_ml_service -v
+          python -m unittest tests.test_chatbot_citation_screening -v
