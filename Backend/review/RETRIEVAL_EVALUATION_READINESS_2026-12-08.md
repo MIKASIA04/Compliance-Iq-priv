@@ -48,3 +48,18 @@ This record does not authorize or perform Neo4j access, ChromaDB access or mutat
 - `python data/eval/make_questions.py --questions-only --output /tmp/complianceiq-questions.json` generates the question JSON and exits before opening `data/chunks.json`.
 - `python -m pytest -q data/eval/test_question_set.py` verifies the 63-question total, category counts, unique IDs, source/anchor fields, disabled fraud items pending corpus indexing, and six enabled out-of-corpus abstention checks.
 - This structural validation does not establish that legal anchors are accurate, current, or semantically sufficient. It does not invoke retrieval services.
+
+
+## Automated anchor audit result — 8 December 2026
+
+The latest completed automated audit generated a machine-readable artifact and reported 71 anchor records across 51 primary questions:
+
+| Heuristic status | Records |
+|---|---:|
+| Exact-match heuristic pass | 28 |
+| Version-ambiguous match | 21 |
+| Anchor not found | 13 |
+| Version-ambiguous review | 6 |
+| Low question-overlap review | 3 |
+
+The workflow completed successfully because the audit is report-only; it does **not** mean the anchors passed. Human semantic/legal validation was explicitly not performed. The KYC corpus uses a generic source label that cannot prove 2016-versus-2025 provenance. The 13 unmatched phrases and all ambiguous/low-overlap records remain unresolved; do not convert heuristic statuses into legal validation or retrieval-quality scores. The audit artifact is retained by GitHub Actions for the run associated with the question-set update.
