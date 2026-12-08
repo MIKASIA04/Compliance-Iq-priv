@@ -209,7 +209,9 @@ def main():
     }
     args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))
-    print(f"Saved {args.output}")\n    print(f"Saved {args.predictions}")
+    print(f"Saved {args.output}")
+    prediction_rows.to_csv(args.predictions, index=False)
+    print(f"Saved {args.predictions}")
 
 
 if __name__ == "__main__":
