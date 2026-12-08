@@ -60,6 +60,14 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+def validate_demo_user_configuration() -> None:
+    """Prevent opt-in demo credentials from ever provisioning in production."""
+    is_production = os.getenv("ENVIRONMENT", "development").lower() == "production"
+    demo_enabled = os.getenv("CREATE_DEMO_USERS", "false").lower() == "true"
+    if is_production and demo_enabled:
+        raise RuntimeError("CREATE_DEMO_USERS must be disabled in production.")
+
+
 def safe_json(obj):
     import numpy as np
     if isinstance(obj, np.ndarray):
@@ -308,6 +316,7 @@ class ChatbotRequest(BaseModel):
 # Use it for one-time setup: creating tables and optional demo accounts.
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    validate_demo_user_configuration()
     logger.info("ComplianceIQ starting up...")
 
     # Create all database tables if they don't exist yet.
