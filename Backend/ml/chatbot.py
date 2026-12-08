@@ -721,9 +721,12 @@ if __name__ == "__main__":
         f'\nQ: "{test_question}"'
     )
 
+    # Running this module directly is a local smoke check, not an implicit
+    # request to contact Neo4j. GraphRAG requires an explicit opt-in.
+    enable_graph = os.getenv("COMPLIANCEIQ_ENABLE_LIVE_GRAPHRAG") == "1"
     result = answer_question(
         test_question,
-        use_graph=True
+        use_graph=enable_graph
     )
 
     print(
