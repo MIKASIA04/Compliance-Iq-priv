@@ -25,7 +25,7 @@ The supplied V1 archive passed ZIP integrity checks. The audit recorded 100,057 
 There are two different questions:
 
 - **Within-dataset external benchmark:** train an external-only model on the chronological training partition and test it on the later external partition. The four-feature baseline and the 18 prior-only network-feature experiment belong here. These results are reproducible external experiments, but they are not transfer of the frozen IFCB model.
-- **Frozen IFCB-model transfer:** load the existing committed IFCB model without retraining and run inference on the external test records. This remains outstanding. The frozen model expects `amount`, `hour_of_day`, `tx_count_7d`, and Boolean `kyc_verified`. The external source only defines categorical `kyc_level` values and does not define their Boolean semantics. Any Full=1 / Partial-or-Minimal=0 mapping is a proxy and must be explicitly disclosed; it is not an authoritative equivalence. The source timestamp timezone is unspecified, and external `tx_count_7d` is historically derived while the IFCB training generator sampled it independently.
+- **Frozen IFCB-model transfer:** load the existing committed IFCB model without retraining and run inference on the external test records. This remains outstanding. The frozen model expects `amount`, `hour_of_day`, `tx_count_7d`, and Boolean `kyc_verified`. The external source only defines categorical `kyc_level` values and does not define their Boolean semantics. Any Full=1 / Partial-or-Minimal=0 mapping is a proxy and must be explicitly disclosed; it is not an authoritative equivalence. The source timestamp timezone is unspecified, and external `tx_count_7d` is historically derived while the IFCB training generator sampled it independently. An explicitly authorised exploratory sensitivity run has now been completed and is reported below; it does not remove these semantic limitations.
 
 Never claim the external-only models demonstrate cross-dataset transfer.
 
@@ -73,7 +73,7 @@ These are saved working-paper results from the separate external benchmark packa
 ## Remaining work
 
 1. Optionally recover the original historical runner package if those older working-paper metrics must be independently audited; the new reproducible experiment is already included and has its own output.
-2. Execute the frozen IFCB model inference-only on the external test partition when the exact committed binary can be loaded safely. Do not overwrite it; document the KYC proxy limitation and feature-distribution shift.
+2. Review the completed frozen-model KYC sensitivity output and decide whether to request source-author clarification. Definitive transfer validation remains blocked by the undocumented Boolean KYC semantics and unresolved timestamp timezone.
 3. Run full backend tests and deployment smoke tests in the intended environment.
 4. Build and test the frontend; replace or label hard-coded demo dashboard and notification values and fix chatbot citation rendering.
 5. Finish paper placeholders only from verified outputs and author confirmations.
@@ -127,12 +127,30 @@ Limitations remain: synthetic labels/data, one chronological holdout, unspecifie
 
 ## Frozen IFCB-model KYC sensitivity workflow
 
-The frozen-model runner reads the original model artifact only and verifies the external archive SHA-256 before evaluation. Mendeley Data's dataset ZIP metadata endpoint requires OAuth2 authentication. The CI workflow reads a repository Actions secret named `MENDELEY_ACCESS_TOKEN` as a bearer token; the credential is not stored in source control or emitted in the result file.
+The frozen-model runner reads the original model artifact only and verifies the external archive SHA-256 before evaluation. The completed GitHub Actions run retrieved the versioned private-repository release asset using the GitHub CLI and verified the pinned SHA-256 before inference. The result was uploaded as the `frozen-model-kyc-sensitivity` Actions artifact and then committed to `results/frozen_model_kyc_sensitivity.json`.
 
-If the secret is not configured, the run stops with an explicit message. For local/offline execution, supply the audited archive directly:
+For local/offline execution, supply the audited archive directly:
 
 ```bash
 python -m external_validation.run_frozen_model_sensitivity --model ml/model.pkl --dataset-zip /path/to/audited-dataset.zip --output external_validation/results/frozen_model_kyc_sensitivity.json
 ```
 
 The supplied archive must match SHA-256 `6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b`. Both reported slices remain sensitivity analyses: Full-KYC-only and the explicitly exploratory all-row proxy.
+
+
+## Frozen-model sensitivity results (8 December 2026)
+
+The manually dispatched workflow completed successfully (GitHub Actions run 48003295822). Both the offline validation job and frozen-model sensitivity job passed. The release archive download and SHA-256 verification passed before inference. The exact committed model artifact was loaded read-only (SHA-256 `86f34989a7cb12efec507da9a1363e68644d8b3943787cd2e2b3e9dcfde62891`); it was not retrained or serialized.
+
+The output is committed at `results/frozen_model_kyc_sensitivity.json`.
+
+| Frozen-model sensitivity slice | n | Positives | Precision | Recall | F1 | FPR | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full-KYC-only test subset | 15,992 | 541 | 0.5828 | 0.3253 | 0.4176 | 0.00815 | 0.6948 | 0.2720 |
+| All-row exploratory KYC proxy | 20,012 | 682 | 0.3129 | 0.3592 | 0.3345 | 0.02783 | 0.6888 | 0.2397 |
+
+At the existing threshold 0.40, the Full-KYC-only confusion matrix is TN=15,325, FP=126, FN=365, TP=176. The all-row proxy confusion matrix is TN=18,792, FP=538, FN=437, TP=245.
+
+Interpretation: these are exploratory sensitivity results, not definitive transfer validation. The Full-KYC-only result is conditional on the subset and cannot represent population-wide performance. The all-row result assumes Full=1, Partial=0, Minimal=0 without source-authoritative support. The timestamp timezone is unspecified, and the derived prior-only `tx_count_7d` has a different data-generating process from the independently sampled IFCB training feature. The source dataset is synthetic. Do not claim real-bank or production generalisation, and do not tune the deployed threshold from this experiment.
+
+The workflow and result do not modify IFCB-10K, the frozen model or SHAP artifacts, Neo4j, ChromaDB, or frontend files.
