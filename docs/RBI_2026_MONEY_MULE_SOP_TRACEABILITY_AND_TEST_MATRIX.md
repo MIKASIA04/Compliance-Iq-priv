@@ -1,0 +1,159 @@
+# ComplianceIQ — RBI 2026 money-mule SOP test and traceability matrix
+
+**Status:** implementation acceptance criteria; no production code changes  
+**Date:** 8 December 2026  
+**Companion:** `docs/RBI_2026_MONEY_MULE_SOP_IMPLEMENTATION_SPEC.md`
+
+## 1. Source-backed requirements and precise clock starts
+
+The final RBI Commercial Banks amendment text and the final Local Area Banks amendment text support the following workflow sequence. The official notification descriptions confirm the same six institution-specific amendment instruments and default commencement date. Exact paragraph numbering and all institution-specific differences remain subject to full-document comparison.
+
+| ID | Requirement | Trigger / clock start | Deadline / outcome | Source status |
+|---|---|---|---|---|
+| R01 | Use objective parameters and suitable technology/other solutions; mitigate erroneous identification of genuine accounts/transactions | Ongoing monitoring | Document safeguards and review false-positive outcomes | Final CB and LAB text surfaced |
+| R02 | Debit hold may be placed on transaction amount or account; high degree of suspicion and appropriately higher-level approval required; avoid mechanical account-level holds | Bank identifies highly suspicious transaction/account | Approval precedes bank-initiated hold | Final CB and LAB text surfaced |
+| R03 | Notify account holder with reasons, removal process, officer contact details and request explanation/documents | Debit hold placed | Prompt digital notification where mobile/email is on record; otherwise by EOD next working day; customer explanation due within 7 calendar days from debit-hold date | Final CB and LAB text surfaced |
+| R04 | Examine explanation/documents and decide remove vs continue+refer | Explanation received | Promptly and no later than 7 calendar days from receipt | Final CB and LAB text surfaced |
+| R05 | If no explanation arrives, continue hold and refer with reasons | Notification sent | If no explanation within 7 calendar days from notifying customer | Final CB and LAB text surfaced |
+| R06 | Notify customer of remove/continue decision | Decision made | Prompt digital notification; otherwise by EOD next working day | Final CB and LAB text surfaced |
+| R07 | Conduct EDD | Report to Jurisdictional Police Authority | EDD of the account | Final CB and LAB text surfaced |
+| R08 | Comply with statutory directions from police/competent authority/court/tribunal | Valid direction received | Comply; notify customer promptly digitally or by EOD next working day otherwise | Final CB and LAB text surfaced |
+| R09 | If no valid direction specifically requiring continuation is received, remove hold on day 31, subject to satisfactory EDD; otherwise continue and apply relevant inoperative-account instructions | Referral to authority | 30 calendar days from referral; action on 31st day | Final CB and LAB text surfaced |
+| R10 | Notify customer of removal or continuation after 30-day review | Day-31 outcome | Prompt digital notice; otherwise by EOD next working day | Final CB and LAB text surfaced |
+| R11 | Designate nodal officers, publish contact details, acknowledge and resolve complaints, maintain MIS | Complaint received | Acknowledge on receipt; resolve within 30 calendar days | Final CB and LAB text surfaced |
+| R12 | Retain debit-hold amount/account, dates, reasons and correspondence | Hold placed | Five years from date of hold | Final CB text surfaced; verify exact text/paragraph in all six |
+| R13 | Effective date | Individual bank adoption | 1 July 2027 by default, or earlier date chosen by bank | RBI press release and individual direction text |
+
+**Clock separation is essential:**
+- Customer explanation deadline: seven calendar days from the date of debit hold.
+- No-response branch: seven calendar days from notifying the customer.
+- Bank decision after receiving explanation: seven calendar days from receipt of explanation.
+- Authority response window: 30 calendar days from referral; conditional release on day 31.
+- Complaint resolution: 30 calendar days from complaint receipt.
+
+Do not collapse these into one generic “7-day timer”.
+
+Primary source excerpts:
+- Commercial Banks final direction: https://rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13763
+- Local Area Banks final direction: https://rbi.org.in/scripts/NotificationUser.aspx?Id=13765&Mode=0
+- Payments Banks final direction: https://rbi.org.in/scripts/NotificationUser.aspx?Id=13768&Mode=0
+- Small Finance Banks final direction: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13764&Mode=0
+- RBI press release: https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062
+
+## 2. Six-instrument comparison status
+
+| Instrument | Identifier | Common SOP objective confirmed | Full detailed clause comparison |
+|---|---|---|---|
+| Commercial Banks | RBI/2026-27/311 | Yes | Core SOP text surfaced; primary detailed baseline |
+| Small Finance Banks | RBI/2026-27/312 | Yes | Full paragraph-level comparison pending |
+| Local Area Banks | RBI/2026-27/313 | Yes | Core SOP text surfaced; exact differences pending |
+| Regional Rural Banks | RBI/2026-27/314 | Yes | Full paragraph-level comparison pending |
+| Urban Co-operative Banks | RBI/2026-27/315 | Yes | Full paragraph-level comparison pending |
+| Payments Banks | RBI/2026-27/316 | Yes | Core SOP excerpts surfaced; full paragraph-level comparison pending |
+
+The RBI press release confirms all six instruments and their commencement rule. Search-result excerpts from the Commercial Banks, LAB and Payments Banks documents show materially similar core workflow language. That is not a substitute for comparing the full texts of all six.
+
+## 3. State machine proposal
+
+This is an engineering proposal derived from the regulatory workflow, not a statutory taxonomy.
+
+```text
+ALERTED
+  -> UNDER_REVIEW
+  -> HIGHLY_SUSPICIOUS_ASSESSED
+  -> PENDING_APPROVAL
+  -> HOLD_ACTIVE
+  -> CUSTOMER_NOTIFIED
+  -> AWAITING_CUSTOMER_EXPLANATION
+       -> EXPLANATION_RECEIVED
+            -> DECISION_PENDING
+                 -> HOLD_RELEASED
+                 -> HOLD_CONTINUED_AND_REFERRED
+       -> NO_EXPLANATION_WITHIN_WINDOW
+            -> HOLD_CONTINUED_AND_REFERRED
+  -> EDD_IN_PROGRESS
+  -> AUTHORITY_RESPONSE_WINDOW
+       -> VALID_CONTINUATION_DIRECTION
+            -> HOLD_CONTINUES
+       -> NO_CONTINUATION_DIRECTION_BY_DAY_30
+            -> EDD_SATISFACTORY -> HOLD_RELEASED_ON_DAY_31
+            -> EDD_NOT_SATISFACTORY -> HOLD_CONTINUES_AND_INOPERATIVE_ACCOUNT_RULES
+  -> CUSTOMER_NOTIFIED_OF_OUTCOME
+  -> CLOSED_OR_CONTINUING_UNDER_VALID_DIRECTION
+```
+
+A separate authority-directed hold path must be supported: a valid competent-authority instruction is not the same as a bank-initiated hold approved through the bank's own SOP.
+
+## 4. Acceptance tests
+
+### Detection and decision governance
+- AT01: ordinary suspicious alert cannot directly transition to `HOLD_ACTIVE`.
+- AT02: model output alone cannot create or approve a hold.
+- AT03: a hold requires a high-suspicion rationale and authorised higher-level approval.
+- AT04: amount hold and account-level hold are separate scopes.
+- AT05: account-level hold records why amount-level hold was insufficient and captures approval.
+- AT06: false-positive safeguards and analyst override/review are auditable.
+
+### Customer notice and explanation
+- AT07: digital notification is due promptly when a mobile/email address is on record.
+- AT08: non-digital notification deadline is EOD of next working day.
+- AT09: notice contains reasons, removal process, concerned officer contact details and explanation/document request.
+- AT10: explanation due date is calculated from hold date, not notification delivery date.
+- AT11: no-response decision branch is calculated from notification date.
+- AT12: receipt of an explanation starts a separate seven-calendar-day decision clock.
+- AT13: every decision and its customer notification are timestamped.
+
+### Authority referral, EDD and release
+- AT14: continuation-and-referral requires documented reasons.
+- AT15: referral records the jurisdictional police authority, channel/reference and sent timestamp.
+- AT16: referral timestamp starts the 30-calendar-day authority window.
+- AT17: only a direction issued under relevant/appropriate statutory provisions and specifically requiring continuation blocks the conditional day-31 release path.
+- AT18: no qualifying direction + satisfactory EDD permits release on day 31.
+- AT19: no qualifying direction + unsatisfactory EDD does not auto-release; apply the relevant inoperative-account instructions.
+- AT20: valid direction received at any point is complied with and customer notification is recorded.
+- AT21: release never deletes the original hold event or supporting evidence.
+
+### Complaints, audit and retention
+- AT22: nodal officer assignment and published contact details are versioned.
+- AT23: complaint acknowledgement timestamp is recorded on receipt.
+- AT24: complaint resolution SLA is 30 calendar days.
+- AT25: complaint MIS captures status, owner, due date and resolution.
+- AT26: hold record captures amount/account scope, start/release dates, reason, correspondence and responsible actors.
+- AT27: retention clock starts on hold placement and is at least five years, subject to other applicable obligations.
+- AT28: all transitions are append-only/auditable; correction uses a compensating event, not destructive update.
+- AT29: bank-specific early adoption date is recorded with source/evidence and is not assumed for other banks.
+- AT30: default activation remains 1 July 2027 when no earlier bank adoption is evidenced.
+
+## 5. Required event fields (engineering proposal)
+
+Every workflow event should include:
+- `event_id`, `case_id`, `event_type`, `occurred_at`, `recorded_at`, `actor_id`, `actor_role`
+- `institution_type`, `bank_policy_version`, `regulatory_instrument_id`, `regulatory_version`
+- `account_reference_token` (avoid unnecessary raw account numbers), `transaction_reference` where relevant
+- `decision_reason`, `evidence_refs`, `model_version`, `rule_version` where relevant
+- `hold_scope` (amount/account), `hold_amount`, `approval_ref`, `authority_direction_ref`
+- `customer_notice_channel`, `notice_sent_at`, `notice_delivery_status`
+- `explanation_received_at`, `referral_sent_at`, `edd_status`, `edd_completed_at`
+- `next_deadline_at`, `deadline_basis`, `release_reason`, `retention_until`
+
+Do not store full sensitive documents in generic audit rows; store access-controlled evidence references and integrity hashes. Define access controls and retention under the institution's policy and applicable law before production use.
+
+## 6. Explicit non-goals
+
+This specification does not authorise:
+- Automatic debit holds from a model score.
+- A universal rupee threshold imported from the September 2026 draft.
+- Extending this bank-specific SOP to NBFCs, AIFIs or ARCs without a corresponding applicable instrument.
+- Assuming the exact same paragraph numbering/wording across all six institutions.
+- Treating the five-year retention rule as a complete data-retention policy for all other personal data.
+- Implementing the SOP before the relevant bank's effective/adoption date.
+
+## 7. Source gaps blocking production implementation
+
+1. Obtain all six complete official amendment texts and calculate SHA-256 hashes.
+2. Compare definitions, SOP steps, footnotes, Responsible Business Conduct cross-references and retention clauses line by line.
+3. Verify the precise five-year record set and paragraph number for each instrument.
+4. Verify exact bank-specific early-adoption mechanics and how adoption is evidenced.
+5. Have institution-specific compliance/legal owners approve policy mapping before production deployment.
+
+Until those gaps close, this matrix is a development/test plan, not a production legal ruleset.
