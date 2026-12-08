@@ -18,6 +18,8 @@ from sklearn.metrics import precision_score, recall_score, roc_auc_score
 
 EXPECTED_ROWS = 20012
 EXPECTED_POSITIVES = 682
+EXPECTED_SHA256 = "8384f2c2f3aa334f427f9127e7c7de92837ec66d84dbf102c257383f16950179"
+THRESHOLD = 0.50
 SCENARIOS = (
     "ACCOUNT_TAKEOVER", "HIGH_VELOCITY", "SHARED_DEVICE_MULE",
     "SMURFING", "MERCHANT_FRAUD", "CIRCULAR_TRANSFER",
@@ -44,6 +46,9 @@ def evaluate(frame, probability_col, prediction_col):
         raise ValueError("fraud_label must contain only 0/1")
     if not pd.Series(probability).between(0, 1).all():
         raise ValueError(f"{probability_col} must be within [0,1]")
+    expected_prediction = (probability >= THRESHOLD).astype(int)
+    if not (prediction == expected_prediction).all():
+        raise ValueError(f"{prediction_col} does not match probability threshold {THRESHOLD}")
     tn, fp, fn, tp = confusion_matrix(y, prediction, labels=[0, 1]).ravel()
     scenarios = {}
     for name in SCENARIOS:
@@ -76,6 +81,9 @@ def main():
     args = parser.parse_args()
 
     raw = args.csv.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != EXPECTED_SHA256:
+        raise ValueError(f"Prediction export SHA-256 mismatch: {digest}")
     frame = pd.read_csv(args.csv)
     required = {"transaction_id", "timestamp", "fraud_label", "fraud_scenario"}
     for probability_col, prediction_col in MODELS.values():
@@ -96,7 +104,7 @@ def main():
     result = {
         "export": {
             "filename": args.csv.name,
-            "sha256": hashlib.sha256(raw).hexdigest(),
+            "sha256": digest,
             "rows": len(frame),
             "unique_transaction_ids": int(frame["transaction_id"].nunique()),
             "positive_labels": int(frame["fraud_label"].sum()),
