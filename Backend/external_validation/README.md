@@ -110,15 +110,15 @@ Run from this directory (install `requirements-experiments.txt` first):
 python run_reproducible_benchmark.py --archive /path/to/mendeley_dataset_v1.zip --output results/reproducible_external_ml_results.json
 ```
 
-The checked-in output `results/reproducible_external_ml_results.json` was generated from the uploaded archive whose SHA-256 is `6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b`. Environment versions used: NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, XGBoost 3.1.3.
+The checked-in output `results/reproducible_external_ml_results.json` was regenerated after correcting device/IP unique-account cardinality and was generated from the uploaded archive whose SHA-256 is `6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b`. Environment versions used for the verified rerun: NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, XGBoost 3.1.3.
 
 | New external-only model | Precision | Recall | F1 | FPR | ROC-AUC | PR-AUC |
 |---|---:|---:|---:|---:|---:|---:|
 | Four-feature baseline | 0.9272 | 0.5601 | 0.6984 | 0.00155 | 0.8927 | 0.6824 |
-| 18 prior-only temporal features (verified rerun) | 0.8902 | 0.3328 | 0.4845 | 0.00145 | 0.8396 | 0.5083 |
+| 18 prior-only temporal features (corrected account-cardinality rerun) | 0.8872 | 0.3343 | 0.4856 | 0.00150 | 0.8420 | 0.5134 |
 
-These results supersede neither the old saved working-paper numbers nor the separate deterministic-rule evaluation. They are a fresh experiment, with a different explicit feature definition and pinned environment. The four-feature baseline outperforms the 18-feature model on this holdout. In the verified rerun, the 18-feature model's recall is especially low for account takeover (12.4%); neither model detects merchant-fraud or circular-transfer positives at threshold 0.50. The 18-feature model detects 35/100 shared-device-mule positives (35.0%). The additional features therefore do **not** demonstrate an improvement and must not be presented as a superior network model.
+These results supersede neither the old saved working-paper numbers nor the separate deterministic-rule evaluation. They are a fresh experiment, with a different explicit feature definition and pinned environment. The four-feature baseline outperforms the 18-feature model on this holdout. In the verified rerun, the 18-feature model's recall is especially low for account takeover (12.4%); neither model detects merchant-fraud or circular-transfer positives at threshold 0.50. The corrected 18-feature model detects 36/100 shared-device-mule positives (36.0%). The additional features therefore do **not** demonstrate an improvement and must not be presented as a superior network model.
 
-The 18 features summarize sender, receiver, device, IP, and sender-receiver-pair activity over prior 7- or 30-day windows. KYC is excluded because the dataset does not define a valid Boolean mapping. The models are external-only XGBoost models; they are not GNNs and do not test transfer of the frozen IFCB model.
+The 18 features summarize sender, receiver, device, IP, and sender-receiver-pair activity over prior 7- or 30-day windows. Device/IP account-cardinality features count both sender and receiver accounts involved in each historical event; their corresponding unique-sender features count senders only. KYC is excluded because the dataset does not define a valid Boolean mapping. The models are external-only XGBoost models; they are not GNNs and do not test transfer of the frozen IFCB model.
 
 Limitations remain: synthetic labels/data, one chronological holdout, unspecified timestamp timezone, failed/reversed transactions included in observed activity histories, no threshold tuning, and no repeated-seed uncertainty estimates. These results do not establish real-bank performance or production readiness.
