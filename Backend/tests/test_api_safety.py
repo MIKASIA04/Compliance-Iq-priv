@@ -116,6 +116,16 @@ class TestApiSafety(unittest.TestCase):
         self.assertEqual(alert.status, "open")
         self.assertEqual(alert.risk_level, "high")
 
+    def test_commit_failure_rolls_back_transaction_and_alert(self):
+        with patch.object(main, "analyze_transaction", return_value=self.flagged_result()):
+            with patch.object(self.db, "commit", side_effect=RuntimeError("database write failed")):
+                with self.assertRaises(HTTPException) as caught:
+                    main.check_transaction(self.request(), self.user, self.db)
+
+        self.assertEqual(caught.exception.status_code, 503)
+        self.assertEqual(self.db.query(Transaction).count(), 0)
+        self.assertEqual(self.db.query(Alert).count(), 0)
+
     def test_inference_exception_rolls_back_pending_transaction(self):
         with patch.object(main, "analyze_transaction", side_effect=RuntimeError("model unavailable")):
             with self.assertRaises(HTTPException) as caught:
