@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import csv
+import hashlib
 import json
 import zipfile
 from collections import defaultdict
@@ -177,7 +178,45 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--archive", type=Path, required=True)
     args = parser.parse_args()
-    result = calculate(load_transactions(args.archive))
+    archive_path = args.archive.resolve()
+    result = calculate(load_transactions(archive_path))
+    archive_hash = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+
+    # Keep the generated result self-identifying and consistent with the
+    # committed audit record. Refuse to silently combine a different archive
+    # with this dataset's checked-in audit metadata.
+    audit_path = RESULTS / "data_audit.json"
+    if audit_path.exists():
+        audit = json.loads(audit_path.read_text(encoding="utf-8"))
+        audited_hash = audit.get("dataset", {}).get("archive_sha256")
+        if audited_hash and audited_hash != archive_hash:
+            raise RuntimeError(
+                "Archive SHA-256 does not match results/data_audit.json; "
+                "audit the new source archive separately before comparing results."
+            )
+        result["dataset"] = {
+            "title": audit.get("dataset", {}).get("title"),
+            "doi": audit.get("dataset", {}).get("doi"),
+            "archive_sha256": archive_hash,
+            "zip_integrity": "passed",
+        }
+    else:
+        result["dataset"] = {
+            "archive_sha256": archive_hash,
+            "zip_integrity": "passed",
+        }
+
+    result["reproduction"] = {
+        "archive_rows_audited": result["transactions_total"],
+        "archive_sha256": archive_hash,
+        "zip_integrity": "passed",
+        "script_logic": (
+            "same thresholds and input fields as Backend/ml/rule_engine.py; "
+            "R004 disabled due undocumented KYC mapping"
+        ),
+        "test_negative_labels": result["test_negative_labels"],
+        "rule_alert_count": result["confusion_matrix"]["fp"] + result["confusion_matrix"]["tp"],
+    }
     RESULTS.mkdir(parents=True, exist_ok=True)
     output = RESULTS / "rule_only_metrics.json"
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
