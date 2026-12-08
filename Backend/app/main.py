@@ -939,7 +939,15 @@ def resolve_alert(
         detail=f"Alert {alert_id} resolved by {current_user.email}. Notes: {body.notes}",
         user_id=current_user.id,
     )
-    db.commit()
+    try:
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Alert resolution and audit log could not be committed")
+        raise HTTPException(
+            status_code=503,
+            detail="Alert resolution could not be saved. Please retry safely.",
+        ) from exc
 
     return {"message": "Alert resolved.", "alert_id": alert_id}
 
@@ -960,7 +968,15 @@ def escalate_alert(
         raise HTTPException(status_code=400, detail="Only open alerts can be escalated.")
     alert.status = "escalated"
     write_audit_log(db, "alert_escalated", f"Alert {alert_id} escalated", user_id=current_user.id)
-    db.commit()
+    try:
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Alert escalation and audit log could not be committed")
+        raise HTTPException(
+            status_code=503,
+            detail="Alert escalation could not be saved. Please retry safely.",
+        ) from exc
     return {"message": "Alert escalated.", "alert_id": alert_id}
 
 
