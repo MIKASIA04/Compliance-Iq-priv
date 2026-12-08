@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Evaluate only the existing deterministic rule engine on an external ZIP.
+"""Evaluate the existing deterministic rules on a chronological external test set.
 
 Run from Backend/: python -m external_validation.evaluate_rules --archive PATH
-This script does not load model.pkl/SHAP, access IFCB-10K, or connect to Neo4j/ChromaDB.
+No model/SHAP artifacts are loaded. IFCB-10K, Neo4j and ChromaDB are not accessed.
 """
 from __future__ import annotations
+
 import argparse
 import bisect
 import csv
 import json
 import zipfile
-from collections import Counter, defaultdict
-from datetime import datetime, timedelta, timezone
+from collections import defaultdict
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from ml.rule_engine import check_rules
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 TX_FILE = "transactions.csv"
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
+TRAIN_FRACTION = 0.80
 
 
 def wilson_interval(successes: int, total: int, z: float = 1.959963984540054):
@@ -33,14 +35,19 @@ def wilson_interval(successes: int, total: int, z: float = 1.959963984540054):
 
 
 def prior_sender_counts(rows):
+    """Count same-sender transactions in [t-7 days, t), excluding ties/future rows."""
     parsed = [datetime.strptime(row["timestamp"], TIME_FORMAT) for row in rows]
     history = defaultdict(list)
     for row, stamp in zip(rows, parsed):
-        history[row["sender_account"]].append(stamp)
+        sender = row["sender_account"]
+        if not sender:
+            raise ValueError("sender_account must be present to derive tx_count_7d")
+        history[sender].append(stamp)
     for stamps in history.values():
         stamps.sort()
-    counts = []
+
     window = timedelta(days=7)
+    counts = []
     for row, stamp in zip(rows, parsed):
         stamps = history[row["sender_account"]]
         left = bisect.bisect_left(stamps, stamp - window)
@@ -49,24 +56,7 @@ def prior_sender_counts(rows):
     return parsed, counts
 
 
-def calculate(rows):
-    parsed, velocity = prior_sender_counts(rows)
-    y_true, y_pred, scenarios = [], [], []
-    for row, stamp, count in zip(rows, parsed, velocity):
-        label = int(row["fraud_label"])
-        # KYC rule R004 is deliberately excluded. The dataset's categorical
-        # kyc_level has no source-defined boolean verified/unverified mapping.
-        tx = {
-            "amount": float(row["amount"]),
-            "hour_of_day": stamp.hour,
-            "tx_count_7d": count,
-            "kyc_verified": True,  # disables R004; NOT a claim of verified KYC
-        }
-        rule_ids = [finding.rule_id for finding in check_rules(tx)]
-        y_true.append(label)
-        y_pred.append(int(bool(rule_ids)))
-        scenarios.append(row["fraud_scenario"])
-
+def _binary_metrics(y_true, y_pred):
     tp = sum(t == 1 and p == 1 for t, p in zip(y_true, y_pred))
     fp = sum(t == 0 and p == 1 for t, p in zip(y_true, y_pred))
     fn = sum(t == 1 and p == 0 for t, p in zip(y_true, y_pred))
@@ -76,28 +66,7 @@ def calculate(rows):
     fpr = fp / (fp + tn) if fp + tn else 0.0
     specificity = tn / (tn + fp) if tn + fp else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
-
-    by_scenario = {}
-    for scenario in sorted(set(scenarios) - {"NORMAL"}):
-        indices = [i for i, name in enumerate(scenarios) if name == scenario]
-        n = len(indices)
-        detected = sum(y_pred[i] for i in indices)
-        by_scenario[scenario] = {
-            "n": n,
-            "detected": detected,
-            "recall": round(detected / n, 6) if n else None,
-            "ci95_wilson": wilson_interval(detected, n),
-        }
-
     return {
-        "evaluation_type": "full-cohort deterministic rules only",
-        "transactions": len(rows),
-        "positive_labels": sum(y_true),
-        "negative_labels": len(y_true) - sum(y_true),
-        "rules": ["R001", "R002", "R003", "R005", "R006"],
-        "excluded_rule": "R004 KYC: categorical external levels are not mapped to boolean",
-        "threshold_tuning": "none",
-        "tx_count_7d": "strictly prior sender-account transactions in [t-7 days,t); same-timestamp and future rows excluded",
         "confusion_matrix": {"tn": tn, "fp": fp, "fn": fn, "tp": tp},
         "metrics": {
             "precision": {"value": round(precision, 6), "ci95_wilson": wilson_interval(tp, tp + fp), "numerator": tp, "denominator": tp + fp},
@@ -106,22 +75,91 @@ def calculate(rows):
             "false_positive_rate": {"value": round(fpr, 6), "ci95_wilson": wilson_interval(fp, fp + tn), "numerator": fp, "denominator": fp + tn},
             "specificity": round(specificity, 6),
         },
-        "per_scenario_recall": by_scenario,
+    }
+
+
+def calculate(rows):
+    if not rows:
+        raise ValueError("No transaction rows found")
+    required = {"timestamp", "sender_account", "amount", "fraud_label", "fraud_scenario"}
+    missing = required.difference(rows[0])
+    if missing:
+        raise ValueError(f"Missing required transaction columns: {sorted(missing)}")
+
+    # Chronological ordering is fixed before the 80/20 boundary is selected.
+    ordered = sorted(
+        rows,
+        key=lambda row: (datetime.strptime(row["timestamp"], TIME_FORMAT), row.get("transaction_id", "")),
+    )
+    parsed, velocity = prior_sender_counts(ordered)
+    split_index = int(len(ordered) * TRAIN_FRACTION)
+    if split_index <= 0 or split_index >= len(ordered):
+        raise ValueError("At least two transactions are required for an 80/20 chronological split")
+
+    test_rows = ordered[split_index:]
+    test_stamps = parsed[split_index:]
+    test_velocity = velocity[split_index:]
+    y_true, y_pred, scenarios = [], [], []
+
+    for row, stamp, count in zip(test_rows, test_stamps, test_velocity):
+        label = int(row["fraud_label"])
+        if label not in (0, 1):
+            raise ValueError(f"fraud_label must be binary; got {row['fraud_label']!r}")
+        # R004 is excluded because external kyc_level has no source-defined
+        # mapping to the rule engine's Boolean kyc_verified input.
+        tx = {
+            "amount": float(row["amount"]),
+            "hour_of_day": stamp.hour,
+            "tx_count_7d": count,
+            "kyc_verified": True,  # disables R004; does not assert KYC verification
+        }
+        rule_ids = [finding.rule_id for finding in check_rules(tx)]
+        y_true.append(label)
+        y_pred.append(int(bool(rule_ids)))
+        scenarios.append(row["fraud_scenario"])
+
+    overall = _binary_metrics(y_true, y_pred)
+    by_scenario = {}
+    for scenario in sorted(set(scenarios) - {"NORMAL"}):
+        indices = [i for i, name in enumerate(scenarios) if name == scenario]
+        positives = sum(y_true[i] for i in indices)
+        detected = sum(y_pred[i] for i in indices)
+        by_scenario[scenario] = {
+            "n": len(indices),
+            "positive_labels": positives,
+            "detected": detected,
+            "recall": round(detected / positives, 6) if positives else None,
+            "ci95_wilson": wilson_interval(detected, positives),
+        }
+
+    return {
+        "evaluation_type": "chronological 80/20 test-set deterministic rules only",
+        "transactions_total": len(ordered),
+        "training_period_transactions": split_index,
+        "test_transactions": len(test_rows),
+        "test_timestamp_start": test_rows[0]["timestamp"],
+        "test_timestamp_end": test_rows[-1]["timestamp"],
+        "test_positive_labels": sum(y_true),
+        "test_negative_labels": len(y_true) - sum(y_true),
+        "rules_included": ["R001", "R002", "R003", "R005", "R006"],
+        "excluded_rule": "R004 KYC: external categorical kyc_level has no source-defined Boolean mapping",
+        "threshold_tuning": "none",
+        "temporal_feature": "sender-account transaction count in [t-7 days,t); only strictly earlier events count; same-timestamp and future rows excluded",
+        "history_policy": "test-time features may use prior training-period events and earlier test events; labels are never used for feature generation",
+        **overall,
+        "per_scenario": by_scenario,
         "limitations": [
             "Synthetic dataset; not evidence of performance on real bank transactions.",
             "KYC rule R004 is excluded; this is not the full deployed rule set.",
-            "This is a full-cohort descriptive evaluation, not a held-out test split.",
-            "The derived chronological tx_count_7d differs from the original model-training generator's independently random feature.",
-            "Source timestamp timezone is unspecified.",
+            "The chronological split is a single descriptive holdout.",
+            "The derived tx_count_7d distribution differs from the original model-training generator's independently random feature.",
+            "Source timestamp timezone is unspecified; timestamp hours are used as supplied, not represented as UTC.",
         ],
     }
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--archive", type=Path, required=True)
-    args = parser.parse_args()
-    with zipfile.ZipFile(args.archive) as archive:
+def load_transactions(archive_path: Path):
+    with zipfile.ZipFile(archive_path) as archive:
         bad = archive.testzip()
         if bad:
             raise RuntimeError(f"ZIP integrity check failed: {bad}")
@@ -130,11 +168,17 @@ def main():
             raise RuntimeError(f"Expected exactly one {TX_FILE}; found {len(matches)}")
         with archive.open(matches[0]) as raw:
             import io
-            rows = list(csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")))
-    result = calculate(rows)
+            return list(csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--archive", type=Path, required=True)
+    args = parser.parse_args()
+    result = calculate(load_transactions(args.archive))
     RESULTS.mkdir(parents=True, exist_ok=True)
     output = RESULTS / "rule_only_metrics.json"
-    output.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     print(f"Saved: {output}")
 
