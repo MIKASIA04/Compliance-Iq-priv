@@ -101,3 +101,26 @@ The original V1 ZIP was re-opened and independently audited again. Its SHA-256 m
 Scenario recall: account takeover 179/225 (79.6%); high velocity 17/113 (15.0%); shared-device mule 1/100 (1.0%); smurfing 0/148; merchant fraud 0/51; circular transfer 0/45. This is materially different from the previous all-six-rule sensitivity result because R004 is deliberately excluded and this run uses a chronological 80/20 test partition. Do not compare the two as if they were the same rule policy.
 
 The reproduced output is stored in `results/rule_only_metrics.json`. This is a rules-only external benchmark, not an IFCB frozen-model transfer experiment and not the external-only XGBoost/network experiment.
+
+## Reproducible external-only ML benchmark (new experiment)
+
+The repository now includes `run_reproducible_benchmark.py`, a standalone runner for a **new** external-only experiment. It does not claim to regenerate the historical working-paper metrics listed above. The runner checks the supplied archive SHA-256 against the audited V1 archive, validates the transaction table, derives all temporal features from strictly earlier events, excludes same-timestamp and future events, and trains two XGBoost models using a fixed chronological 80/20 split and random seed 42.
+
+Run from this directory (install `requirements-experiments.txt` first):
+
+```bash
+python run_reproducible_benchmark.py --archive /path/to/mendeley_dataset_v1.zip --output results/reproducible_external_ml_results.json
+```
+
+The checked-in output `results/reproducible_external_ml_results.json` was generated from the uploaded archive whose SHA-256 is `6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b`. Environment versions used: NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, XGBoost 3.1.3.
+
+| New external-only model | Precision | Recall | F1 | FPR | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Four-feature baseline | 0.9272 | 0.5601 | 0.6984 | 0.00155 | 0.8927 | 0.6824 |
+| 18 prior-only temporal features | 0.8872 | 0.3343 | 0.4856 | 0.00150 | 0.8420 | 0.5134 |
+
+These results supersede neither the old saved working-paper numbers nor the separate deterministic-rule evaluation. They are a fresh experiment, with a different explicit feature definition and pinned environment. The four-feature baseline outperforms the 18-feature model on this holdout. In particular, the 18-feature model's recall falls substantially for account takeover; neither model detects merchant-fraud or circular-transfer positives at threshold 0.50. The additional features therefore do **not** demonstrate an improvement and must not be presented as a superior network model.
+
+The 18 features summarize sender, receiver, device, IP, and sender-receiver-pair activity over prior 7- or 30-day windows. KYC is excluded because the dataset does not define a valid Boolean mapping. The models are external-only XGBoost models; they are not GNNs and do not test transfer of the frozen IFCB model.
+
+Limitations remain: synthetic labels/data, one chronological holdout, unspecified timestamp timezone, failed/reversed transactions included in observed activity histories, no threshold tuning, and no repeated-seed uncertainty estimates. These results do not establish real-bank performance or production readiness.
