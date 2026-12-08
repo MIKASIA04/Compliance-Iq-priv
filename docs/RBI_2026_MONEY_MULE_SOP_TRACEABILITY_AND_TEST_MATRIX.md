@@ -191,3 +191,42 @@ Do not mark the six-way legal diff complete yet. Still required:
 5. Confirm the bank-specific early adoption process and evidence model with the actual instrument wording.
 
 No application code, registry, production corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was changed by this addendum.
+
+
+## Addendum — paragraph-number mapping and institution-specific differences (8 December 2026)
+
+A further pass over the full RBI notification excerpts establishes that the six directions do **not** all use the same paragraph numbers. Do not encode a single global paragraph reference in the registry or citation layer.
+
+| Institution | Definitions inserted | Five-year debit-hold record provision | SOP paragraph | Evidence status |
+|---|---:|---:|---:|---|
+| Commercial Banks | Paragraph 5(2) | Paragraph 50(1A) | Paragraph 67 | RBI final notification excerpt identifies definitions and paragraph 50; SOP paragraph 67 follows from the paragraph 68 transition clause; full-text paragraph locator should be captured from preserved source |
+| Small Finance Banks | Paragraph 5(2) | Paragraph 50(1A) | Paragraph 68 | RBI final notification explicitly identifies paragraph 5, paragraph 50 and paragraph 68 |
+| Local Area Banks | Paragraph 4(2) | Paragraph 49(1A) | Paragraph 67 | RBI final notification explicitly identifies paragraph 4, paragraph 49 and paragraph 67 |
+| Regional Rural Banks | Paragraph 4(2) | Paragraph 49(1A) | Paragraph 67 | RBI final notification excerpt identifies paragraph 4 and paragraph 49; paragraph 67 should be confirmed from complete text before final sign-off |
+| Urban Co-operative Banks | Paragraph 4(2) | Paragraph 49(1A) | Paragraph 67 | RBI final notification explicitly identifies paragraph 49 and paragraph 67; definition insertion locator is paragraph 4(2) in the surfaced excerpt |
+| Payments Banks | Paragraph 5(2) | Paragraph 49(1A) | Paragraph 67 | RBI final notification explicitly identifies paragraph 5, paragraph 49 and paragraph 67 |
+
+**Correction to generic wording in the companion spec:** the exact paragraph numbers differ by institution. The specification must cite each entity's own direction. The SFB and Commercial Banks directions use paragraph 50 for the five-year record provision; LAB, RRB, UCB and Payments Banks use paragraph 49. The SFB SOP is paragraph 68; the other five are paragraph 67, subject to the RRB full-text locator check noted above.
+
+### Source-derived detail confirmed in the latest review
+
+- The final SFB amendment defines “Highly Suspicious account” as a money-mule account or an account used on one's own behalf, knowingly or unknowingly, to receive/layer/transfer proceeds of a scheduled offence, financial fraud or terrorist-financing transaction. It explicitly explains that not all suspicious accounts are highly suspicious; the debit hold is linked to the bank's assessment that it would prevent further flow of proceeds or to a direction from a competent authority.
+- The final UCB amendment inserts the five-year hold-record provision in paragraph 49(1A) and substitutes paragraph 67 with the SOP.
+- The final LAB amendment inserts the five-year hold-record provision in paragraph 49(1A) and substitutes paragraph 67 with the SOP.
+- The final Payments Banks amendment inserts the five-year hold-record provision in paragraph 49(1A) and substitutes paragraph 67 with the SOP; the 30-day referral response period and conditional day-31 outcome are explicit in the final text.
+- The final RRB amendment is confirmed as RBI/2026-27/314; its detailed paragraph locators remain to be captured from the complete RBI text, not inferred solely from the parallel instruments.
+- The final Commercial Banks direction has an additional provision permitting banks to review debit holds already placed before the SOP and apply the SOP suitably for operational consistency. This should be recorded as a transition/legacy-case review provision, not as a separate detection rule.
+
+Primary RBI sources:
+- Commercial Banks: https://rbi.org.in/scripts/NotificationUser.aspx?Id=13763&Mode=0
+- Small Finance Banks: https://rbi.org.in/scripts/FS_Notification.aspx?Id=13764&Mode=2
+- Local Area Banks: https://rbi.org.in/scripts/NotificationUser.aspx?Id=13765&Mode=0
+- Regional Rural Banks: https://rbi.org.in/scripts/NotificationUser.aspx?Id=13766&Mode=0
+- Urban Co-operative Banks: https://rbi.org.in/scripts/NotificationUser.aspx?Id=13767&Mode=0
+- Payments Banks: https://rbi.org.in/scripts/NotificationUser.aspx?Id=13768&Mode=0
+
+### Engineering consequence
+
+The regulatory metadata should store paragraph-level citations per institution and per version, for example `definitions_paragraph`, `record_retention_paragraph`, `sop_paragraph`, and `transition_clause_paragraph`. The SOP workflow itself can share a common implementation only after a field-by-field legal comparison confirms equivalent wording. The citation resolver must render the institution-specific paragraph number, not a generic “KYC Directions paragraph 67”.
+
+No production registry, extraction allow-list, source PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
