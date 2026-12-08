@@ -11,6 +11,7 @@ import bisect
 import csv
 import hashlib
 import json
+import math
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timedelta
@@ -87,6 +88,37 @@ def calculate(rows):
     if missing:
         raise ValueError(f"Missing required transaction columns: {sorted(missing)}")
 
+    # Validate source fields before sorting or applying any rules. This
+    # prevents NaN/Infinity and malformed labels from silently changing scores.
+    seen_ids = set()
+    for index, row in enumerate(rows):
+        try:
+            stamp = datetime.strptime(row["timestamp"], TIME_FORMAT)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid timestamp at row {index + 1}: {row.get('timestamp')!r}") from exc
+        sender = str(row.get("sender_account", "")).strip()
+        if not sender:
+            raise ValueError(f"Missing sender_account at row {index + 1}")
+        try:
+            amount = float(row["amount"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid amount at row {index + 1}") from exc
+        if not math.isfinite(amount) or amount <= 0:
+            raise ValueError(f"Amount must be finite and positive at row {index + 1}")
+        try:
+            label = int(row["fraud_label"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid fraud_label at row {index + 1}") from exc
+        if str(row["fraud_label"]).strip() not in {"0", "1"} or label not in (0, 1):
+            raise ValueError(f"fraud_label must be binary at row {index + 1}")
+        transaction_id = str(row.get("transaction_id", "")).strip()
+        if transaction_id:
+            if transaction_id in seen_ids:
+                raise ValueError(f"Duplicate transaction_id: {transaction_id}")
+            seen_ids.add(transaction_id)
+        if not str(row.get("fraud_scenario", "")).strip():
+            raise ValueError(f"Missing fraud_scenario at row {index + 1}")
+
     # Chronological ordering is fixed before the 80/20 boundary is selected.
     ordered = sorted(
         rows,
@@ -104,8 +136,6 @@ def calculate(rows):
 
     for row, stamp, count in zip(test_rows, test_stamps, test_velocity):
         label = int(row["fraud_label"])
-        if label not in (0, 1):
-            raise ValueError(f"fraud_label must be binary; got {row['fraud_label']!r}")
         # R004 is excluded because external kyc_level has no source-defined
         # mapping to the rule engine's Boolean kyc_verified input.
         tx = {
