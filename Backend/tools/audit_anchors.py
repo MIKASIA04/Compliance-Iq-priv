@@ -10,7 +10,7 @@ Q=json.loads(Path("data/eval/questions.json").read_text(encoding="utf-8"))
 C=json.loads(Path("data/chunks.json").read_text(encoding="utf-8"))
 def norm(s):
  # PDF extraction may place amendment footnote numbers immediately before bracketed words (e.g. 1[proceeds).
- s=re.sub(r"\\d+(?=\\[)", "", str(s).lower())
+ s=re.sub(r"\d+(?=\[)", "", str(s).lower())
  return re.sub(r"[^a-z0-9]+","",s)
 def words(s): return re.findall(r"[A-Za-z0-9]+",str(s).lower())
 def overlap(q,a):
