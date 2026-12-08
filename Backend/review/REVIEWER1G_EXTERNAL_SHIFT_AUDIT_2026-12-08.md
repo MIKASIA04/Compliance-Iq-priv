@@ -71,6 +71,11 @@ The stale row matches a different `reproduced_external_test_predictions.csv` exp
 - No IFCB-10K, model/SHAP, Neo4j, ChromaDB or Groq files/services were modified or accessed by this audit.
 
 
+## 8. CI verification
+
+After adding `test_chronological_shift.py` and wiring it into `.github/workflows/external-validation.yml`, GitHub Actions run 48030072878 completed successfully. The offline-tests job passed, including the newly added PSI unit tests. The workflow-dispatch frozen-model-sensitivity job was skipped because this was a pull-request event; no frozen-model experiment was run by this CI run.
+
+
 ## 7. External chronological drift measurements
 
 | Feature | Train mean | Test mean | PSI (train decile bins) | KS statistic | KS p-value |
