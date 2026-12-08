@@ -21,11 +21,6 @@ class Regulation:
 REGULATIONS = [
     Regulation("rbi_kyc_2016","RBI Master Direction - KYC 2016",2016,"kyc",date(2016,2,25),scope="legacy-regulated-entities"),
     Regulation("rbi_kyc_2025","RBI (Commercial Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="commercial_banks"),
-    Regulation("rbi_kyc_sfb_2025","RBI (Small Finance Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="small_finance_banks"),
-    Regulation("rbi_kyc_payments_2025","RBI (Payments Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="payments_banks"),
-    Regulation("rbi_kyc_lab_2025","RBI (Local Area Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="local_area_banks"),
-    Regulation("rbi_kyc_aifi_2025","RBI (All India Financial Institutions - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="aifis"),
-    Regulation("rbi_kyc_nbfc_2025","RBI (NBFC - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="nbfcs"),
     Regulation("pmla_2002","Prevention of Money Laundering Act 2002",2002,"pmla",date(2005,7,1)),
     Regulation("rbi_digital_lending_2022","RBI Digital Lending Guidelines 2022",2022,"lending",date(2022,9,2),date(2025,5,8),"regulated_entities"),
     Regulation("rbi_digital_lending_2025","RBI Digital Lending Directions 2025",2025,"lending",date(2025,5,8),scope="regulated_entities"),
@@ -38,11 +33,6 @@ REGULATIONS = [
 REGISTRY_BY_ID = {r.id:r for r in REGULATIONS}
 RELATIONSHIPS = [
     ("rbi_kyc_2025","SUPERSEDES","rbi_kyc_2016"),
-    ("rbi_kyc_sfb_2025","SUPERSEDES","rbi_kyc_2016"),
-    ("rbi_kyc_payments_2025","SUPERSEDES","rbi_kyc_2016"),
-    ("rbi_kyc_lab_2025","SUPERSEDES","rbi_kyc_2016"),
-    ("rbi_kyc_aifi_2025","SUPERSEDES","rbi_kyc_2016"),
-    ("rbi_kyc_nbfc_2025","SUPERSEDES","rbi_kyc_2016"),
     ("rbi_digital_lending_2025","SUPERSEDES","rbi_digital_lending_2022"),
     ("rbi_fraud_2024","SUPERSEDES","rbi_fraud_2016"),
     ("rbi_fraud_2026","SUPERSEDES","rbi_fraud_2024"),
@@ -171,16 +161,6 @@ def institution_applies(regulation_id, institution):
         return True
     if scope == "commercial_banks":
         return entity in {"commercial_bank","commercial_banks","bank","sbi","new_bank"}
-    if scope == "small_finance_banks":
-        return entity in {"sfb", "small_finance_bank"}
-    if scope == "payments_banks":
-        return entity in {"payments_bank", "payment_bank"}
-    if scope == "local_area_banks":
-        return entity in {"lab", "local_area_bank"}
-    if scope == "aifis":
-        return entity == "aifi"
-    if scope == "nbfcs":
-        return entity in {"nbfc", "housing_finance_company"}
     if scope == "banks_and_select_fis":
         return entity in {"commercial_bank","commercial_banks","bank","sfb","small_finance_bank",
                           "payments_bank","payment_bank","lab","local_area_bank","rrb",
