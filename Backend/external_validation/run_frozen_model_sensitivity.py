@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import time
 import zipfile
 from collections import defaultdict, deque
@@ -42,13 +43,19 @@ def sha256(path: Path) -> str:
 def download_dataset(destination: Path) -> Path:
     """Fetch the published version-1 archive using Mendeley Data's public API."""
     api = f"https://api.data.mendeley.com/datasets/{DATASET_ID}/zip?version={DATASET_VERSION}"
-    response = requests.get(api, timeout=60)
+    token = os.environ.get("MENDELEY_ACCESS_TOKEN")
+    if not token:
+        raise RuntimeError("MENDELEY_ACCESS_TOKEN is required for the authenticated Mendeley Data ZIP API; provide the audited archive with --dataset-zip for offline runs.")
+    headers = {"Authorization": f"Bearer {token}"}
+    response = requests.get(api, headers=headers, timeout=60)
+    if response.status_code == 401:
+        raise RuntimeError("Mendeley rejected MENDELEY_ACCESS_TOKEN (HTTP 401); refresh the OAuth2 token or provide --dataset-zip.")
     response.raise_for_status()
     metadata = response.json()
     if metadata.get("status") == "IN_PROGRESS":
         for _ in range(30):
             time.sleep(10)
-            response = requests.get(api, timeout=60)
+            response = requests.get(api, headers=headers, timeout=60)
             response.raise_for_status()
             metadata = response.json()
             if metadata.get("status") != "IN_PROGRESS":
