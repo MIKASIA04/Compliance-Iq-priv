@@ -92,11 +92,11 @@ def prior_network_features(frame: pd.DataFrame) -> pd.DataFrame:
             len(s30), len({e[2] for e in s30 if pd.notna(e[2]) and e[2]}),
             len({e[2] for e in r30 if pd.notna(e[2]) and e[2]}), len(d30),
             len({e[2] for e in d30 if pd.notna(e[2]) and e[2]}),
-            len({e[5] for e in d30 if pd.notna(e[5]) and e[5]}),
+            len({account for e in d30 for account in (e[5], e[6]) if pd.notna(account) and account}),
             len(i30), len({e[2] for e in i30 if pd.notna(e[2]) and e[2]}),
-            len({e[5] for e in i30 if pd.notna(e[5]) and e[5]}), len(pair),
+            len({account for e in i30 for account in (e[5], e[6]) if pd.notna(account) and account}), len(pair),
         ]
-        event = (ts, amount, receiver, device, ip, sender)
+        event = (ts, amount, receiver, device, ip, sender, receiver)
         maps["s7"][sender].append(event)
         maps["s30"][sender].append(event)
         if pd.notna(receiver) and receiver:
@@ -104,9 +104,9 @@ def prior_network_features(frame: pd.DataFrame) -> pd.DataFrame:
             maps["r30"][receiver].append((ts, amount, sender, device, ip, sender))
             maps["pair30"][(sender, receiver)].append(event)
         if pd.notna(device) and device:
-            maps["d30"][device].append((ts, amount, sender, device, ip, sender))
+            maps["d30"][device].append((ts, amount, sender, device, ip, sender, receiver))
         if pd.notna(ip) and ip:
-            maps["i30"][ip].append((ts, amount, sender, device, ip, sender))
+            maps["i30"][ip].append((ts, amount, sender, device, ip, sender, receiver))
     return pd.DataFrame(values, columns=FEATURES_18)
 
 
