@@ -21,6 +21,15 @@ class Regulation:
 REGULATIONS = [
     Regulation("rbi_kyc_2016","RBI Master Direction - KYC 2016",2016,"kyc",date(2016,2,25),scope="legacy-regulated-entities"),
     Regulation("rbi_kyc_2025","RBI (Commercial Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="commercial_banks"),
+    Regulation("rbi_kyc_sfb_2025","RBI (Small Finance Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="small_finance_banks"),
+    Regulation("rbi_kyc_payments_2025","RBI (Payments Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="payments_banks"),
+    Regulation("rbi_kyc_lab_2025","RBI (Local Area Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="local_area_banks"),
+    Regulation("rbi_kyc_rrb_2025","RBI (Regional Rural Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="regional_rural_banks"),
+    Regulation("rbi_kyc_ucb_2025","RBI (Urban Co-operative Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="urban_cooperative_banks"),
+    Regulation("rbi_kyc_rcb_2025","RBI (Rural Co-operative Banks - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="rural_cooperative_banks"),
+    Regulation("rbi_kyc_nbfc_2025","RBI (NBFC - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="nbfcs"),
+    Regulation("rbi_kyc_aifi_2025","RBI (All India Financial Institutions - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="aifis"),
+    Regulation("rbi_kyc_arc_2025","RBI (Asset Reconstruction Companies - KYC) Directions 2025",2025,"kyc",date(2025,11,28),scope="arcs"),
 
 
 
@@ -41,6 +50,15 @@ REGULATIONS = [
 REGISTRY_BY_ID = {r.id:r for r in REGULATIONS}
 RELATIONSHIPS = [
     ("rbi_kyc_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_sfb_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_payments_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_lab_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_rrb_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_ucb_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_rcb_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_nbfc_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_aifi_2025","SUPERSEDES","rbi_kyc_2016"),
+    ("rbi_kyc_arc_2025","SUPERSEDES","rbi_kyc_2016"),
 
 
 
@@ -115,7 +133,7 @@ _KNOWN_INSTITUTIONS = {
     "commercial_bank", "commercial_banks", "bank", "sbi", "new_bank",
     "sfb", "small_finance_bank", "payments_bank", "payment_bank",
     "lab", "local_area_bank", "rrb", "foreign_bank", "aifi",
-    "nbfc", "housing_finance_company", "cooperative_bank",
+    "nbfc", "housing_finance_company", "cooperative_bank", "arc", "asset_reconstruction_company",
     "urban_cooperative_bank", "rural_cooperative_bank",
 }
 
@@ -177,6 +195,24 @@ def institution_applies(regulation_id, institution):
         return True
     if scope == "commercial_banks":
         return entity in {"commercial_bank","commercial_banks","bank","sbi","new_bank"}
+    if scope == "small_finance_banks":
+        return entity in {"sfb","small_finance_bank"}
+    if scope == "payments_banks":
+        return entity in {"payments_bank","payment_bank"}
+    if scope == "local_area_banks":
+        return entity in {"lab","local_area_bank"}
+    if scope == "regional_rural_banks":
+        return entity == "rrb"
+    if scope == "urban_cooperative_banks":
+        return entity == "urban_cooperative_bank"
+    if scope == "rural_cooperative_banks":
+        return entity in {"rural_cooperative_bank","state_cooperative_bank","central_cooperative_bank"}
+    if scope == "nbfcs":
+        return entity in {"nbfc","housing_finance_company"}
+    if scope == "aifis":
+        return entity == "aifi"
+    if scope == "arcs":
+        return entity in {"arc","asset_reconstruction_company"}
     if scope == "banks_and_select_fis":
         return entity in {"commercial_bank","commercial_banks","bank","sfb","small_finance_bank",
                           "payments_bank","payment_bank","lab","local_area_bank","rrb",
