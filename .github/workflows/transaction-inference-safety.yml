@@ -6,6 +6,7 @@ on:
       - "Backend/app/main.py"
       - "Backend/tests/test_api_transactions.py"
       - "Backend/tests/test_api_access_control.py"
+      - "Backend/tests/test_auth_sessions.py"
       - "Backend/requirements-test.txt"
       - ".github/workflows/transaction-inference-safety.yml"
   push:
@@ -38,3 +39,4 @@ jobs:
         run: |
           python -m unittest tests.test_api_transactions -v
           python -m unittest tests.test_api_access_control -v
+          python -m unittest tests.test_auth_sessions -v
