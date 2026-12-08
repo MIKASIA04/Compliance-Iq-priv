@@ -71,6 +71,22 @@ class TestChatbotRetrieval(unittest.TestCase):
         self.assertEqual(result["citations"][0]["original_regulation_id"], "rbi_kyc_2016")
         self.assertIn("Retrieved regulation text", llm.call_args.args[1])
 
+    @patch.object(chatbot, "_call_groq", return_value="Fallback answer.")
+    @patch.object(chatbot, "_get_current_version", return_value=None)
+    @patch.object(chatbot, "_get_collection", return_value=FakeCollection())
+    def test_graph_resolution_failure_is_marked_unknown_and_does_not_claim_current(
+        self, collection, version, llm
+    ):
+        result = chatbot.answer_question("What is KYC?", use_graph=True)
+        self.assertTrue(result["found_in_regulations"])
+        self.assertEqual(result["retrieval_mode"], "graph_rag_fallback")
+        citation = result["citations"][0]
+        self.assertEqual(citation["status"], "unknown")
+        self.assertEqual(citation["current_regulation_id"], "")
+        self.assertEqual(citation["retrieval_mode"], "graph_rag_fallback")
+        self.assertIn("CURRENT STATUS NOT VERIFIED", llm.call_args.args[1])
+
+
     @patch.object(chatbot, "_call_groq", return_value="No answer.")
     @patch.object(chatbot, "_get_collection", return_value=FakeCollection())
     def test_flat_rag_marks_citation_mode(self, collection, llm):
