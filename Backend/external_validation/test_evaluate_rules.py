@@ -133,9 +133,6 @@ class TestChronologicalRuleEvaluation(unittest.TestCase):
             calculate(rows)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 class TestExternalKycRuleExclusion(unittest.TestCase):
     def test_external_evaluation_never_fires_undefined_kyc_rule(self):
         """The evaluator must disable R004 rather than invent a KYC mapping."""
@@ -165,3 +162,7 @@ class TestExternalKycRuleExclusion(unittest.TestCase):
         for call in checked.call_args_list:
             self.assertIs(call.args[0]["kyc_verified"], True)
             self.assertNotIn("R004", [finding.rule_id for finding in real_check_rules(call.args[0])])
+
+
+if __name__ == "__main__":
+    unittest.main()
