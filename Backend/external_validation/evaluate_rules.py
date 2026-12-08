@@ -161,6 +161,11 @@ def calculate(rows):
     }
 
 
+def audited_archive_hash(audit: dict):
+    """Accept both the committed enriched audit schema and the raw audit output."""
+    return audit.get("dataset", {}).get("archive_sha256") or audit.get("archive_sha256")
+
+
 def load_transactions(archive_path: Path):
     with zipfile.ZipFile(archive_path) as archive:
         bad = archive.testzip()
@@ -188,15 +193,16 @@ def main():
     audit_path = RESULTS / "data_audit.json"
     if audit_path.exists():
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
-        audited_hash = audit.get("dataset", {}).get("archive_sha256")
+        audited_hash = audited_archive_hash(audit)
         if audited_hash and audited_hash != archive_hash:
             raise RuntimeError(
                 "Archive SHA-256 does not match results/data_audit.json; "
                 "audit the new source archive separately before comparing results."
             )
+        dataset_meta = audit.get("dataset", {})
         result["dataset"] = {
-            "title": audit.get("dataset", {}).get("title"),
-            "doi": audit.get("dataset", {}).get("doi"),
+            "title": dataset_meta.get("title"),
+            "doi": dataset_meta.get("doi"),
             "archive_sha256": archive_hash,
             "zip_integrity": "passed",
         }
