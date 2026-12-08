@@ -40,6 +40,7 @@ jobs:
         run: |
           python -m unittest external_validation.test_evaluate_rules -v
           python -m unittest external_validation.test_reproducible_benchmark -v
+          python -m unittest external_validation.test_chronological_shift -v
 
   frozen-model-sensitivity:
     if: github.event_name == 'workflow_dispatch'
