@@ -37,6 +37,16 @@ class TestPriorOnlyFeatureGeneration(unittest.TestCase):
         self.assertEqual(features.loc[3, "sender_count_7d"], 0)
         self.assertEqual(features.loc[3, "sender_count_30d"], 0)
 
+    def test_device_account_count_includes_sender_and_receiver(self):
+        features = prior_network_features(self.frame())
+        self.assertEqual(features.loc[2, "device_unique_senders_30d"], 1)
+        self.assertEqual(features.loc[2, "device_unique_accounts_30d"], 2)
+
+    def test_ip_account_count_includes_sender_and_receiver(self):
+        features = prior_network_features(self.frame())
+        self.assertEqual(features.loc[2, "ip_unique_senders_30d"], 1)
+        self.assertEqual(features.loc[2, "ip_unique_accounts_30d"], 2)
+
     def test_feature_schema_is_exactly_eighteen_columns(self):
         features = prior_network_features(self.frame())
         self.assertEqual(list(features.columns), FEATURES_18)
