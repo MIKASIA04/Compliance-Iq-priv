@@ -693,9 +693,13 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
         "historical_comparison": historical_context_parts,
         "citation_support": support,
         "citation_support_status": (
-            "weak_support_detected"
-            if support["unsupported_claims"]
-            else "no_weak_overlap_detected"
+            "citation_review_required"
+            if (
+                support["unsupported_claims"]
+                or not support["citation_complete"]
+                or not support["all_citations_mapped"]
+            )
+            else "lexical_screen_passed"
         ),
     }
 
