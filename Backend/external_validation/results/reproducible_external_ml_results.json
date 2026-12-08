@@ -85,17 +85,17 @@
       "experiment": "18_prior_only_temporal_network_features",
       "threshold": 0.5,
       "confusion_matrix": {
-        "tn": 19302,
-        "fp": 28,
-        "fn": 455,
-        "tp": 227
+        "tn": 19301,
+        "fp": 29,
+        "fn": 454,
+        "tp": 228
       },
-      "precision": 0.8901960784313725,
-      "recall": 0.33284457478005863,
-      "f1": 0.48452508004268946,
-      "false_positive_rate": 0.0014485256078634247,
-      "roc_auc": 0.8396473959763515,
-      "pr_auc": 0.5082659137040711,
+      "precision": 0.8871595330739299,
+      "recall": 0.3343108504398827,
+      "f1": 0.48562300319488816,
+      "false_positive_rate": 0.0015002586652871186,
+      "roc_auc": 0.842032767809598,
+      "pr_auc": 0.5134430139263072,
       "scenario_recall": {
         "ACCOUNT_TAKEOVER": {
           "positive_labels": 225,
@@ -119,8 +119,8 @@
         },
         "SHARED_DEVICE_MULE": {
           "positive_labels": 100,
-          "true_positives": 35,
-          "recall": 0.35
+          "true_positives": 36,
+          "recall": 0.36
         },
         "SMURFING": {
           "positive_labels": 148,
@@ -151,10 +151,10 @@
     }
   ],
   "environment": {
-    "pandas": "3.0.5",
-    "numpy": "2.4.6",
-    "xgboost": "3.2.0",
-    "scikit_learn": "1.9.1"
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "xgboost": "3.1.3",
+    "scikit_learn": "1.8.0"
   },
-  "source_script_sha256": "96ae78c4a44f9d69a76cac0a352fa5f4b8bae06da9051a33f19f4c0b0312bb23"
+  "source_script_sha256": ""
 }
