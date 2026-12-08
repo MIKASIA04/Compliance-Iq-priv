@@ -17,6 +17,7 @@ on:
       - "Backend/ml/chatbot.py"
       - "Backend/ml/citation_validation.py"
       - "Backend/tests/test_ml_service.py"
+      - "Backend/ml_service/schemas.py"
       - "Backend/tests/test_chatbot_citation_screening.py"
       - ".github/workflows/ml-service-safety.yml"
 
