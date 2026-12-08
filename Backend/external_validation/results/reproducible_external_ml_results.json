@@ -156,5 +156,5 @@
     "xgboost": "3.1.3",
     "scikit_learn": "1.8.0"
   },
-  "rerun_note": "Re-executed from the SHA-256-verified V1 archive on 2026-12-08. The four-feature output matched the previous saved result exactly. The 18-feature output differed from the previously committed JSON; a repeated fit in the same runtime reproduced the new output. See the associated run record before treating cross-runtime reproducibility as settled."
+  "rerun_note": "Full archive-to-results rerun on 2026-12-08 using the SHA-256-verified V1 archive. The four-feature output matched the prior checked-in result exactly. The 18-feature output differed from the prior checked-in JSON; a repeated fit, including single-threaded XGBoost, reproduced the new result in the same runtime. Cross-runtime bit-for-bit reproducibility remains to be checked."
 }
