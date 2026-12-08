@@ -18,11 +18,11 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test runner
-        run: python -m pip install --upgrade pip pytest
+        run: python -m pip install --upgrade pip pytest python-dotenv
       - name: Compile backend Python modules
         run: python -m compileall -q ml app
       - name: Run offline temporal and citation tests
-        run: python -m pytest -q ml/test_temporal_registry.py ml/test_graph_registry_sync.py ml/test_extraction_vectorstore.py
+        run: python -m pytest -q ml/test_temporal_registry.py ml/test_graph_registry_sync.py ml/test_extraction_vectorstore.py ml/test_chatbot_temporal_flow.py
 
   frontend-build:
     runs-on: ubuntu-latest
