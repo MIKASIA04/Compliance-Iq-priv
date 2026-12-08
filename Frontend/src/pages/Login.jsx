@@ -14,45 +14,40 @@ export default function Login() {
 
   const { login } = useAuth();
 
-  const [email, setEmail] =
-    useState("admin@complianceiq.com");
-
-  const [password, setPassword] =
-    useState("Admin@1234");
-
-  const [role, setRole] =
-    useState("admin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const [error, setError] =
     useState("");
 
-  function handleLogin(e) {
-
+  async function handleLogin(e) {
     e.preventDefault();
-
-    if (
-      email !== "admin@complianceiq.com" ||
-      password !== "Admin@1234"
-    ) {
-
-      toast.error(
-        "Invalid credentials"
-      );
-
-      setError(
-        "Invalid email or password"
-      );
-
-      return;
-    }
-
     setError("");
-
-    toast.success(
-      `Logged in as ${role}`
-    );
-
-    login("demo-token", role);
+    setSubmitting(true);
+    try {
+      const form = new URLSearchParams();
+      form.set("username", email.trim());
+      form.set("password", password);
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL || "http://localhost:8000"}/auth/login`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: form,
+        }
+      );
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Invalid email or password");
+      login(result.access_token, result.role, result.email);
+      toast.success(`Logged in as ${result.role}`);
+    } catch (requestError) {
+      const detail = requestError.message || "The API could not be reached.";
+      setError(detail);
+      toast.error(detail);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -291,10 +286,7 @@ export default function Login() {
                 type="password"
 
                 value={password}
-
-                onChange={(e) =>
-                  setPassword(e.target.value)
-                }
+                onChange={(e) => setPassword(e.target.value)}
 
                 className="
                   w-full
@@ -326,78 +318,11 @@ export default function Login() {
 
           </div>
 
-          {/* ROLE */}
-
-          <div>
-
-            <label
-              className="
-                block
-
-                mb-2
-
-                text-sm
-                font-medium
-
-                text-slate-700
-                dark:text-slate-300
-              "
-            >
-              Login Role
-            </label>
-
-            <select
-              value={role}
-
-              onChange={(e) =>
-                setRole(e.target.value)
-              }
-
-              className="
-                w-full
-
-                px-4
-                py-3
-
-                rounded-2xl
-
-                border
-                border-slate-300
-                dark:border-slate-700
-
-                bg-white
-                dark:bg-slate-800
-
-                text-slate-900
-                dark:text-white
-
-                outline-none
-
-                focus:ring-2
-                focus:ring-blue-500/20
-              "
-            >
-
-              <option value="admin">
-                Admin
-              </option>
-
-              <option value="analyst">
-                Analyst
-              </option>
-
-              <option value="officer">
-                Compliance Officer
-              </option>
-
-            </select>
-
-          </div>
-
           {/* BUTTON */}
 
           <button
             type="submit"
+            disabled={submitting || !email.trim() || !password}
 
             className="
               w-full
@@ -416,7 +341,7 @@ export default function Login() {
               transition-all
             "
           >
-            Sign In
+            {submitting ? "Signing in…" : "Sign In"}
           </button>
 
         </form>
