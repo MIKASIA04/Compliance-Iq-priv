@@ -6,6 +6,7 @@ ENTITY_TYPES = frozenset({
     "commercial_bank", "small_finance_bank", "payments_bank",
     "local_area_bank", "regional_rural_bank",
     "all_india_financial_institution", "urban_cooperative_bank",
+    "rural_cooperative_bank", "non_bank_financial_company",
 })
 
 INSTRUMENTS = {
@@ -60,6 +61,8 @@ _KYC = (
     ("rbi_kyc_rrb_2025", "regional_rural_bank", "Regional Rural Banks", "13040", "RBI/DOR/2025-26/266", "2026-11-27"),
     ("rbi_kyc_aifi_2025", "all_india_financial_institution", "All India Financial Institutions", "12969", "RBI/DOR/2025-26/335", "2025-12-29"),
     ("rbi_kyc_ucb_2025", "urban_cooperative_bank", "Urban Co-operative Banks", "13014", "RBI/DOR/2025-26/291", "2026-11-27"),
+    ("rbi_kyc_rcb_2025", "rural_cooperative_bank", "Rural Co-operative Banks", "12988", "RBI/DOR/2025-26/316", "2026-09-18"),
+    ("rbi_kyc_nbfc_2025", "non_bank_financial_company", "Non-Banking Financial Companies", "12943", "RBI/DOR/2025-26/361", "2025-12-29"),
 )
 for doc_id, entity, label, source_id, reference_number, updated_as_of in _KYC:
     INSTRUMENTS[doc_id] = {
