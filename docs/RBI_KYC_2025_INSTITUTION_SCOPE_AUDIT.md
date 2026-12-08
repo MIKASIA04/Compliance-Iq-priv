@@ -278,3 +278,48 @@ At commit `0157432def5ec28253248f22b139d4dd432c1714`, GitHub Actions workflow **
 Retrieve the six amendment texts above and build a paragraph-level change matrix (old paragraph, new wording, effective date, scope, source citation). The 2025 amendments should be inventoried separately, including ARC and AIFI. Once that matrix is checked against each consolidated direction's “Previous Versions”, update only source-backed metadata and regression tests.
 
 No production registry, extraction allow-list, PDFs, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified in this addendum.
+
+
+## Addendum — substantive summary of the 27 November 2026 KYC amendments (8 December 2026)
+
+### Common policy change confirmed by RBI's circular descriptions
+
+The six institution-specific amendment circulars dated 27 November 2026 share the same stated policy subject: **Operation of Bank Accounts and Money Mules**. RBI says the 2025 KYC Directions already contained instructions requiring banks to undertake diligence measures and monitor transactions to identify accounts operated as money mules and take appropriate action. RBI reviewed those instructions and decided to direct banks, through a Standard Operating Procedure (SOP), to identify highly suspicious transactions/accounts while protecting genuine customers from inconvenience. The description expressly includes links to money-mule activity, cyber-enabled and other financial frauds, and transactions involving terrorist financing, whether undertaken on one's own behalf or on behalf of another person.
+
+This substantive summary is stated in the RBI notification/index descriptions for the Commercial Banks, Payments Banks, Local Area Banks, Regional Rural Banks, Small Finance Banks and Urban Co-operative Banks amendments. Sources:
+
+- Commercial Banks: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13763&Mode=0
+- Payments Banks: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13768&Mode=0
+- Local Area Banks: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13765&Mode=0
+- Regional Rural Banks: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13766&Mode=0
+- Small Finance Banks: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13764&Mode=0
+- Urban Co-operative Banks: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13767&Mode=0
+
+### Additional detail visible in the RBI-published amendment text
+
+The accessible RBI-published amendment text includes an SOP process with safeguards and operational controls. The surfaced text specifies, among other things:
+
+- If a direction/instruction under relevant statutory authority is received from police or another competent authority (including a court or tribunal), the bank must comply.
+- The account holder is to be notified promptly when communicating digitally, or by end of the next working day otherwise.
+- If no direction specifically requiring continuation of a debit hold is received within 30 calendar days after reference to the authority, the bank is to remove the debit hold on day 31, provided it is satisfied with the enhanced due diligence (EDD); otherwise the hold continues and the stated inoperative-account instructions apply.
+- Banks are to designate nodal officers for coordination and complaints; publish contact details; acknowledge complaints; resolve them within 30 calendar days; and maintain an MIS to track complaints.
+
+The detailed excerpt above is surfaced from the Commercial Banks amendment text. Do not assume every word or paragraph numbering is identical across all six institution-specific amendments until each full amendment document is directly inspected. Search/index descriptions establish the shared policy objective, not a complete paragraph-by-paragraph diff.
+
+### Impact on ComplianceIQ's modelling
+
+This is not merely a metadata refresh. The amendments introduce operational handling requirements relevant to suspicious-account / money-mule workflows, including authority directions, debit-hold timing, EDD, customer notification, grievance handling and MIS. However, ComplianceIQ should not implement these as universal transaction-screening rules without modelling the relevant institution type and exact instrument wording.
+
+Recommended next artefacts before code changes:
+
+1. Retrieve and preserve each of the six official amendment documents (PDF/HTML) with SHA-256 checksums.
+2. Extract exact insertion/replacement instructions and paragraph references from each document.
+3. Compare each amendment with the corresponding consolidated 2025 KYC Direction's previous-version history.
+4. Produce six institution-specific diffs, including differences in terminology, deadlines, exceptions and commencement.
+5. Add tests only after those diffs are verified; distinguish detection, account action, competent-authority hold, EDD, notification and grievance requirements.
+
+### Retrieval limitation
+
+RBI search/index results expose the circular descriptions and the surfaced Commercial Banks SOP text, but direct page opening for several notification URLs failed in the current retrieval session. Therefore this addendum does not claim that all six full amendment texts were independently compared. The exact paragraph-level matrix remains pending. No legal rules were added to application code or the canonical registry.
+
+No production registry, extraction allow-list, PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
