@@ -46,8 +46,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from pydantic import BaseModel, Field, field_validator
-import re
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 import logging
 from ml.pipeline import analyze_transaction
@@ -232,70 +231,7 @@ class LoginRequest(BaseModel):
 class LoginResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
-    user_id: class CreateUserRequest(BaseModel):
-    email: str = Field(min_length=5, max_length=254)
-    password: str = Field(min_length=12, max_length=1024)
-    role: str = "analyst"
-
-    @field_validator("email")
-    @classmethod
-    def validate_email(cls, value: str) -> str:
-        value = value.strip().lower()
-        if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", value):
-            raise ValueError("A valid email address is required.")
-        return value
-
-    @field_validator("password")
-    @classmethod
-    def validate_password_bytes(cls, value: str) -> str:
-        if len(value.encode("utf-8")) > 72:
-            raise ValueError("Password must be no more than 72 UTF-8 bytes.")
-        return value
-
-    @field_validator("role")
-    @classmethod
-    def validate_role(cls, value: str) -> str:
-        if value not in {"analyst", "officer", "admin"}:
-            raise ValueError("Role must be analyst, officer, or admin.")
-        return value
-
-
-class AlertResolveRequest(BaseModel):
-    notes: str = Field(default="", max_length=2000)
-
-
-class TransactionCheckRequest(BaseModel):
-    """Validated transaction request accepted by the risk-scoring API."""
-    sender_account: str = Field(min_length=1, max_length=128)
-    receiver_account: str = Field(min_length=1, max_length=128)
-    amount: float = Field(gt=0, le=1_000_000_000_000, allow_inf_nan=False)
-    transaction_type: str = Field(default="transfer", pattern="^(transfer|payment|withdrawal|deposit)$")
-    hour_of_day: int = Field(default=12, ge=0, le=23)
-    tx_count_7d: int = Field(default=1, ge=0, le=100_000)
-    kyc_verified: bool
-
-    @field_validator("sender_account", "receiver_account")
-    @classmethod
-    def validate_account_identifiers(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Account identifier cannot be blank.")
-        return value
-
-
-class ChatbotRequest(BaseModel):
-    question: str = Field(min_length=3, max_length=4000)
-
-    @field_validator("question")
-    @classmethod
-    def validate_question_not_blank(cls, value: str) -> str:
-        value = value.strip()
-        if len(value) < 3:
-            raise ValueError("Question must contain at least 3 non-whitespace characters.")
-        return value
-est(BaseModel):
-    question: str
-
+    user_id: 
 
 # â”€â”€ APP STARTUP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Code inside @asynccontextmanager runs ONCE when the server starts.
