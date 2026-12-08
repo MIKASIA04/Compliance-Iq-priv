@@ -42,7 +42,7 @@ def _citation_labels(sentence):
         if not label:
             continue
         if paren_label and not re.search(
-            r"\\b(?:section|sec\\.?|rule|article|art\\.?|clause|paragraph|schedule|regulation|direction|circular|notification|order|guideline|rbi|pmla|dpdp|act)\\b|§|\\b(?:19|20)\\d{2}\\b",
+            r"\b(?:section|sec\.?|rule|article|art\.?|clause|paragraph|schedule|regulation|direction|circular|notification|order|guideline|rbi|pmla|dpdp|act)\b|§|\b(?:19|20)\d{2}\b",
             label,
             flags=re.I,
         ):
