@@ -83,6 +83,23 @@ class TestAuthenticationSessions(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 403)
 
+    def test_unknown_account_login_is_audited_without_logging_identifier(self):
+        response = self.client.post(
+            "/auth/login",
+            data={"username": "not-present@example.test", "password": "wrong-password"},
+        )
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json()["detail"], "Invalid email or password.")
+        with self.Session() as db:
+            events = db.query(AuditLog).filter_by(
+                action="login_failed_unknown_user"
+            ).all()
+            self.assertEqual(len(events), 1)
+            self.assertIsNone(events[0].user_id)
+            self.assertEqual(events[0].detail, "Failed login for an unrecognized account identifier.")
+            self.assertNotIn("not-present@example.test", events[0].detail)
+            self.assertIsNotNone(events[0].ip_address)
+
     @patch("app.main.verify_password", return_value=False)
     def test_fifth_failed_login_locks_account(self, _verify):
         statuses = []

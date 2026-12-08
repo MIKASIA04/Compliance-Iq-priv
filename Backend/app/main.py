@@ -456,8 +456,14 @@ def login(
     # Step 1: Find user by email
     user = db.query(User).filter(User.email == form_data.username).first()
     if not user:
-        # We give the SAME error whether email OR password is wrong.
-        # This prevents attackers from figuring out which emails exist.
+        # Keep the public response generic and avoid storing the submitted
+        # identifier, but retain the IP-level security event for investigation.
+        write_audit_log(
+            db,
+            "login_failed_unknown_user",
+            "Failed login for an unrecognized account identifier.",
+            ip=ip,
+        )
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 
     # Step 2: Check if account is active
