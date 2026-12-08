@@ -110,16 +110,16 @@ Run from this directory (install `requirements-experiments.txt` first):
 python run_reproducible_benchmark.py --archive /path/to/mendeley_dataset_v1.zip --output results/reproducible_external_ml_results.json
 ```
 
-The checked-in output `results/reproducible_external_ml_results.json` was regenerated after correcting device/IP unique-account cardinality and was generated from the uploaded archive whose SHA-256 is `6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b`. Environment versions used for the verified rerun: NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, XGBoost 3.1.3.
+The checked-in output `results/reproducible_external_ml_results.json` was regenerated from a fresh full rerun on 8 December 2026, using the uploaded archive whose SHA-256 is `6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b`. Environment versions used for the verified rerun: NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, XGBoost 3.1.3.
 
 | New external-only model | Precision | Recall | F1 | FPR | ROC-AUC | PR-AUC |
 |---|---:|---:|---:|---:|---:|---:|
 | Four-feature baseline | 0.9272 | 0.5601 | 0.6984 | 0.00155 | 0.8927 | 0.6824 |
-| 18 prior-only temporal features (corrected account-cardinality rerun) | 0.8872 | 0.3343 | 0.4856 | 0.00150 | 0.8420 | 0.5134 |
+| 18 prior-only temporal features (8 Dec full rerun) | 0.8779 | 0.3372 | 0.4873 | 0.00166 | 0.8392 | 0.5063 |
 
-Confusion matrices (TN, FP, FN, TP): four-feature baseline = (19,300, 30, 300, 382); 18-feature model = (19,301, 29, 454, 228).
+Confusion matrices (TN, FP, FN, TP): four-feature baseline = (19,300, 30, 300, 382); 18-feature model = (19,298, 32, 452, 230).
 
-These results supersede neither the old saved working-paper numbers nor the separate deterministic-rule evaluation. They are a fresh experiment, with a different explicit feature definition and pinned environment. The four-feature baseline outperforms the 18-feature model on this holdout. In the verified rerun, the 18-feature model's recall is especially low for account takeover (28/225; 12.4%); neither model detects merchant-fraud (0/51) or circular-transfer positives (0/45) at threshold 0.50. The corrected 18-feature model detects 36/100 shared-device-mule positives (36.0%), compared with 1/100 for the baseline. The additional features therefore do **not** demonstrate an improvement and must not be presented as a superior network model.
+Rerun note (8 December 2026): the four-feature result matched the previously checked-in output exactly; the 18-feature result changed from the prior checked-in JSON. A repeated fit, including with single-threaded XGBoost, reproduced the new result in the same runtime. The JSON and prediction output were updated to the new run. Cross-runtime reproducibility should still be checked before claiming bit-for-bit reproducibility. These results supersede neither the old saved working-paper numbers nor the separate deterministic-rule evaluation. They are a fresh experiment, with a different explicit feature definition and pinned environment. The four-feature baseline outperforms the 18-feature model on this holdout. In the verified rerun, the 18-feature model's recall is especially low for account takeover (33/225; 14.7%); neither model detects merchant-fraud (0/51) or circular-transfer positives (0/45) at threshold 0.50. The 8 December rerun of the 18-feature model detects 35/100 shared-device-mule positives (35.0%), compared with 1/100 for the baseline. The additional features therefore do **not** demonstrate an improvement and must not be presented as a superior network model.
 
 The 18 features summarize sender, receiver, device, IP, and sender-receiver-pair activity over prior 7- or 30-day windows. Device/IP account-cardinality features count both sender and receiver accounts involved in each historical event; their corresponding unique-sender features count senders only. KYC is excluded because the dataset does not define a valid Boolean mapping. The models are external-only XGBoost models; they are not GNNs and do not test transfer of the frozen IFCB model.
 
