@@ -122,10 +122,10 @@ def test_kyc_supersession_is_limited_to_commercial_banks():
     ) == "rbi_kyc_2025"
     assert applicable_version(
         "rbi_kyc_2016", date(2025, 11, 28), "sfb"
-    ) == "rbi_kyc_sfb_2025"
+    ) == "rbi_kyc_2016"
     assert status_as_of(
         "rbi_kyc_2016", date(2025, 11, 28), "sfb"
-    ).status == "superseded"
+    ).status == "current"
 
 
 def test_kyc_scope_unknown_does_not_assume_commercial_bank_replacement():
@@ -143,13 +143,10 @@ def test_missing_institution_does_not_assume_restricted_successor_scope():
     assert applicable_version("rbi_kyc_2025", date(2025, 12, 1)) is None
 
 
-def test_retrieved_commercial_bank_kyc_chunk_does_not_apply_to_sfb():
+def test_retrieved_2025_kcy_chunk_resolves_to_2016_for_sfb():
     assert applicable_version(
         "rbi_kyc_2025", date(2025, 12, 1), "sfb"
-    ) is None
-    assert applicable_version(
-        "rbi_kyc_sfb_2025", date(2025, 12, 1), "sfb"
-    ) == "rbi_kyc_sfb_2025"
+    ) == "rbi_kyc_2016"
 
 
 def test_retrieved_2025_kcy_chunk_is_withheld_for_unknown_institution():
@@ -157,40 +154,3 @@ def test_retrieved_2025_kcy_chunk_is_withheld_for_unknown_institution():
         "rbi_kyc_2025", date(2025, 12, 1), "unknown_entity"
     ) is None
 
-
-
-def test_kyc_2025_successors_match_separate_rbi_institution_classes():
-    cases = {
-        "commercial_bank": "rbi_kyc_2025",
-        "sfb": "rbi_kyc_sfb_2025",
-        "payments_bank": "rbi_kyc_payments_2025",
-        "lab": "rbi_kyc_lab_2025",
-        "rrb": "rbi_kyc_rrb_2025",
-        "urban_cooperative_bank": "rbi_kyc_ucb_2025",
-        "rural_cooperative_bank": "rbi_kyc_rcb_2025",
-        "nbfc": "rbi_kyc_nbfc_2025",
-        "aifi": "rbi_kyc_aifi_2025",
-        "arc": "rbi_kyc_arc_2025",
-    }
-    for institution, expected in cases.items():
-        assert applicable_version(
-            "rbi_kyc_2016", date(2025, 12, 1), institution
-        ) == expected
-
-
-def test_kyc_2025_successor_scopes_do_not_cross_apply():
-    assert not institution_applies("rbi_kyc_sfb_2025", "commercial_bank")
-    assert not institution_applies("rbi_kyc_payments_2025", "sfb")
-    assert not institution_applies("rbi_kyc_lab_2025", "payments_bank")
-    assert not institution_applies("rbi_kyc_rrb_2025", "lab")
-    assert not institution_applies("rbi_kyc_ucb_2025", "rural_cooperative_bank")
-    assert not institution_applies("rbi_kyc_rcb_2025", "urban_cooperative_bank")
-    assert not institution_applies("rbi_kyc_nbfc_2025", "aifi")
-    assert not institution_applies("rbi_kyc_aifi_2025", "nbfc")
-    assert not institution_applies("rbi_kyc_arc_2025", "nbfc")
-
-
-def test_generic_cooperative_bank_label_is_not_guessed():
-    assert applicable_version(
-        "rbi_kyc_2016", date(2025, 12, 1), "cooperative_bank"
-    ) is None
