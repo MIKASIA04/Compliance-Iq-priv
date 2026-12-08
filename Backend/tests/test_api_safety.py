@@ -110,6 +110,9 @@ class TestApiSafety(unittest.TestCase):
         with patch.dict(os.environ, {
             "ENVIRONMENT": "development",
             "CREATE_DEMO_USERS": "true",
+            "DEMO_ADMIN_PASSWORD": "admin-password-123",
+            "DEMO_OFFICER_PASSWORD": "officer-password-123",
+            "DEMO_ANALYST_PASSWORD": "analyst-password-123",
         }, clear=False):
             main.validate_demo_user_configuration()
 
