@@ -86,14 +86,14 @@ test("Health check", r.status_code == 200 and r.json()["status"] == "running",
      f"Got {r.status_code}: {r.text[:100]}")
 
 # ── TEST 2-4: Login ──────────────────────────────────────────────────────────
-admin_token = get_token("admin@complianceiq.com", "Admin@1234")
+admin_token = get_token("admin@complianceiq.com", os.getenv("TEST_ADMIN_PASSWORD", ""))
 test("Login as admin", admin_token is not None,
      "Login failed — check the server is running and default users exist")
 
-officer_token = get_token("officer@complianceiq.com", "Officer@1234")
+officer_token = get_token("officer@complianceiq.com", os.getenv("TEST_OFFICER_PASSWORD", ""))
 test("Login as officer", officer_token is not None)
 
-analyst_token = get_token("analyst@complianceiq.com", "Analyst@1234")
+analyst_token = get_token("analyst@complianceiq.com", os.getenv("TEST_ANALYST_PASSWORD", ""))
 test("Login as analyst", analyst_token is not None)
 
 if not admin_token:

@@ -30,10 +30,8 @@
 # The --reload flag means the server automatically restarts
 # when you save any file. You don't need to restart manually.
 #
-# DEFAULT LOGIN CREDENTIALS (created automatically on first run):
-#     admin@complianceiq.com   / Admin@1234   (role: admin)
-#     officer@complianceiq.com / Officer@1234 (role: officer)
-#     analyst@complianceiq.com / Analyst@1234 (role: analyst)
+# Demo accounts are disabled by default. For disposable local demos only,
+# opt in with CREATE_DEMO_USERS=true and unique DEMO_*_PASSWORD values.
 # ============================================================
 
 import os
@@ -450,7 +448,7 @@ def login(
 
     Try it in /docs:
         POST /auth/login
-        Body: {"email": "admin@complianceiq.com", "password": "Admin@1234"}
+        Body: {"username": "<provisioned account email>", "password": "<account password>"}
         Response: {"access_token": "eyJ...", "role": "admin", ...}
     """
     ip = req.client.host
@@ -801,7 +799,7 @@ def resolve_alert(
     Also writes to the audit log.
 
     Try it in /docs:
-        First log in as officer@complianceiq.com / Officer@1234
+        First log in with credentials for a provisioned officer account
         Then: PUT /alerts/{alert_id}/resolve
         Body: {"notes": "Verified with customer. Legitimate payment."}
     """
@@ -889,7 +887,7 @@ def create_user(
     Create a new user account. ONLY admins can do this.
 
     Try it in /docs:
-        Log in as admin@complianceiq.com
+        Log in with credentials for a provisioned administrator account
         POST /users
         Body: {"email": "john@company.com", "password": "Pass@1234", "role": "analyst"}
     """

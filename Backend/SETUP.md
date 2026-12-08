@@ -47,9 +47,7 @@ python app/database.py
 Creates `complianceiq.db` with default users:
 | Email | Password | Role |
 |---|---|---|
-| admin@complianceiq.com | Admin@1234 | admin |
-| officer@complianceiq.com | Officer@1234 | officer |
-| analyst@complianceiq.com | Analyst@1234 | analyst |
+The API has no default login accounts. For a disposable local demo only, explicitly enable `CREATE_DEMO_USERS=true` and supply three unique `DEMO_*_PASSWORD` values (at least 12 characters each and no more than 72 UTF-8 bytes). Demo provisioning is prohibited in production. See the environment configuration instructions below.
 
 ## 7. Train the ML model
 ```
