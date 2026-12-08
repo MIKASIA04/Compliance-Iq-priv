@@ -120,7 +120,7 @@ The PR #33–#37 changes were merged after their relevant CI checks passed. The 
 
 ### PR #46 implementation status
 
-PR #46 now contains the offline entity-scoped regulatory metadata registry, its regression tests, a retrieval-evaluation readiness record, and a safety guard for the legacy live 18-question citation evaluator. The latest GitHub Actions run for head `cf2c9be50aab17eb4cf93779f05649f35649908a` completed successfully: backend compilation passed; 16 unittest cases passed; the pytest suite reported 20 passed and 1 skipped. This is CI evidence only; it is not a live retrieval evaluation or legal sign-off. PR #46 remains open and unmerged.
+PR #46 now contains the offline entity-scoped regulatory metadata registry, its regression tests, a retrieval-evaluation readiness record, and a safety guard for the legacy live 18-question citation evaluator. The latest GitHub Actions run for head `4c36ccb312b8a04f0a77f826559c0bf891ae2627` completed successfully: backend compilation passed; 16 unittest cases passed; the corrected pytest command reported 27 passed and 1 skipped. This is CI evidence only; it is not a live retrieval evaluation or legal sign-off. PR #46 remains open and unmerged.
 
 The registry remains an offline resolver and is not connected to the chatbot's live retrieval path. KYC 2025 commencement remains unverified where the source audit did not establish it. Reference numbers, source-file hashes, retrieval timestamps and paragraph-level provenance remain outstanding. A final legal/source review is still required.
 
