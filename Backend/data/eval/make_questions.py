@@ -5,7 +5,7 @@ import json, re, sys
 
 def norm(s):
     # Remove OCR/PDF footnote markers inserted immediately before bracketed text (e.g. 1[proceeds).
-    s = re.sub(r"\\d+(?=\\[)", "", str(s).lower())
+    s = re.sub(r"\d+(?=\[)", "", str(s).lower())
     return re.sub(r"[^a-z0-9]", "", s)
 
 Q = []
