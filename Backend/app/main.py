@@ -270,11 +270,6 @@ async def lifespan(app: FastAPI):
     logger.info("  Database tables ready.")
 
     validate_demo_user_configuration(os.environ)
-    logger.info("ComplianceIQ starting up...")
-
-    # Create all database tables if they don't exist yet.
-    Base.metadata.create_all(bind=engine)
-    logger.info("  Database tables ready.")
 
     # Demo accounts are opt-in and use caller-supplied unique passwords.
     if os.getenv("CREATE_DEMO_USERS", "false").lower() == "true":
