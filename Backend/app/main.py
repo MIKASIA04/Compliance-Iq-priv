@@ -521,6 +521,19 @@ def ml_health():
 
 
 # â”€â”€ LOGIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+def commit_login_event(db: Session) -> None:
+    """Commit login counters and audit records as one recoverable transaction."""
+    try:
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Login state and audit event could not be committed")
+        raise HTTPException(
+            status_code=503,
+            detail="Login could not be completed because the database is unavailable.",
+        ) from exc
+
+
 @app.post("/auth/login", response_model=LoginResponse, tags=["auth"])
 #def login(request: LoginRequest, req: Request, db: Session = Depends(get_db)):
 def login(
@@ -556,7 +569,7 @@ def login(
             user_id=None,
             ip=ip,
         )
-        db.commit()
+        commit_login_event(db)
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 
     # Step 2: Check if account is active
@@ -593,13 +606,13 @@ def login(
                 user_id=user.id,
                 ip=ip,
             )
-            db.commit()
+            commit_login_event(db)
             raise HTTPException(
                 status_code=429,
                 detail="Account locked for 15 minutes after 5 failed attempts.",
             )
         write_audit_log(db, "login_failed", f"Failed attempt {user.failed_login_count}/5", user_id=user.id, ip=ip)
-        db.commit()
+        commit_login_event(db)
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 
     # Step 5: Login successful!
@@ -608,7 +621,7 @@ def login(
     user.last_login_at = datetime.utcnow()
     token = create_access_token(user.id, user.email, user.role)
     write_audit_log(db, "login_success", f"Successful login from {ip}", user_id=user.id, ip=ip)
-    db.commit()
+    commit_login_event(db)
 
     return LoginResponse(
         access_token=token,
