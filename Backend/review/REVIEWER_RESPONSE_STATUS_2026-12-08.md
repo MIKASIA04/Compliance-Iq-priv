@@ -10,7 +10,7 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 | R1b | Partly addressed | Added the independent Mendeley synthetic banking dataset, external-only benchmark and frozen-model sensitivity. It is still synthetic and not independently adjudicated; this does not remove label circularity. |
 | R1c | Addressed | Four-feature rationale and drop-one ablation included. |
 | R1d | Addressed | Manuscript explicitly states integration does not establish classification improvement. |
-| R1e | Open / blocked | 57-question set and evaluator are prepared; automated phrase audit is report-only. Live Chroma/Neo4j/Groq evaluation and human semantic/legal anchor review remain outstanding. |
+| R1e | Open / blocked | 63-question set (57 in-scope plus 6 out-of-corpus) and evaluator are prepared; automated phrase audit is report-only. Live Chroma/Neo4j/Groq evaluation and human semantic/legal anchor review remain outstanding. |
 | R1f | Addressed | Formal risk-combination equation and algorithm included. |
 | R1g | Partly addressed | Per-category counts, repeated seeds, fresh synthetic draws and external chronological PSI/KS results are included. No IFCB-10K cross-dataset comparison was made because IFCB-10K was explicitly excluded. |
 | R1h | Partly addressed | Official RBI source audit and manuscript scope corrections are documented. Registry remains incomplete for entity-specific directions; Neo4j was not modified. |
@@ -50,7 +50,7 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 - The external-only benchmark is not frozen-model transfer.
 - The external chronological PSI/KS analysis measures train/test drift within the Mendeley synthetic dataset only; it is not an IFCB-10K-versus-external comparison.
 - The 71-record automated anchor audit is lexical/metadata triage, not human legal validation.
-- The 57-question retrieval evaluation has not been run against live Neo4j/Chroma/Groq for this manuscript revision.
+- The 63-question retrieval evaluation (57 in-scope plus 6 out-of-corpus) has not been run against live Neo4j/Chroma/Groq for this manuscript revision.
 - Repository update as of 8 December 2026 (post-maintenance): PRs #1, #2, #5 and #15 were closed without merging after review because they were stale, overlapping, or included graph/vector-store build changes outside the authorized scope. PR #30 merged the safe setup and offline citation-screening corrections; PR #31 removed remaining frontend demo credentials and improved chatbot citation display; PR #32 changed the chatbot HTTP route to default to flat retrieval rather than implicitly invoke Neo4j-backed retrieval. PR #33 is a separate open change making the live GraphRAG supersession test explicitly opt-in so ordinary test discovery cannot unexpectedly contact Neo4j/ChromaDB. Earlier merged PRs #3, #4, #6, #7, #9, #10, #11, #13, #14, #17 and #18 remain as described in their historical records. PR #7 contains isolated reviewer-audit documentation; PR #9 adds an offline claim-level lexical citation-screening utility and tests; PR #10 adds an entity-scoped regulatory metadata design specification, not a runtime implementation; PR #11 adds RBI KYC source-audit and 2026 money-mule SOP specification documents, not production workflow code. PR #13 hardens production runtime security configuration; PR #14 adds transaction inference/persistence safeguards; PR #17 hardens API request validation; PR #18 hardens ML-service inference, request/response validation, and health checks. These merges do not imply completion of live retrieval evaluation or human/legal anchor validation.
 - IFCB-10K and Neo4j were not modified.
 
@@ -151,3 +151,8 @@ The current repository tree does not contain the revised manuscript or its 26-en
 - Source-author confirmation of KYC semantics/timezone if definitive frozen-model transfer is sought.
 
 No live graph/vector-store operation, IFCB-10K access, frozen model/SHAP modification, external dataset modification, or manuscript benchmark claim was made in this update.
+
+
+## Question-set count correction — 8 December 2026
+
+A static count of only literal `add("...")` calls undercounted the generated question set because six out-of-corpus questions are created in a loop. The correct total is 63: 20 KYC, 15 PMLA, 16 DPDP, 6 fraud and 6 out-of-corpus abstention checks. The in-scope total is 57. An offline `--questions-only` generation path and structural tests now verify this count without reading the regulatory chunk corpus. This does not validate legal semantics or constitute a live retrieval run.
