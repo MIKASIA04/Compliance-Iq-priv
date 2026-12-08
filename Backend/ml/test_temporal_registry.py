@@ -6,8 +6,8 @@ from ml.citation_validation import validate_answer_support
 
 def test_kyc_edition_boundary():
     assert applicable_version("rbi_kyc_2016", date(2025, 11, 27)) == "rbi_kyc_2016"
-    assert applicable_version("rbi_kyc_2016", date(2025, 11, 28)) == "rbi_kyc_2025"
-    assert status_as_of("rbi_kyc_2016", date(2025, 11, 28)).status == "superseded"
+    assert applicable_version("rbi_kyc_2016", date(2025, 11, 28)) == "rbi_kyc_2016"
+    assert status_as_of("rbi_kyc_2016", date(2025, 11, 28)).status == "current"
 
 
 def test_fraud_edition_boundary():
@@ -49,7 +49,7 @@ def test_empty_evidence_is_not_supported():
 
 def test_historical_version_is_selected_before_replacement():
     assert applicable_version("rbi_kyc_2025", date(2025, 11, 27)) == "rbi_kyc_2016"
-    assert applicable_version("rbi_kyc_2025", date(2025, 11, 28)) == "rbi_kyc_2025"
+    assert applicable_version("rbi_kyc_2025", date(2025, 11, 28)) is None
 
 
 def test_fraud_2024_applies_to_sfb_before_commercial_bank_2026_edition():
@@ -133,6 +133,14 @@ def test_kyc_scope_unknown_does_not_assume_commercial_bank_replacement():
     assert applicable_version(
         "rbi_kyc_2016", date(2025, 11, 28), "unknown_entity"
     ) is None
+
+
+def test_missing_institution_does_not_assume_restricted_successor_scope():
+    # The 2025 KYC instrument is scoped to commercial banks; absent entity metadata
+    # must not silently apply it to every regulated institution.
+    assert applicable_version("rbi_kyc_2016", date(2025, 12, 1)) == "rbi_kyc_2016"
+    assert status_as_of("rbi_kyc_2016", date(2025, 12, 1)).status == "current"
+    assert applicable_version("rbi_kyc_2025", date(2025, 12, 1)) is None
 
 
 def test_retrieved_2025_kcy_chunk_resolves_to_2016_for_sfb():
