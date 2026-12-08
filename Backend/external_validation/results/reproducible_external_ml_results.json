@@ -1,0 +1,160 @@
+{
+  "dataset": {
+    "title": "Multi-Dimensional Banking Dataset for Fraud Research",
+    "doi": "10.17632/wsc4tkgk26.1",
+    "archive_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+    "transactions": 100057,
+    "fraud_labels": 3557,
+    "currency": "INR"
+  },
+  "protocol": {
+    "type": "new external-only experiment; not a reproduction of historical saved metrics",
+    "split": "chronological 80/20; sort timestamp then transaction_id",
+    "train_rows": 80045,
+    "test_rows": 20012,
+    "test_positive_labels": 682,
+    "threshold": 0.5,
+    "random_state": 42,
+    "history": "features use only strictly earlier rows; same-timestamp and future rows excluded; test features may use prior train/test transaction events; no labels used",
+    "kyc": "excluded from these experiments; no binary mapping is defined by source",
+    "limitations": [
+      "Synthetic data, not real bank operational records.",
+      "External-only training/testing; not frozen IFCB model transfer.",
+      "Transaction hours use source timestamps whose timezone is unspecified.",
+      "Failed and reversed transactions are included in historical activity counts.",
+      "Single chronological holdout; no threshold tuning or repeated-seed uncertainty analysis.",
+      "18-feature model is an XGBoost model with temporal network-derived features, not a GNN."
+    ]
+  },
+  "results": [
+    {
+      "experiment": "four_feature_external_only_baseline",
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 19300,
+        "fp": 30,
+        "fn": 300,
+        "tp": 382
+      },
+      "precision": 0.9271844660194175,
+      "recall": 0.5601173020527859,
+      "f1": 0.6983546617915904,
+      "false_positive_rate": 0.0015519917227108122,
+      "roc_auc": 0.8926977879187382,
+      "pr_auc": 0.6824371585637293,
+      "scenario_recall": {
+        "ACCOUNT_TAKEOVER": {
+          "positive_labels": 225,
+          "true_positives": 209,
+          "recall": 0.9288888888888889
+        },
+        "CIRCULAR_TRANSFER": {
+          "positive_labels": 45,
+          "true_positives": 0,
+          "recall": 0
+        },
+        "HIGH_VELOCITY": {
+          "positive_labels": 113,
+          "true_positives": 91,
+          "recall": 0.8053097345132744
+        },
+        "MERCHANT_FRAUD": {
+          "positive_labels": 51,
+          "true_positives": 0,
+          "recall": 0
+        },
+        "SHARED_DEVICE_MULE": {
+          "positive_labels": 100,
+          "true_positives": 1,
+          "recall": 0.01
+        },
+        "SMURFING": {
+          "positive_labels": 148,
+          "true_positives": 81,
+          "recall": 0.5472972972972973
+        }
+      },
+      "feature_names": [
+        "amount",
+        "hour_of_day",
+        "sender_count_7d",
+        "sender_amount_sum_7d"
+      ]
+    },
+    {
+      "experiment": "18_prior_only_temporal_network_features",
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 19301,
+        "fp": 29,
+        "fn": 454,
+        "tp": 228
+      },
+      "precision": 0.8871595330739299,
+      "recall": 0.3343108504398827,
+      "f1": 0.48562300319488816,
+      "false_positive_rate": 0.0015002586652871186,
+      "roc_auc": 0.842032767809598,
+      "pr_auc": 0.5134430139263072,
+      "scenario_recall": {
+        "ACCOUNT_TAKEOVER": {
+          "positive_labels": 225,
+          "true_positives": 28,
+          "recall": 0.12444444444444444
+        },
+        "CIRCULAR_TRANSFER": {
+          "positive_labels": 45,
+          "true_positives": 0,
+          "recall": 0
+        },
+        "HIGH_VELOCITY": {
+          "positive_labels": 113,
+          "true_positives": 96,
+          "recall": 0.8495575221238938
+        },
+        "MERCHANT_FRAUD": {
+          "positive_labels": 51,
+          "true_positives": 0,
+          "recall": 0
+        },
+        "SHARED_DEVICE_MULE": {
+          "positive_labels": 100,
+          "true_positives": 36,
+          "recall": 0.36
+        },
+        "SMURFING": {
+          "positive_labels": 148,
+          "true_positives": 68,
+          "recall": 0.4594594594594595
+        }
+      },
+      "feature_names": [
+        "sender_count_7d",
+        "sender_amount_sum_7d",
+        "sender_unique_receivers_7d",
+        "sender_unique_devices_7d",
+        "sender_unique_ips_7d",
+        "receiver_count_7d",
+        "receiver_unique_senders_7d",
+        "receiver_amount_sum_7d",
+        "sender_count_30d",
+        "sender_unique_receivers_30d",
+        "receiver_unique_senders_30d",
+        "device_count_30d",
+        "device_unique_senders_30d",
+        "device_unique_accounts_30d",
+        "ip_count_30d",
+        "ip_unique_senders_30d",
+        "ip_unique_accounts_30d",
+        "sender_receiver_pair_count_30d"
+      ]
+    }
+  ],
+  "environment": {
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.1.3"
+  },
+  "source_script_sha256": "96ae78c4a44f9d69a76cac0a352fa5f4b8bae06da9051a33f19f4c0b0312bb23"
+}
