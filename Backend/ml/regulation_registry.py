@@ -72,7 +72,9 @@ def status_as_of(reg_id, as_of, institution=None):
         return StatusResult("not_yet_effective", since=reg.effective_from)
     successors = _successors(reg_id)
     if institution is None and any(
-        REGISTRY_BY_ID[s].scope not in {"all", "regulated_entities", "legacy-regulated-entities"}
+        REGISTRY_BY_ID[s].effective_from is not None
+        and REGISTRY_BY_ID[s].effective_from <= as_of
+        and REGISTRY_BY_ID[s].scope not in {"all", "regulated_entities", "legacy-regulated-entities"}
         for s in successors
     ):
         return StatusResult(
@@ -129,7 +131,9 @@ def applicable_version(reg_id, as_of, institution=None):
             continue
         successors = _successors(current)
         if institution is None and any(
-            REGISTRY_BY_ID[s].scope not in {"all", "regulated_entities", "legacy-regulated-entities"}
+            REGISTRY_BY_ID[s].effective_from is not None
+            and REGISTRY_BY_ID[s].effective_from <= as_of
+            and REGISTRY_BY_ID[s].scope not in {"all", "regulated_entities", "legacy-regulated-entities"}
             for s in successors
         ):
             return None
