@@ -154,3 +154,17 @@ At the existing threshold 0.40, the Full-KYC-only confusion matrix is TN=15,325,
 Interpretation: these are exploratory sensitivity results, not definitive transfer validation. The Full-KYC-only result is conditional on the subset and cannot represent population-wide performance. The all-row result assumes Full=1, Partial=0, Minimal=0 without source-authoritative support. The timestamp timezone is unspecified, and the derived prior-only `tx_count_7d` has a different data-generating process from the independently sampled IFCB training feature. The source dataset is synthetic. Do not claim real-bank or production generalisation, and do not tune the deployed threshold from this experiment.
 
 The workflow and result do not modify IFCB-10K, the frozen model or SHAP artifacts, Neo4j, ChromaDB, or frontend files.
+
+
+## Verified prediction-export audit (8 December 2026)
+
+The separately preserved Library export `external_test_predictions_verified.csv` was independently checked for 20,012 rows, 20,012 unique transaction IDs, 682 positive labels, and chronological ordering. Its SHA-256 is pinned in `verify_prediction_export.py` and recorded in `results/verified_prediction_export_metrics_dec2026.json`.
+
+To recompute the reported metrics from that prediction-level export (from `Backend/`):
+
+```bash
+python -m unittest external_validation.test_prediction_export_audit -v
+python -m external_validation.verify_prediction_export /path/to/external_test_predictions_verified.csv --output external_validation/results/verified_prediction_export_metrics_dec2026.json
+```
+
+The audit rejects a different export hash, malformed/duplicate IDs, unexpected row or positive-label counts, non-chronological rows, invalid probabilities, and predictions inconsistent with the fixed 0.50 threshold. It recomputes confusion matrices, precision, recall, F1, FPR, ROC-AUC, PR-AUC and scenario recall. The audit consumes the prediction export; it does not retrain either model or establish cross-dataset transfer. It does not read IFCB-10K or access Neo4j/ChromaDB.
