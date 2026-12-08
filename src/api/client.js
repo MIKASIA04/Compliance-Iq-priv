@@ -177,19 +177,15 @@ export async function getAlerts() {
 }
 
 export async function loginUser({ email, password }) {
-  try {
-    const form = new URLSearchParams();
-    form.set("username", email);
-    form.set("password", password);
+  const form = new URLSearchParams();
+  form.set("username", email);
+  form.set("password", password);
 
-    const response = await API.post("/auth/login", form, {
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    });
+  const response = await API.post("/auth/login", form, {
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  });
 
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  return response.data;
 }
 
 export async function getCurrentUser() {
