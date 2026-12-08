@@ -692,6 +692,12 @@ def answer_question(question, use_graph=True):
 # TEST
 # ============================================================
 
+def _direct_run_uses_graph(environ=None):
+    """Require an explicit environment opt-in before direct GraphRAG use."""
+    values = os.environ if environ is None else environ
+    return values.get("COMPLIANCEIQ_ENABLE_LIVE_GRAPHRAG") == "1"
+
+
 if __name__ == "__main__":
 
     print(
@@ -723,7 +729,7 @@ if __name__ == "__main__":
 
     # Running this module directly is a local smoke check, not an implicit
     # request to contact Neo4j. GraphRAG requires an explicit opt-in.
-    enable_graph = os.getenv("COMPLIANCEIQ_ENABLE_LIVE_GRAPHRAG") == "1"
+    enable_graph = _direct_run_uses_graph()
     result = answer_question(
         test_question,
         use_graph=enable_graph
