@@ -1,1 +1,4 @@
-PLACEHOLDER
+feature,train_mean,test_mean,train_median,test_median,train_n,test_n,psi_train_quantile_bins,ks_statistic,ks_pvalue
+amount,49191.199502,50638.318212,4607.43,4565.96,80045,20012,0.001117,0.010966,0.042249
+hour_of_day,13.758161,13.760544,14,14,80045,20012,0.001433,0.007438,0.336851
+tx_count_7d_prior,0.491986,0.463372,0,0,80045,20012,0.000500,0.010155,0.073129
