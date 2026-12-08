@@ -126,7 +126,7 @@ def applicable_version(reg_id, as_of, institution=None):
             REGISTRY_BY_ID[s] for s in _successors(current)
             if REGISTRY_BY_ID[s].effective_from
             and REGISTRY_BY_ID[s].effective_from <= as_of
-            and (institution is None or institution_applies(s, institution))
+            and _scope_applies(s, institution)
         ]
         if not active:
             return current
