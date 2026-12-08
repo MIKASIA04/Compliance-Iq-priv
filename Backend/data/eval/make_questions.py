@@ -1,6 +1,6 @@
-"""Generates questions.json and verifies every non-empty anchor against data/chunks.json.
-Anchors are matched after lower-casing and removing all non-alphanumerics, so quotes, hyphen
-spacing and line breaks do not matter. Run from Backend:  python data/eval/make_questions.py"""
+"""Generate anchor questions and a non-blocking phrase-presence diagnostic report.
+A zero exit status means the diagnostic ran; it does not mean all anchors matched or were
+semantically/legal validated. See README_ANCHOR_AUDIT.md. Run from Backend."""
 import json, re, sys
 
 def norm(s): return re.sub(r"[^a-z0-9]", "", s.lower())
@@ -130,5 +130,6 @@ for q in Q:
     if q["family"] == "kyc":
         check(q["id"], "superseded", q["anchors_superseded"], "rbi_kyc_2016")
         check(q["id"], "current", q["anchors_current"], "rbi_kyc_2025")
-print("anchor presence check:", "all phrases found" if bad == 0 else f"{bad} issue(s)")
+print("anchor presence diagnostic:", "all phrases found" if bad == 0 else f"{bad} unmatched phrase(s)")
+print("NOTE: this is report-only; a successful run means execution completed, not that anchors passed validation.")
 print("NOTE: KYC source label is not version-specific; phrase presence cannot establish 2016/2025 provenance.")
