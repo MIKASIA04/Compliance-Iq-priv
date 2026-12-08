@@ -142,7 +142,7 @@ def _get_current_version(regulation_id):
     driver = _get_neo4j_driver()
 
     if driver is None or not regulation_id:
-        return regulation_id
+        return None
 
     query = """
     MATCH (regulation:Regulation {id: $id})
@@ -169,13 +169,15 @@ def _get_current_version(regulation_id):
                 id=regulation_id
             ).single()
 
-            if result:
+            if result and result.get("current_id"):
                 return result["current_id"]
 
     except Exception:
-        pass
+        # A failed graph lookup is not evidence that the retrieved
+        # regulation is current.
+        return None
 
-    return regulation_id
+    return None
 
 
 # ============================================================
@@ -515,6 +517,28 @@ def answer_question(question, use_graph=True):
             original_regulation_id
         )
 
+        # A missing/failed graph lookup must not be represented as
+        # a successful current-version resolution.
+        if not current_regulation_id:
+            graph_context_parts.append(
+                "[GRAPH VERSION RESOLUTION UNAVAILABLE — ORIGINAL "
+                "RETRIEVED TEXT; CURRENT STATUS NOT VERIFIED]\\n"
+                f"[{source} — {section}]\\n{original_doc}"
+            )
+            citations.append({
+                "source": source,
+                "section": section,
+                "original_regulation_id": original_regulation_id,
+                "current_regulation_id": "",
+                "current_regulation_name": "",
+                "current_year": "",
+                "status": "unknown",
+                "retrieval_mode": "graph_rag_fallback",
+            })
+            if source not in sources:
+                sources.append(source)
+            continue
+
         current_details = _get_regulation_details(
             current_regulation_id
         )
@@ -532,8 +556,8 @@ def answer_question(question, use_graph=True):
             )
         )
 
-        # If current text is unavailable, fall back to the
-        # originally retrieved text rather than inventing data.
+        # If current text is unavailable, retain the original
+        # passage but clearly mark it as unverified historical context.
         if current_documents:
 
             if current_regulation_id not in processed_regulations:
@@ -628,7 +652,11 @@ def answer_question(question, use_graph=True):
         "answer": answer,
         "sources": sources,
         "citations": citations,
-        "retrieval_mode": "graph_rag",
+        "retrieval_mode": (
+            "graph_rag_fallback"
+            if any(citation["retrieval_mode"] == "graph_rag_fallback" for citation in citations)
+            else "graph_rag"
+        ),
         "found_in_regulations": True,
     }
 
