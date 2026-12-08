@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -23,7 +23,7 @@ class PredictionRequest(BaseModel):
 
 
 class PredictionResponse(BaseModel):
-    risk_level: str
+    risk_level: Literal["HIGH", "MEDIUM", "LOW"]
     ml_probability: float = Field(ge=0, le=1, allow_inf_nan=False)
     rule_violations: list[dict[str, Any]]
     shap_explanation: list[dict[str, Any]]
