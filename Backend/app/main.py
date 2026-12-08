@@ -13,7 +13,7 @@
 #
 # This file handles:
 #   1. Starting the server and creating the database tables
-#   2. Creating default users so you can log in immediately
+#   2. Optionally provisioning explicitly configured local demo users
 #   3. The login system (checking password, issuing a token)
 #   4. All the API routes (what happens when the frontend calls each URL)
 #
@@ -30,10 +30,8 @@
 # The --reload flag means the server automatically restarts
 # when you save any file. You don't need to restart manually.
 #
-# DEFAULT LOGIN CREDENTIALS (created automatically on first run):
-#     admin@complianceiq.com   / Admin@1234   (role: admin)
-#     officer@complianceiq.com / Officer@1234 (role: officer)
-#     analyst@complianceiq.com / Analyst@1234 (role: analyst)
+# Demo users are disabled by default. Local demos require explicit opt-in
+# and unique DEMO_*_PASSWORD values.
 # ============================================================
 
 import os
@@ -46,7 +44,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
+import re
 from sqlalchemy.orm import Session
 import logging
 from ml.pipeline import analyze_transaction
@@ -99,8 +98,15 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 # â”€â”€ HELPER FUNCTIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def hash_password(plain_password: str) -> str:
-    """Convert a plain password into a bcrypt hash for safe storage."""
+    """Convert a bcrypt-compatible password into a secure hash."""
+    if not password_fits_bcrypt(plain_password):
+        raise ValueError("Password must be no more than 72 UTF-8 bytes for bcrypt.")
     return pwd_context.hash(plain_password)
+
+
+def password_fits_bcrypt(plain_password: str) -> bool:
+    """Return whether a password fits bcrypt's 72-byte UTF-8 input limit."""
+    return len(plain_password.encode("utf-8")) <= 72
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
@@ -236,25 +242,69 @@ class LoginResponse(BaseModel):
     role: str
 
 class CreateUserRequest(BaseModel):
-    email: str
-    password: str
-    role: str = "analyst"   # default to lowest privilege
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=12, max_length=72)
+    role: str = "analyst"
+
+    @field_validator("email")
+    @classmethod
+    def validate_email(cls, value: str) -> str:
+        value = value.strip().lower()
+        if not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", value):
+            raise ValueError("A valid email address is required.")
+        return value
+
+    @field_validator("password")
+    @classmethod
+    def validate_password_bytes(cls, value: str) -> str:
+        if not password_fits_bcrypt(value):
+            raise ValueError("Password must be no more than 72 UTF-8 bytes.")
+        return value
+
+    @field_validator("role")
+    @classmethod
+    def validate_role(cls, value: str) -> str:
+        if value not in {"analyst", "officer", "admin"}:
+            raise ValueError("Role must be analyst, officer, or admin.")
+        return value
+
 
 class AlertResolveRequest(BaseModel):
-    notes: str = ""   # officer can add optional notes
+    notes: str = Field(default="", max_length=2000)
+
 
 class TransactionCheckRequest(BaseModel):
-    """What you send when submitting a transaction for checking."""
-    sender_account: str
-    receiver_account: str
-    amount: float
-    transaction_type: str = "transfer"
-    hour_of_day: int = 12       # default noon if not provided
-    tx_count_7d: int = 1        # default 1 transaction this week
-    kyc_verified: bool = True
+    """Validated transaction request accepted by the risk-scoring API."""
+    sender_account: str = Field(min_length=1, max_length=128)
+    receiver_account: str = Field(min_length=1, max_length=128)
+    amount: float = Field(gt=0, le=1_000_000_000_000, allow_inf_nan=False)
+    transaction_type: str = Field(
+        default="transfer",
+        pattern="^(transfer|payment|withdrawal|deposit)$",
+    )
+    hour_of_day: int = Field(default=12, ge=0, le=23)
+    tx_count_7d: int = Field(default=1, ge=0, le=100_000)
+    kyc_verified: bool
+
+    @field_validator("sender_account", "receiver_account")
+    @classmethod
+    def validate_account_identifiers(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Account identifier cannot be blank.")
+        return value
+
 
 class ChatbotRequest(BaseModel):
-    question: str
+    question: str = Field(min_length=3, max_length=4000)
+
+    @field_validator("question")
+    @classmethod
+    def validate_question_not_blank(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 3:
+            raise ValueError("Question must contain at least 3 non-whitespace characters.")
+        return value
 
 
 # â”€â”€ APP STARTUP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
