@@ -236,5 +236,26 @@ class TestAuthenticationAndAlertLifecycle(unittest.TestCase):
         self.assertEqual(caught.exception.status_code, 400)
 
 
+
+    def test_successful_login_commit_failure_rolls_back_user_and_audit(self):
+        with patch.object(self.db, "commit", side_effect=RuntimeError("database write failed")):
+            with self.assertRaises(HTTPException) as caught:
+                self.login()
+        self.assertEqual(caught.exception.status_code, 503)
+        self.db.rollback()
+        self.db.refresh(self.user)
+        self.assertIsNone(self.user.last_login_at)
+        self.assertEqual(self.db.query(AuditLog).filter_by(action="login_success").count(), 0)
+
+    def test_failed_login_commit_failure_rolls_back_counter_and_audit(self):
+        with patch.object(self.db, "commit", side_effect=RuntimeError("database write failed")):
+            with self.assertRaises(HTTPException) as caught:
+                self.login(password="WrongPassword123")
+        self.assertEqual(caught.exception.status_code, 503)
+        self.db.rollback()
+        self.db.refresh(self.user)
+        self.assertEqual(self.user.failed_login_count, 0)
+        self.assertEqual(self.db.query(AuditLog).filter_by(action="login_failed").count(), 0)
+
 if __name__ == "__main__":
     unittest.main()
