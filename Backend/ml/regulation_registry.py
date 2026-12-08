@@ -51,6 +51,14 @@ def _successors(reg_id):
 def _predecessors(reg_id):
     return [old for new, rel, old in RELATIONSHIPS if rel == "SUPERSEDES" and new == reg_id]
 
+def _scope_applies(regulation_id, institution=None):
+    """Apply broad-scope instruments without entity metadata; never guess a restricted scope."""
+    scope = REGISTRY_BY_ID[regulation_id].scope
+    if institution is None:
+        return scope in {"all", "regulated_entities", "legacy-regulated-entities"}
+    return institution_applies(regulation_id, institution)
+
+
 def status_as_of(reg_id, as_of, institution=None):
     reg = REGISTRY_BY_ID[reg_id]
     if reg.phased:
@@ -63,7 +71,7 @@ def status_as_of(reg_id, as_of, institution=None):
     active = [
         REGISTRY_BY_ID[s] for s in successors
         if REGISTRY_BY_ID[s].effective_from <= as_of
-        and (institution is None or institution_applies(s, institution))
+        and _scope_applies(s, institution)
     ]
     if active:
         latest = max(active, key=lambda x:x.effective_from)
@@ -108,7 +116,7 @@ def applicable_version(reg_id, as_of, institution=None):
                 return current if institution is None or institution_applies(current, institution) else None
             current = prior[0]
             continue
-        if institution is not None and not institution_applies(current, institution):
+        if not _scope_applies(current, institution):
             prior = _predecessors(current)
             if not prior:
                 return None
