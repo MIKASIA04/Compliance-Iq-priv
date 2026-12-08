@@ -49,10 +49,14 @@ from passlib.context import CryptContext
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 import logging
-from app.ml_client import call_ml_pipeline
 from ml.pipeline import analyze_transaction
 from app.database import (
     Alert, AuditLog, Base, Transaction, User, engine, get_db
+)
+from app.security_config import (
+    get_cors_origins,
+    validate_demo_user_configuration,
+    validate_secret_key,
 )
 logging.basicConfig(
     level=logging.INFO,
@@ -75,7 +79,7 @@ load_dotenv()
 # SECRET_KEY: a long random string used to sign JWT tokens.
 # Anyone with this string can create fake tokens, so NEVER share it.
 # We load it from the .env file.
-SECRET_KEY = os.getenv("SECRET_KEY", "CHANGE-THIS-IN-PRODUCTION")
+SECRET_KEY = validate_secret_key(os.getenv("SECRET_KEY"), os.getenv("ENVIRONMENT", "development"))
 ALGORITHM = "HS256"
 TOKEN_EXPIRE_HOURS = 8
 
@@ -265,36 +269,32 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     logger.info("  Database tables ready.")
 
-    # Create default users if none exist yet.
-    # This means on your very first run, you can immediately log in
-    # without manually creating users in the database.
-    db = next(get_db())
-    try:
-        if not db.query(User).filter(User.email == "admin@complianceiq.com").first():
-            db.add(User(
-                email="admin@complianceiq.com",
-                hashed_password=hash_password("Admin@1234"),
-                role="admin",
-            ))
-            db.add(User(
-                email="officer@complianceiq.com",
-                hashed_password=hash_password("Officer@1234"),
-                role="officer",
-            ))
-            db.add(User(
-                email="analyst@complianceiq.com",
-                hashed_password=hash_password("Analyst@1234"),
-                role="analyst",
-            ))
+    validate_demo_user_configuration(os.environ)
+    logger.info("ComplianceIQ starting up...")
+
+    # Create all database tables if they don't exist yet.
+    Base.metadata.create_all(bind=engine)
+    logger.info("  Database tables ready.")
+
+    # Demo accounts are opt-in and use caller-supplied unique passwords.
+    if os.getenv("CREATE_DEMO_USERS", "false").lower() == "true":
+        db = next(get_db())
+        try:
+            demo_users = [
+                ("admin@complianceiq.com", "admin"),
+                ("officer@complianceiq.com", "officer"),
+                ("analyst@complianceiq.com", "analyst"),
+            ]
+            for email, role in demo_users:
+                if not db.query(User).filter(User.email == email).first():
+                    password = os.getenv(f"DEMO_{role.upper()}_PASSWORD", "")
+                    db.add(User(email=email, hashed_password=hash_password(password), role=role))
             db.commit()
-            logger.info("  Default users created:")
-            logger.info("    admin@complianceiq.com   / Admin@1234")
-            logger.info("    officer@complianceiq.com / Officer@1234")
-            logger.info("    analyst@complianceiq.com / Analyst@1234")
-        else:
-            logger.info("  Users already exist â€” skipping.")
-    finally:
-        db.close()
+            logger.warning("Opt-in demo accounts created or already present.")
+        finally:
+            db.close()
+    else:
+        logger.info("Demo account creation disabled.")
 
     logger.info("  Ready. Visit: http://localhost:8000/docs")
     yield  # Server runs here. Everything above = startup. Below = shutdown.
@@ -316,15 +316,10 @@ app = FastAPI(
 # This tells the browser: "yes, requests from these origins are allowed."
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",            # React dev server (Vite)
-        "http://localhost:3000",            # React dev server (CRA)
-        "https://complianceiq.vercel.app",  # Deployed frontend (update later)
-        "https://repo-review-hazel.vercel.app",  # Nidhi's frontend review build
-    ],
+    allow_origins=get_cors_origins(os.environ),
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
 
 
