@@ -49,5 +49,29 @@ class SecurityConfigTests(unittest.TestCase):
         self.assertIn("http://localhost:5173", get_cors_origins({}))
 
 
+    def test_production_cors_rejects_malformed_hosts_ports_and_wildcards(self):
+        invalid_origins = (
+            "https://*.example.com",
+            "https://example.com.evil",
+            "https://example.com:abc",
+            "https://example.com:70000",
+            "https://example.com:0",
+            "https://exa mple.com",
+            "https://example.com,",
+        )
+        for origin in invalid_origins:
+            with self.subTest(origin=origin), self.assertRaises(RuntimeError):
+                get_cors_origins({"ENVIRONMENT": "production", "CORS_ORIGINS": origin})
+
+    def test_production_cors_accepts_valid_https_host_and_port(self):
+        self.assertEqual(
+            get_cors_origins({
+                "ENVIRONMENT": "production",
+                "CORS_ORIGINS": "https://example.com:8443",
+            }),
+            ["https://example.com:8443"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
