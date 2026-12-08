@@ -85,22 +85,22 @@
       "experiment": "18_prior_only_temporal_network_features",
       "threshold": 0.5,
       "confusion_matrix": {
-        "tn": 19301,
-        "fp": 29,
-        "fn": 454,
-        "tp": 228
+        "tn": 19298,
+        "fp": 32,
+        "fn": 452,
+        "tp": 230
       },
-      "precision": 0.8871595330739299,
-      "recall": 0.3343108504398827,
-      "f1": 0.48562300319488816,
-      "false_positive_rate": 0.0015002586652871186,
-      "roc_auc": 0.842032767809598,
-      "pr_auc": 0.5134430139263072,
+      "precision": 0.8778625954198473,
+      "recall": 0.33724340175953077,
+      "f1": 0.4872881355932203,
+      "false_positive_rate": 0.0016554578375581996,
+      "roc_auc": 0.8391535425007548,
+      "pr_auc": 0.5062922241124378,
       "scenario_recall": {
         "ACCOUNT_TAKEOVER": {
           "positive_labels": 225,
-          "true_positives": 28,
-          "recall": 0.12444444444444444
+          "true_positives": 33,
+          "recall": 0.14666666666666667
         },
         "CIRCULAR_TRANSFER": {
           "positive_labels": 45,
@@ -119,13 +119,13 @@
         },
         "SHARED_DEVICE_MULE": {
           "positive_labels": 100,
-          "true_positives": 36,
-          "recall": 0.36
+          "true_positives": 35,
+          "recall": 0.35
         },
         "SMURFING": {
           "positive_labels": 148,
-          "true_positives": 68,
-          "recall": 0.4594594594594595
+          "true_positives": 66,
+          "recall": 0.44594594594594594
         }
       },
       "feature_names": [
@@ -155,5 +155,6 @@
     "numpy": "2.3.5",
     "xgboost": "3.1.3",
     "scikit_learn": "1.8.0"
-  }
+  },
+  "rerun_note": "Re-executed from the SHA-256-verified V1 archive on 2026-12-08. The four-feature output matched the previous saved result exactly. The 18-feature output differed from the previously committed JSON; a repeated fit in the same runtime reproduced the new output. See the associated run record before treating cross-runtime reproducibility as settled."
 }
