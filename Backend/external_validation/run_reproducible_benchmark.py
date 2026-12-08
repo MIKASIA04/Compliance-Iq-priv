@@ -138,6 +138,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("external_benchmark_results.json"))
+    parser.add_argument("--predictions", type=Path, default=Path("external_test_predictions.csv"))
     args = parser.parse_args()
     digest = hashlib.sha256(args.archive.read_bytes()).hexdigest()
     frame = load_transactions(args.archive)
@@ -208,7 +209,7 @@ def main():
     }
     args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))
-    print(f"Saved {args.output}")
+    print(f"Saved {args.output}")\n    print(f"Saved {args.predictions}")
 
 
 if __name__ == "__main__":
