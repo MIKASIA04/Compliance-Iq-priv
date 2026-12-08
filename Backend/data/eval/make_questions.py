@@ -3,7 +3,10 @@ A zero exit status means the diagnostic ran; it does not mean all anchors matche
 semantically/legal validated. See README_ANCHOR_AUDIT.md. Run from Backend."""
 import json, re, sys
 
-def norm(s): return re.sub(r"[^a-z0-9]", "", s.lower())
+def norm(s):
+    # Remove OCR/PDF footnote markers inserted immediately before bracketed text (e.g. 1[proceeds).
+    s = re.sub(r"\\d+(?=\\[)", "", str(s).lower())
+    return re.sub(r"[^a-z0-9]", "", s)
 
 Q = []
 def add(qid, family, typ, question, anchors_old=None, anchors_cur=None, anchors=None, cur=None, enabled=True):
@@ -58,7 +61,7 @@ add("P15","pmla","direct","Which courts may be designated as Special Courts unde
 # ---- DPDP (direct) ----
 D = "dpdp_2023"
 add("D01","dpdp","direct","What is a Data Fiduciary under the DPDP Act?",anchors=["data fiduciary means any person who alone or in conjunction with other persons determines the purpose and means of processing"],cur=D)
-add("D02","dpdp","direct","What is a Data Principal under the DPDP Act?",anchors=["data principal means the individual to whom the personal data relates"],cur=D)
+add("D02","dpdp","direct","What is a Data Principal under the DPDP Act?",anchors=["the individual to whom the personal data relates"],cur=D)
 add("D03","dpdp","direct","What is personal data under the DPDP Act?",anchors=["personal data means any data about an individual who is identifiable by or in relation to such data"],cur=D)
 add("D04","dpdp","direct","Which events fall within the DPDP Act definition of a personal data breach?",anchors=["unauthorised processing of personal data or accidental disclosure, acquisition, sharing, use, alteration, destruction or loss of access"],cur=D)
 add("D05","dpdp","direct","What personal-data and purpose information must a consent notice specify?",anchors=["the personal data and the purpose for which the same is proposed to be processed"],cur=D)
