@@ -1,6 +1,6 @@
 # ComplianceIQ automated anchor audit
 
-This branch adds a schema-aware automated audit for the 51 primary anchors (20 KYC, 15 PMLA, 16 DPDP) and the 20 historical KYC comparator strings.
+This branch adds a schema-aware, **report-only** automated audit for the 51 primary anchors (20 KYC, 15 PMLA, 16 DPDP) and the 20 historical KYC comparator strings.
 
 ## Run locally
 
@@ -13,16 +13,32 @@ python tools/audit_anchors.py
 
 The generator writes `data/eval/questions.json`. The audit writes `results/anchor_audit.csv` and `results/anchor_audit.json`.
 
-## Corpus mapping and limitation
+## Latest automated result
+
+The GitHub Actions run [48020111831](https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48020111831) completed and uploaded a machine-readable report with 71 anchor records:
+
+| Automated status | Records |
+|---|---:|
+| Exact-match heuristic pass | 25 |
+| Version-ambiguous KYC match | 21 |
+| Anchor phrase not found in indexed chunks | 17 |
+| Version-ambiguous KYC review | 6 |
+| Low question/anchor lexical overlap review | 2 |
+
+These are triage counts, **not accuracy, recall, legal correctness, or citation-entailment scores**. A phrase not found in a chunk does not prove that the law or answer is absent from the source PDF; it means only that the exact normalized anchor phrase was not found in the indexed chunk text.
+
+## CI interpretation
+
+The workflow is a report-generation job, not a pass/fail quality gate. A green Actions run means the scripts executed and the report artifact was generated. It does **not** mean all anchors were found or validated. Review the CSV/JSON statuses before making any quality claim.
+
+## Corpus mapping and limitations
 
 The current repository's `data/chunks.json` uses `source`, `section`, and `status`, not `regulation_id`. This audit maps:
 - `Pmla 2002` -> PMLA
 - `Dpdp 2023` -> DPDP
 - `Rbi Kyc Master Direction` -> KYC
 
-The KYC source label is generic and does not distinguish the 2016 and 2025 editions. Therefore KYC phrase presence is reported as version-ambiguous. It cannot establish which edition contains a matching phrase or demonstrate temporal retrieval.
-
-## Interpretation
+The KYC source label is generic and does not distinguish the 2016 and 2025 editions. Therefore KYC phrase presence is reported as version-ambiguous. It cannot establish which edition contains a matching phrase or demonstrate temporal retrieval. The KYC version provenance remains unresolved.
 
 Exact phrase presence and lexical overlap are automated checks only. They do not establish that a passage answers a question, legal sufficiency, current legal applicability, or human semantic validation. The output explicitly records `human_semantic_validation=NOT_PERFORMED`.
 
