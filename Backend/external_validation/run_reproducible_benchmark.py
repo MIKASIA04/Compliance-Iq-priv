@@ -73,8 +73,11 @@ def prior_network_features(frame: pd.DataFrame) -> pd.DataFrame:
 
         def window(items, days):
             cutoff = ts - days * 86400 * 10**9
-            times = [event[0] for event in items]
-            lo, hi = bisect.bisect_left(times, cutoff), bisect.bisect_left(times, ts)
+            # Event lists are appended in timestamp order. Bisect directly on
+            # tuple keys to avoid rebuilding an O(history) timestamp list for
+            # every transaction (which made feature generation quadratic).
+            lo = bisect.bisect_left(items, (cutoff,))
+            hi = bisect.bisect_left(items, (ts,))
             return items[lo:hi]
 
         s7, s30 = window(maps["s7"][sender], 7), window(maps["s30"][sender], 30)
