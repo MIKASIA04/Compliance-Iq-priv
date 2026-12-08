@@ -123,3 +123,20 @@ def test_aifi_kyc_update_date_and_reference_are_not_inferred():
     assert record["updated_as_of"] == "2025-12-29"
     assert record["effective_from"] is None
     assert record["resolution_status"] == "effective_date_unverified"
+
+
+def test_kyc_records_keep_entity_specific_official_source_urls():
+    from ml.regulation_registry import INSTRUMENTS
+
+    expected = {
+        "rbi_kyc_commercial_banks_2025": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141",
+        "rbi_kyc_sfb_2025": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13109",
+        "rbi_kyc_payments_banks_2025": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13090",
+        "rbi_kyc_lab_2025": "https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13064",
+        "rbi_kyc_rrb_2025": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13040",
+        "rbi_kyc_aifi_2025": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12969",
+        "rbi_kyc_ucb_2025": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014",
+        "rbi_kyc_rcb_2025": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12988",
+        "rbi_kyc_nbfc_2025": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12943",
+    }
+    assert {key: INSTRUMENTS[key]["source_url"] for key in expected} == expected
