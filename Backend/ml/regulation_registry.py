@@ -1,0 +1,227 @@
+"""Offline, entity-scoped regulatory metadata resolver. No graph or vector-store I/O."""
+from copy import deepcopy
+from datetime import date
+
+ENTITY_TYPES = frozenset({
+    "commercial_bank", "small_finance_bank", "payments_bank",
+    "local_area_bank", "regional_rural_bank",
+    "all_india_financial_institution", "urban_cooperative_bank",
+})
+
+INSTRUMENTS = {
+    "rbi_fraud_2024": {
+        "document_id": "rbi_fraud_2024", "family": "fraud_risk_management",
+        "official_title": "RBI Fraud Risk Management Directions 2024",
+        "instrument_type": "direction", "entity_scope": ("commercial_bank", "regional_rural_bank", "all_india_financial_institution"),
+        "excluded_entities": (), "publication_date": "2024-07-15", "effective_from": "2024-07-15",
+        "updated_as_of": None, "provision_effectivity": (),
+        "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=12702",
+        "reference_number": None, "source_file_sha256": None, "retrieved_at": None,
+        "provenance_status": "source_audited; paragraph_and_hash_pending",
+    },
+    "rbi_fraud_commercial_banks_2026": {
+        "document_id": "rbi_fraud_commercial_banks_2026", "family": "fraud_risk_management",
+        "official_title": "RBI Fraud Risk Management Directions 2026 — Commercial Banks",
+        "instrument_type": "direction", "entity_scope": ("commercial_bank",),
+        "excluded_entities": ("small_finance_bank", "payments_bank", "local_area_bank", "regional_rural_bank", "all_india_financial_institution"),
+        "publication_date": "2026-07-31", "effective_from": "2026-07-31",
+        "updated_as_of": None, "provision_effectivity": (),
+        "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13641",
+        "reference_number": None, "source_file_sha256": None, "retrieved_at": None,
+        "provenance_status": "source_audited; paragraph_and_hash_pending",
+    },
+    "rbi_fraud_rrb_2026": {
+        "document_id": "rbi_fraud_rrb_2026", "family": "fraud_risk_management",
+        "official_title": "RBI Fraud Risk Management Directions 2026 — RRBs",
+        "instrument_type": "direction", "entity_scope": ("regional_rural_bank",),
+        "excluded_entities": (), "publication_date": "2026-07-31", "effective_from": "2026-07-31",
+        "updated_as_of": None, "provision_effectivity": (),
+        "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13599",
+        "reference_number": None, "source_file_sha256": None, "retrieved_at": None,
+        "provenance_status": "source_audited; paragraph_and_hash_pending",
+    },
+    "rbi_fraud_aifi_2026": {
+        "document_id": "rbi_fraud_aifi_2026", "family": "fraud_risk_management",
+        "official_title": "RBI Fraud Risk Management Directions 2026 — AIFIs",
+        "instrument_type": "direction", "entity_scope": ("all_india_financial_institution",),
+        "excluded_entities": (), "publication_date": "2026-07-31", "effective_from": "2026-07-31",
+        "updated_as_of": None, "provision_effectivity": (),
+        "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13596",
+        "reference_number": None, "source_file_sha256": None, "retrieved_at": None,
+        "provenance_status": "source_audited; paragraph_and_hash_pending",
+    },
+}
+
+_KYC = (
+    ("rbi_kyc_commercial_banks_2025", "commercial_bank", "Commercial Banks", "13141"),
+    ("rbi_kyc_sfb_2025", "small_finance_bank", "Small Finance Banks", "13109"),
+    ("rbi_kyc_payments_banks_2025", "payments_bank", "Payments Banks", "13090"),
+    ("rbi_kyc_lab_2025", "local_area_bank", "Local Area Banks", "13064"),
+    ("rbi_kyc_rrb_2025", "regional_rural_bank", "Regional Rural Banks", "13040"),
+)
+for doc_id, entity, label, source_id in _KYC:
+    INSTRUMENTS[doc_id] = {
+        "document_id": doc_id, "family": "kyc",
+        "official_title": f"RBI Know Your Customer Directions 2025 — {label}",
+        "instrument_type": "master_direction", "entity_scope": (entity,), "excluded_entities": (),
+        "publication_date": "2025-11-28", "effective_from": None,
+        "updated_as_of": "2026-11-27", "provision_effectivity": (),
+        "source_url": f"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id={source_id}",
+        "reference_number": None, "source_file_sha256": None, "retrieved_at": None,
+        "provenance_status": "source_audited; commencement_not_inferred_from_update_date",
+    }
+
+# Institution-specific RBI amendments. Default SOP commencement is 1 July 2027;
+# earlier adoption is represented only when a verified bank date is supplied.
+_SOP = (
+    ("rbi_kyc_sop_cb_2026", "commercial_bank", "13763"),
+    ("rbi_kyc_sop_sfb_2026", "small_finance_bank", "13764"),
+    ("rbi_kyc_sop_pb_2026", "payments_bank", "13768"),
+    ("rbi_kyc_sop_lab_2026", "local_area_bank", "13765"),
+    ("rbi_kyc_sop_rrb_2026", "regional_rural_bank", "13766"),
+    ("rbi_kyc_sop_ucb_2026", "urban_cooperative_bank", "13767"),
+)
+for doc_id, entity, notification_id in _SOP:
+    url = f"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id={notification_id}&Mode=0"
+    INSTRUMENTS[doc_id] = {
+        "document_id": doc_id, "family": "money_mule_debit_hold_sop",
+        "official_title": "RBI KYC Directions amendment — Money Mule Debit-Hold SOP 2026",
+        "instrument_type": "amendment", "entity_scope": (entity,), "excluded_entities": (),
+        "publication_date": "2026-11-27", "effective_from": None, "updated_as_of": None,
+        "provision_effectivity": ({
+            "provision": "money_mule_debit_hold_sop",
+            "default_effective_from": "2027-07-01",
+            "earlier_bank_adoption_permitted": True,
+            "evidence_url": url,
+        },),
+        "source_url": url, "reference_number": None, "source_file_sha256": None,
+        "retrieved_at": None, "provenance_status": "source_audited; paragraph_and_hash_pending",
+    }
+
+SUCCESSION_RELATIONSHIPS = (
+    {"successor_document_id": "rbi_fraud_commercial_banks_2026", "predecessor_document_id": "rbi_fraud_2024",
+     "relationship_type": "SUPERSEDES", "entity_scope": ("commercial_bank",), "effective_from": "2026-07-31"},
+    {"successor_document_id": "rbi_fraud_rrb_2026", "predecessor_document_id": "rbi_fraud_2024",
+     "relationship_type": "SUPERSEDES", "entity_scope": ("regional_rural_bank",), "effective_from": "2026-07-31"},
+    {"successor_document_id": "rbi_fraud_aifi_2026", "predecessor_document_id": "rbi_fraud_2024",
+     "relationship_type": "SUPERSEDES", "entity_scope": ("all_india_financial_institution",), "effective_from": "2026-07-31"},
+)
+
+
+def _date(value):
+    if isinstance(value, date):
+        return value
+    if not isinstance(value, str):
+        raise TypeError("date must be datetime.date or ISO YYYY-MM-DD")
+    return date.fromisoformat(value)
+
+
+def get_instrument(document_id):
+    """Return a defensive copy of a registry record."""
+    record = INSTRUMENTS.get(document_id)
+    return deepcopy(record) if record else None
+
+
+def provision_effective_on(document_id, institution_type, *, bank_adoption_date=None):
+    """Resolve SOP commencement; caller must supply only a verified early-adoption date."""
+    record = INSTRUMENTS.get(document_id)
+    if not record or institution_type not in ENTITY_TYPES or institution_type not in record["entity_scope"]:
+        return None
+    for provision in record["provision_effectivity"]:
+        if provision["provision"] == "money_mule_debit_hold_sop":
+            default = _date(provision["default_effective_from"])
+            if bank_adoption_date is None:
+                return default
+            adopted = _date(bank_adoption_date)
+            if adopted > default:
+                raise ValueError("bank adoption date cannot be later than default commencement")
+            return adopted
+    return None
+
+
+def resolve_instruments(family, institution_type, as_of, *, bank_adoption_date=None):
+    """Resolve applicable instruments; unknown scope/date is never guessed."""
+    as_of = _date(as_of)
+    if institution_type not in ENTITY_TYPES:
+        return {"family": family, "institution_type": institution_type, "as_of": as_of.isoformat(),
+                "records": [], "current_document_ids": [], "review_required": True,
+                "review_reasons": ["unknown_or_unsupported_institution_type"]}
+
+    records = []
+    for source in INSTRUMENTS.values():
+        if source["family"] != family or institution_type not in source["entity_scope"]:
+            continue
+        if _date(source["publication_date"]) > as_of:
+            continue
+        record = deepcopy(source)
+        if family == "money_mule_debit_hold_sop":
+            effective = provision_effective_on(source["document_id"], institution_type,
+                                                bank_adoption_date=bank_adoption_date)
+            record["resolved_effective_from"] = effective.isoformat()
+            record["resolution_status"] = "effective" if effective <= as_of else "not_yet_effective"
+        elif source["effective_from"] is None:
+            record["resolved_effective_from"] = None
+            record["resolution_status"] = "effective_date_unverified"
+        else:
+            effective = _date(source["effective_from"])
+            record["resolved_effective_from"] = effective.isoformat()
+            record["resolution_status"] = "effective" if effective <= as_of else "not_yet_effective"
+        records.append(record)
+
+    for rel in SUCCESSION_RELATIONSHIPS:
+        if institution_type not in rel["entity_scope"] or _date(rel["effective_from"]) > as_of:
+            continue
+        successor = next((r for r in records if r["document_id"] == rel["successor_document_id"]), None)
+        predecessor = next((r for r in records if r["document_id"] == rel["predecessor_document_id"]), None)
+        if successor and predecessor and successor["resolution_status"] == "effective":
+            predecessor["resolution_status"] = "superseded"
+            predecessor["superseded_by"] = successor["document_id"]
+
+    reasons = []
+    if any(r["resolution_status"] == "effective_date_unverified" for r in records):
+        reasons.append("one_or_more_instruments_have_unverified_commencement_dates")
+    if not records:
+        reasons.append("no_source_audited_instrument_for_entity_and_family")
+    if any(r["resolution_status"] == "not_yet_effective" for r in records):
+        reasons.append("one_or_more_instruments_are_not_yet_effective")
+    records.sort(key=lambda r: (r["publication_date"], r["document_id"]))
+    return {"family": family, "institution_type": institution_type, "as_of": as_of.isoformat(),
+            "records": records,
+            "current_document_ids": [r["document_id"] for r in records if r["resolution_status"] == "effective"],
+            "review_required": bool(reasons), "review_reasons": reasons}
+
+
+def validate_registry():
+    """Return structural errors; empty list means all static schema checks pass."""
+    errors = []
+    for key, record in INSTRUMENTS.items():
+        if key != record["document_id"]:
+            errors.append(f"{key}: key/document_id mismatch")
+        if not record["official_title"] or not record["source_url"]:
+            errors.append(f"{key}: missing title/source")
+        if not record["entity_scope"]:
+            errors.append(f"{key}: empty entity scope")
+        for entity in (*record["entity_scope"], *record["excluded_entities"]):
+            if entity not in ENTITY_TYPES:
+                errors.append(f"{key}: unknown entity {entity}")
+        for field in ("publication_date", "effective_from", "updated_as_of"):
+            if record.get(field) is not None:
+                try:
+                    _date(record[field])
+                except (TypeError, ValueError):
+                    errors.append(f"{key}: invalid {field}")
+        for provision in record["provision_effectivity"]:
+            try:
+                _date(provision["default_effective_from"])
+            except (KeyError, TypeError, ValueError):
+                errors.append(f"{key}: invalid provision commencement")
+    for rel in SUCCESSION_RELATIONSHIPS:
+        if rel["successor_document_id"] not in INSTRUMENTS or rel["predecessor_document_id"] not in INSTRUMENTS:
+            errors.append("succession relationship references unknown document")
+        if not rel["entity_scope"]:
+            errors.append("succession relationship has empty entity scope")
+        try:
+            _date(rel["effective_from"])
+        except (TypeError, ValueError):
+            errors.append("succession relationship has invalid date")
+    return errors
