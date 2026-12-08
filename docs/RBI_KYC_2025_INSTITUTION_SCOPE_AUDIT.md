@@ -47,3 +47,37 @@ RBI's Small Finance Bank previous-version record also exposes the repeal-and-sav
 ## Scope and limitations
 
 This is a source-mapping audit, not legal advice and not a complete provision-by-provision interpretation. The confirmed distinctions above are based on RBI notification/master-direction pages and the visible repeal text for SFB, Payments Banks and AIFI. The unresolved items are intentionally marked open. No runtime database, Neo4j, ChromaDB, IFCB-10K, frozen model artifact or frontend source was accessed or modified.
+
+
+## Addendum — further clause-level verification (8 December 2026)
+
+The following additional points were verified directly against RBI-hosted consolidated direction pages:
+
+| Instrument | Scope / applicability verified | Repeal and saving verified |
+|---|---|---|
+| Local Area Banks – KYC Directions, 2025 (RBI/DOR/2025-26/243) | Paragraph 3 applies the Directions to Local Area Banks. Current RBI page reports update 27 Nov 2026. | Not yet captured in this addendum; follow-up clause extraction required. |
+| Urban Co-operative Banks – KYC Directions, 2025 (RBI/DOR/2025-26/291) | Paragraph 3 defines UCBs as Primary Co-operative Banks under section 5(ccv) read with section 56 of the Banking Regulation Act, 1949. | Paragraph 79 repeals existing KYC directions/instructions/guidelines applicable to UCBs; paragraph 80 preserves accrued rights, liabilities, actions and proceedings. |
+| Rural Co-operative Banks – KYC Directions, 2025 (RBI/DOR/2025-26/316) | Paragraph 3 defines RCBs as State Co-operative Banks and Central Co-operative Banks under the NABARD Act, 1981. | Paragraph 79 repeals existing KYC directions/instructions/guidelines applicable to RCBs; paragraph 80 contains saving provisions. |
+| NBFC – KYC Directions, 2025 (RBI/DOR/2025-26/361) | Paragraph 3 applies to all categories of NBFCs, for all layers unless specified otherwise, but excludes NBFCs without customer interface. | Paragraph 73 repeals existing KYC directions/instructions/guidelines applicable to NBFCs; paragraphs 74–75 preserve savings and other-law application. |
+| AIFI – KYC Directions, 2025 (RBI/DOR/2025-26/335) | Paragraph 3 lists EXIM Bank, NABARD, SIDBI, NHB and NaBFID. | Paragraph 72 repeals existing KYC directions/instructions/guidelines applicable to AIFIs; paragraph 73 contains saving provisions. |
+
+### Additional RBI primary references
+
+- Local Area Banks: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13064
+- Urban Co-operative Banks: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014
+- Rural Co-operative Banks: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12988
+- NBFC: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12943
+- AIFI: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12969
+
+### Amendment inventory found on RBI's official amendment index
+
+RBI's amendment index lists 29 December 2025 KYC Amendment Directions for Commercial Banks, Urban Co-operative Banks, Small Finance Banks, Rural Co-operative Banks, Regional Rural Banks, Payments Banks, NBFCs, Local Area Banks, Asset Reconstruction Companies and AIFIs. The index also lists 11 December 2025 amendments for RRBs, Payments Banks, NBFCs, LABs, ARCs and AIFIs. This is an inventory signal only: each amendment's actual paragraph changes and commencement must be captured from its own circular before the registry or corpus is updated.
+
+Official index: https://www.rbi.org.in/Scripts/Fs_AmendmentDirections.aspx
+
+### Updated implementation conclusion
+
+- LAB is now confirmed as a distinct 2025 KYC scope and must not inherit the Commercial Banks direction.
+- UCB, RCB, NBFC and AIFI repeal-and-saving clauses are now confirmed at the direction level, but predecessor identities are still not fully resolved. The repeal text refers to prior KYC materials applicable to each respective class; it does not identify a single universal predecessor ID in the clause itself.
+- The 2025 framework also includes an Asset Reconstruction Companies (ARC) KYC direction, visible in RBI's amendment index. ARC should be added to the scope inventory and separately audited before implementation; it was omitted from the initial list above.
+- The source mapping remains a research note. No registry, extraction allow-list, PDF corpus, ChromaDB collection or graph data was changed. The next safe step is to obtain the exact circular dated 28 November 2025 referenced by the repeal clauses (DOR.RRC.REC.302/33-01-010/2025-26), then map each entity-specific prior instrument and the related 2025/2026 amendments.
