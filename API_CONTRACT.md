@@ -30,15 +30,12 @@ Response `200`:
   "access_token": "eyJ...",
   "token_type": "bearer",
   "user_id": "uuid",
-  "email": "admin@complianceiq.com",
+  "email": "provisioned-user@example.com",
   "role": "admin"
 }
 ```
 
-Default accounts:
-
-| Email                                                       | Password     | Role    |
-| ----------------------------------------------------------- | ------------ | ------- |
+There are no built-in default accounts or passwords. An administrator must provision user accounts. Disposable local demo accounts are optional and require explicit `CREATE_DEMO_USERS=true` plus three distinct `DEMO_*_PASSWORD` environment values. Demo-account provisioning is prohibited in production.
 
 ### GET `/auth/me`
 
@@ -275,7 +272,7 @@ Response:
 }
 ```
 
-The chatbot uses the RAG pipeline to retrieve relevant regulation excerpts from the ChromaDB knowledge base and generate a grounded answer.
+The chatbot response may also include `citations`, `retrieval_mode`, and `citation_screening`. Citation screening is an automated lexical/mapping diagnostic only; it is not semantic entailment or legal validation. Do not claim graph traversal unless the response explicitly confirms a graph-backed path.
 
 ---
 
