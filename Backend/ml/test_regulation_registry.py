@@ -91,10 +91,11 @@ def test_verified_early_adoption_can_be_explicitly_supplied():
     assert result["records"][0]["resolution_status"] == "effective"
 
 
-def test_late_bank_adoption_date_is_rejected():
+@pytest.mark.parametrize("date", ["2026-11-26", "2027-08-01"])
+def test_bank_adoption_outside_valid_window_is_rejected(date):
     with pytest.raises(ValueError):
         provision_effective_on(
-            "rbi_kyc_sop_rrb_2026", "regional_rural_bank", bank_adoption_date="2027-08-01"
+            "rbi_kyc_sop_rrb_2026", "regional_rural_bank", bank_adoption_date=date
         )
 
 
