@@ -586,6 +586,39 @@ def answer_question(question, use_graph=True):
                     )
                     evidence_by_citation[citation_label] = current_doc
 
+                    # Cite the actual current-version chunk used to generate
+                    # the answer, while preserving the originally retrieved
+                    # regulation as provenance.
+                    citations.append({
+                        "source": current_source,
+                        "section": current_section,
+                        "original_regulation_id": original_regulation_id,
+                        "current_regulation_id": (
+                            current_details["id"]
+                            if current_details
+                            else current_regulation_id
+                        ),
+                        "current_regulation_name": (
+                            current_details["name"]
+                            if current_details
+                            else ""
+                        ),
+                        "current_year": (
+                            current_details["year"]
+                            if current_details
+                            else current_meta.get("year", "")
+                        ),
+                        "status": (
+                            current_details["status"]
+                            if current_details
+                            else current_meta.get("status", "")
+                        ),
+                        "retrieval_mode": "graph_rag",
+                    })
+
+                    if current_source not in sources:
+                        sources.append(current_source)
+
                 processed_regulations.add(
                     current_regulation_id
                 )
@@ -601,41 +634,33 @@ def answer_question(question, use_graph=True):
             )
             evidence_by_citation[citation_label] = original_doc
 
-        # ----------------------------------------------------
-        # Citation metadata
-        # ----------------------------------------------------
+            # Explicitly mark the fallback: the answer used the originally
+            # retrieved text, not verified current-version text.
+            citations.append({
+                "source": source,
+                "section": section,
+                "original_regulation_id": original_regulation_id,
+                "current_regulation_id": (
+                    current_details["id"]
+                    if current_details
+                    else current_regulation_id
+                ),
+                "current_regulation_name": (
+                    current_details["name"]
+                    if current_details
+                    else ""
+                ),
+                "current_year": (
+                    current_details["year"]
+                    if current_details
+                    else ""
+                ),
+                "status": "current_text_unavailable",
+                "retrieval_mode": "graph_rag_fallback",
+            })
 
-        citation = {
-            "source": source,
-            "section": section,
-            "original_regulation_id": original_regulation_id,
-            "current_regulation_id": (
-                current_details["id"]
-                if current_details
-                else current_regulation_id
-            ),
-            "current_regulation_name": (
-                current_details["name"]
-                if current_details
-                else ""
-            ),
-            "current_year": (
-                current_details["year"]
-                if current_details
-                else ""
-            ),
-            "status": (
-                current_details["status"]
-                if current_details
-                else ""
-            ),
-            "retrieval_mode": "graph_rag",
-        }
-
-        citations.append(citation)
-
-        if source not in sources:
-            sources.append(source)
+            if source not in sources:
+                sources.append(source)
 
     # --------------------------------------------------------
     # STEP 4 — Generate answer from current regulation context
