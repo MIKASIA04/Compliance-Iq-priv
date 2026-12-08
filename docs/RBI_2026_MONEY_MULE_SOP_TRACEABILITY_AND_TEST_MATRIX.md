@@ -230,3 +230,30 @@ Primary RBI sources:
 The regulatory metadata should store paragraph-level citations per institution and per version, for example `definitions_paragraph`, `record_retention_paragraph`, `sop_paragraph`, and `transition_clause_paragraph`. The SOP workflow itself can share a common implementation only after a field-by-field legal comparison confirms equivalent wording. The citation resolver must render the institution-specific paragraph number, not a generic “KYC Directions paragraph 67”.
 
 No production registry, extraction allow-list, source PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
+
+
+## Addendum — RRB full amendment text verified (8 December 2026)
+
+The complete RBI index text for the Regional Rural Banks Second Amendment Directions, 2026 is now available in the official RBI search result. This resolves the earlier RRB locator uncertainty.
+
+**Verified RRB references:**
+- Instrument: Reserve Bank of India (Regional Rural Banks – Know Your Customer) Second Amendment Directions, 2026.
+- Identifier: RBI/2026-27/314; DoR.AML.REC.No.265/14-01-001/2026-27.
+- Issued: 27 November 2026.
+- Commencement: 1 July 2027, or earlier date the bank may decide to implement the SOP.
+- Definitions inserted into paragraph 4(2): Debit Hold after clause (vi); Highly Suspicious Account and Highly Suspicious Transaction after clause (vii); Jurisdictional Police Authority after clause (viii); Money Mule Account and NCRP-CFCFRMS after clause (ix).
+- Five-year hold-record provision: paragraph 49(1A), inserted after paragraph 49(1).
+- SOP: paragraph 67 is substituted in full.
+- Existing-hold transition footnote: banks may review accounts where debit holds were already placed before the SOP and apply the SOP suitably for consistency.
+
+The complete RRB SOP text confirms the same core workflow recorded in the matrix: objective parameters and false-positive safeguards; high suspicion and appropriately higher-level approval; avoidance of mechanical account-level holds; prompt customer notice; seven-calendar-day explanation window from debit-hold date; decision within seven calendar days after explanation receipt; no-response continuation and police referral; EDD; compliance with statutory directions; 30-calendar-day authority response period and conditional day-31 release; nodal officers, complaint acknowledgement, 30-calendar-day resolution and complaint MIS.
+
+It also confirms an institution-specific cross-reference: if the hold continues after the 30-day authority window because EDD is unsatisfactory, the extant inoperative-account instructions under the **Reserve Bank of India (Regional Rural Banks – Responsible Business Conduct) Directions, 2025** apply. The workflow should therefore preserve the institution-specific Responsible Business Conduct cross-reference rather than hard-coding the Commercial Banks equivalent.
+
+Primary RBI sources:
+- RRB final amendment: https://rbi.org.in/SCRIPTs/BS_CircularIndexDisplay.aspx?Id=13766
+- Consolidated RRB KYC Directions (updated 27 November 2026): https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13040
+
+**Matrix correction:** the RRB row is now verified as definitions paragraph 4(2), record-retention paragraph 49(1A), and SOP paragraph 67. The previous “pending full-text locator check” qualification can be closed. The six-way comparison is still not complete because the complete texts of all other five instruments have not yet been preserved and compared line by line.
+
+No production registry, extraction mapping, source PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
