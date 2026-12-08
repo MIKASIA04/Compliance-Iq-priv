@@ -158,6 +158,22 @@ class TestAuthenticationAndAlertLifecycle(unittest.TestCase):
             )
         self.assertEqual(caught.exception.status_code, 400)
 
+    def test_resolve_commit_failure_rolls_back_alert_and_audit(self):
+        self.add_alert()
+        with unittest.mock.patch.object(self.db, "commit", side_effect=RuntimeError("database write failed")):
+            with self.assertRaises(HTTPException) as caught:
+                main.resolve_alert(
+                    "alert-1",
+                    main.AlertResolveRequest(notes="Reviewed"),
+                    current_user=self.user,
+                    db=self.db,
+                )
+        self.assertEqual(caught.exception.status_code, 503)
+        self.db.rollback()
+        alert = self.db.query(Alert).filter_by(id="alert-1").one()
+        self.assertEqual(alert.status, "open")
+        self.assertEqual(self.db.query(AuditLog).filter_by(action="alert_resolved").count(), 0)
+
     def test_escalate_open_alert_updates_state_and_audits(self):
         self.add_alert()
         response = main.escalate_alert("alert-1", current_user=self.user, db=self.db)
@@ -165,6 +181,17 @@ class TestAuthenticationAndAlertLifecycle(unittest.TestCase):
         self.assertEqual(response["alert_id"], "alert-1")
         self.assertEqual(alert.status, "escalated")
         self.db.query(AuditLog).filter_by(action="alert_escalated").one()
+
+    def test_escalate_commit_failure_rolls_back_alert_and_audit(self):
+        self.add_alert()
+        with unittest.mock.patch.object(self.db, "commit", side_effect=RuntimeError("database write failed")):
+            with self.assertRaises(HTTPException) as caught:
+                main.escalate_alert("alert-1", current_user=self.user, db=self.db)
+        self.assertEqual(caught.exception.status_code, 503)
+        self.db.rollback()
+        alert = self.db.query(Alert).filter_by(id="alert-1").one()
+        self.assertEqual(alert.status, "open")
+        self.assertEqual(self.db.query(AuditLog).filter_by(action="alert_escalated").count(), 0)
 
     def test_cannot_escalate_non_open_alert(self):
         self.add_alert(status="resolved")
