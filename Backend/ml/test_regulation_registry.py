@@ -163,3 +163,27 @@ def test_validator_rejects_non_https_source(monkeypatch):
     monkeypatch.setitem(registry.INSTRUMENTS["rbi_kyc_rrb_2025"], "source_url", "http://example.invalid")
     assert "rbi_kyc_rrb_2025: missing title or HTTPS source" in registry.validate_registry()
     monkeypatch.setitem(registry.INSTRUMENTS["rbi_kyc_rrb_2025"], "source_url", original)
+
+
+def test_validator_rejects_duplicate_succession_relationship(monkeypatch):
+    import ml.regulation_registry as registry
+
+    original = registry.SUCCESSION_RELATIONSHIPS
+    monkeypatch.setattr(registry, "SUCCESSION_RELATIONSHIPS", original + (original[0],))
+    assert "duplicate succession relationship" in registry.validate_registry()
+
+
+def test_validator_rejects_missing_publication_date(monkeypatch):
+    import ml.regulation_registry as registry
+
+    monkeypatch.setitem(registry.INSTRUMENTS["rbi_kyc_rrb_2025"], "publication_date", None)
+    assert "rbi_kyc_rrb_2025: missing publication_date" in registry.validate_registry()
+
+
+def test_validator_rejects_invalid_succession_type(monkeypatch):
+    import ml.regulation_registry as registry
+
+    original = registry.SUCCESSION_RELATIONSHIPS
+    bad = dict(original[0], relationship_type="REPEALS_EVERYTHING")
+    monkeypatch.setattr(registry, "SUCCESSION_RELATIONSHIPS", (bad,) + original[1:])
+    assert "succession relationship has unsupported type" in registry.validate_registry()
