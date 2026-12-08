@@ -99,6 +99,19 @@ class TestApiAccessControl(unittest.TestCase):
         escalated = self.client.put("/alerts/access-test-alert/escalate")
         self.assertEqual(escalated.status_code, 200)
 
+    def test_alert_query_parameters_are_bounded(self):
+        self.set_role("analyst")
+        self.assertEqual(self.client.get("/alerts?limit=0").status_code, 422)
+        self.assertEqual(self.client.get("/alerts?limit=101").status_code, 422)
+        self.assertEqual(self.client.get("/alerts?offset=-1").status_code, 422)
+        self.assertEqual(self.client.get("/alerts?status=unknown").status_code, 422)
+        self.assertEqual(self.client.get("/alerts?risk_level=critical").status_code, 422)
+
+    def test_audit_log_limit_is_bounded(self):
+        self.set_role("admin")
+        self.assertEqual(self.client.get("/audit-logs?limit=0").status_code, 422)
+        self.assertEqual(self.client.get("/audit-logs?limit=501").status_code, 422)
+
     def test_admin_can_read_user_and_audit_routes(self):
         self.set_role("admin")
         self.assertEqual(self.client.get("/users").status_code, 200)

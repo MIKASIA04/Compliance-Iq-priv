@@ -41,7 +41,7 @@ import json
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException, Request, status
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
@@ -689,10 +689,10 @@ def check_transaction(
 # â”€â”€ GET ALL ALERTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 @app.get("/alerts", tags=["alerts"])
 def list_alerts(
-    status: str = None,
-    risk_level: str = None,
-    limit: int = 50,
-    offset: int = 0,
+    status: str | None = Query(default=None, pattern="^(open|resolved|escalated)$"),
+    risk_level: str | None = Query(default=None, pattern="^(low|medium|high)$"),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -966,8 +966,8 @@ def deactivate_user(
 # â”€â”€ AUDIT LOGS (admin only) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 @app.get("/audit-logs", tags=["admin"])
 def get_audit_logs(
-    limit: int = 100,
-    action_filter: str = None,
+    limit: int = Query(default=100, ge=1, le=500),
+    action_filter: str | None = Query(default=None, min_length=1, max_length=64),
     current_user: User = Depends(require_roles(["admin"])),
     db: Session = Depends(get_db),
 ):
