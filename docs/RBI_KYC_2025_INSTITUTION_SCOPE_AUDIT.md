@@ -323,3 +323,67 @@ Recommended next artefacts before code changes:
 RBI search/index results expose the circular descriptions and the surfaced Commercial Banks SOP text, but direct page opening for several notification URLs failed in the current retrieval session. Therefore this addendum does not claim that all six full amendment texts were independently compared. The exact paragraph-level matrix remains pending. No legal rules were added to application code or the canonical registry.
 
 No production registry, extraction allow-list, PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
+
+
+## Addendum — final money-mule SOP commencement and substantive controls (8 December 2026)
+
+### Critical commencement correction
+
+The final six RBI KYC amendment directions issued on 27 November 2026 come into effect **1 July 2027, or on such earlier date as the individual bank may decide to implement the SOP**. They are not generally effective immediately on issue. This is confirmed by RBI's 27 November 2026 press release and the final Commercial Banks and Local Area Banks amendment texts.
+
+- RBI press release 2026-2027/1584: https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062
+- Commercial Banks final amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13763&Mode=0
+- Local Area Banks final amendment: https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13765&Mode=0
+
+The earlier September 2026 draft proposed 1 April 2027 implementation. That is a **draft-only date** and must not be stored as the final commencement date. The final Directions changed the default commencement to 1 July 2027 while allowing earlier bank-level implementation. Registry metadata must support a conditional/optional early adoption date per bank, not a single universal early date.
+
+### Final policy scope and six instruments
+
+RBI's press release confirms the final amendment set covers Commercial Banks, Small Finance Banks, Payments Banks, Local Area Banks, Regional Rural Banks and Urban Co-operative Banks. The 27 November amendments therefore do not, on the evidence reviewed here, constitute a corresponding amendment to the KYC Directions for NBFCs, AIFIs or ARCs. Do not extend the bank SOP to those categories without a separate applicable instrument.
+
+### Substantive controls visible in the final Commercial Banks amendment
+
+The final Commercial Banks amendment defines:
+
+- **Debit Hold:** not allowing any debit from a bank account, or an amount placed under hold.
+- **Highly Suspicious Account:** a money-mule account or an account used knowingly or unknowingly to receive, layer or transfer proceeds of a scheduled offence, financial fraud or terrorist-financing transaction, where the bank assesses that further action such as a debit hold is required.
+- **Highly Suspicious Transaction:** a suspicious transaction where the bank's assessment or a competent authority's direction makes a debit hold appropriate.
+- **Money Mule Account:** an account used on behalf of another person, knowingly or unknowingly, to receive, layer or transfer proceeds of a scheduled offence, financial fraud or terrorist-financing transaction.
+- **Jurisdictional Police Authority:** the police/cyber-police station to which a case is routed through NCRP-CFCFRMS, or, where routing is unavailable, the station having jurisdiction over the bank branch/centre servicing the account.
+- **NCRP-CFCFRMS:** the National Cybercrime Reporting Portal's Citizen Financial Cyber Fraud Reporting and Management System operated by I4C under MHA.
+
+The final amendment makes clear that **not every suspicious transaction/account is necessarily “highly suspicious.”** The distinction is important: the bank must assess whether a debit hold is warranted to prevent further flow of funds/proceeds, or a competent authority directs such a hold.
+
+The final SOP requires, in summary:
+
+1. Suitable technological and/or other solutions using objective parameters, with safeguards against incorrectly flagging genuine transactions/accounts.
+2. A debit hold may be placed on the transaction amount or account; bank policy must require a high degree of suspicion, appropriate higher-level approval, and avoidance of mechanical account-level holds.
+3. Prompt customer notification digitally, or by end of the next working day otherwise. The notice must explain the reason, removal process, officer contact details, and request an explanation/supporting documents within seven calendar days.
+4. The bank must examine the customer's explanation and decide within seven calendar days of receiving it: remove the hold if satisfied, or continue the hold and report to the jurisdictional police authority with reasons. If no explanation arrives within seven calendar days after notification, continue the hold and report with reasons.
+5. Notify the customer promptly of the decision, digitally or by end of the next working day otherwise.
+6. After reporting to the police authority, conduct enhanced due diligence.
+7. If a competent statutory direction is received, comply with it. If no direction specifically requiring continuation is received within 30 calendar days of referral, remove the hold on day 31 provided the bank is satisfied with EDD; otherwise continue the hold and apply the relevant inoperative-account instructions. Notify the customer of removal/continuation.
+8. Designate nodal officers, publish their details, acknowledge complaints, resolve them within 30 calendar days and maintain complaint MIS.
+9. Maintain records of debit-hold amounts/accounts, dates, reasons, releases and correspondence for five years from the date the hold is placed (the exact paragraph number varies by institution-specific direction).
+
+The final amendment also says banks may review debit holds already placed before the SOP and apply the SOP suitably for consistency in operationalising it.
+
+Sources for final text:
+- Commercial Banks amendment (full text surfaced in RBI notification search result): https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13763&Mode=0
+- Small Finance Banks amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13764&Mode=0
+- Payments Banks amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13768&Mode=0
+- Local Area Banks amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13765&Mode=0
+- Regional Rural Banks amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13766&Mode=0
+- Urban Co-operative Banks amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13767&Mode=0
+
+### Implications for ComplianceIQ — requirements, not implementation
+
+This SOP should be modelled as a **human-governed account-action workflow**, not as a model prediction that automatically freezes an account. Candidate technical capabilities include explainable alert triage, evidence capture, high-suspicion assessment workflow, approval recording, hold/release event ledger, customer-notification tracking, LEA referral timers, EDD checklist, five-year evidence retention and complaint SLA monitoring. The bank's own policy, applicable instrument, competent-authority directions and authorised personnel remain controlling. The ML risk score alone must never mechanically trigger an account-level debit hold.
+
+For the registry, represent the final issue date (27 November 2026), default effective date (1 July 2027), conditional bank-specific early adoption, institution-specific scope, amendment ID, and SOP version independently. Do not backdate these new SOP controls to 27 November 2026 merely because the amendment was issued then.
+
+### Verification limitations
+
+The full final Commercial Banks amendment text and the final Local Area Banks text were surfaced through RBI search results, and the RBI press release confirms the six-instrument set and common commencement rule. Search results also surface detailed amendment text for SFB and UCB. A byte-for-byte PDF checksum and paragraph-by-paragraph comparison of all six final instruments is still outstanding; do not claim those checks have been completed. The exact paragraph numbering for records-retention and SOP insertion differs by underlying institution-specific KYC Direction.
+
+No production registry, extraction allow-list, source PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
