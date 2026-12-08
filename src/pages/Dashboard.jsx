@@ -17,65 +17,57 @@ import {
 }
 from "../api/client";
 
-import {
-  dashboardStats as mockDashboardStats,
-  mockAlerts,
-}
-from "../api/mockData";
-
 
 
 export default function Dashboard() {
 
-  const [loading, setLoading] =
-    useState(true);
-    const [dashboardStats, setDashboardStats] =
-  useState({
-    ...mockDashboardStats,
-    total_open: mockAlerts.filter((alert) => alert.status === "open").length,
-    system_status: "operational",
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [dashboardStats, setDashboardStats] = useState({
+    alerts_today: 0,
+    high_risk_open: 0,
+    resolved_week: 0,
+    system_status: "Unknown",
   });
-
-const [alerts, setAlerts] =
-  useState(mockAlerts);
+  const [alerts, setAlerts] = useState([]);
 
   useEffect(() => {
+    let active = true;
 
-    const timer = setTimeout(() => {
-
-      setLoading(false);
-
-    }, 1800);
-
-    return () => clearTimeout(timer);
-
-  }, []);
-  useEffect(() => {
-
-  async function fetchData() {
-
-    try {
-
-      const stats =
-        await getDashboardStats();
-
-      const alertsData =
-        await getAlerts();
-
-      setDashboardStats(stats);
-      setAlerts(alertsData);
-
-    } catch (error) {
-
-      console.error(error);
-
+    async function fetchData() {
+      setLoading(true);
+      setError("");
+      try {
+        const [stats, alertsData] = await Promise.all([
+          getDashboardStats(),
+          getAlerts(),
+        ]);
+        if (active) {
+          setDashboardStats(stats);
+          setAlerts(alertsData);
+        }
+      } catch (requestError) {
+        if (active) {
+          setError(
+            requestError.response?.data?.detail ||
+            "Unable to load dashboard data from the backend."
+          );
+          setDashboardStats({
+            alerts_today: 0,
+            high_risk_open: 0,
+            resolved_week: 0,
+            system_status: "Unavailable",
+          });
+          setAlerts([]);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
     }
 
-  }
-
-  fetchData();
-
-}, []);
+    fetchData();
+    return () => { active = false; };
+  }, []);
 
   if (loading) {
 
@@ -191,6 +183,11 @@ const [alerts, setAlerts] =
     <Layout>
 
       <div>
+        {error && (
+          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
+            {error}
+          </div>
+        )}
 
         {/* HEADER */}
 
