@@ -114,3 +114,40 @@ The PR #33–#37 changes were merged after their relevant CI checks passed. The 
 - No Neo4j, ChromaDB, IFCB-10K, external dataset source files, frozen model/SHAP artifacts, or persistent research assets were accessed or changed during PR #33–#37.
 - The independent banking dataset remains synthetic; the external-only benchmark does not demonstrate frozen IFCB model transfer or real-bank generalization.
 - Similarity and AI-text reports still require the institution's licensed service.
+
+
+## Consolidated repository and evaluation update — 8 December 2026
+
+### PR #46 implementation status
+
+PR #46 now contains the offline entity-scoped regulatory metadata registry, its regression tests, a retrieval-evaluation readiness record, and a safety guard for the legacy live 18-question citation evaluator. The latest GitHub Actions run for head `cf2c9be50aab17eb4cf93779f05649f35649908a` completed successfully: backend compilation passed; 16 unittest cases passed; the pytest suite reported 20 passed and 1 skipped. This is CI evidence only; it is not a live retrieval evaluation or legal sign-off. PR #46 remains open and unmerged.
+
+The registry remains an offline resolver and is not connected to the chatbot's live retrieval path. KYC 2025 commencement remains unverified where the source audit did not establish it. Reference numbers, source-file hashes, retrieval timestamps and paragraph-level provenance remain outstanding. A final legal/source review is still required.
+
+### Retrieval evaluation audit
+
+A static audit of `Backend/data/eval/make_questions.py` confirms 57 unique question IDs: 20 KYC, 15 PMLA, 16 DPDP and 6 fraud questions. This confirms question-set structure only; it does not validate anchor correctness or answer quality. The 53 golden anchors still require human legal/semantic adjudication. The separate legacy evaluator contains 18 questions and still expects `rbi_kyc_2023` for its first six KYC items; it is now blocked unless `COMPLIANCEIQ_ENABLE_LIVE_CITATION_EVAL=1` is explicitly supplied. No Flat-vs-GraphRAG scores were generated.
+
+### External-validation interpretation guard
+
+The repository contains distinct external-only experiment outputs and a verified prediction-export audit. These must not be blended:
+
+- The verified prediction export records the external-only 18-feature result at threshold 0.50: precision 0.8902, recall 0.3328, F1 0.4845, FPR 0.00145, ROC-AUC 0.8396 and PR-AUC 0.5083 (TN 19,302; FP 28; FN 455; TP 227).
+- A separate new reproducible external-only benchmark reports a four-feature baseline and a 19-feature temporal model. Its temporal-19 result is precision 0.9393, recall 0.7038, F1 0.8047, FPR 0.00160, ROC-AUC 0.9812 and PR-AUC 0.8544. It uses a different feature definition and protocol; it is not the historical 18-feature result or a frozen IFCB transfer.
+- The frozen-model KYC sensitivity results remain exploratory proxy/subset analyses. They do not resolve the source's missing Boolean KYC semantics or timestamp timezone.
+
+All external data are synthetic. None of these results establishes real-bank generalisation or IFCB-10K cross-dataset transfer. IFCB-10K and its saved artifacts remain excluded from this work.
+
+### Manuscript and bibliography boundary
+
+The current repository tree does not contain the revised manuscript or its 26-entry bibliography as a source file. The earlier 12-page DOCX/PDF review copy is described in prior audit notes but is not available in this repository checkout. Therefore a source-by-source 26-reference DOI/venue/page audit and a final manuscript consistency edit cannot be completed from repository evidence alone. The repository documentation can be kept aligned, but the manuscript file itself must be supplied or made available in the Library before it can be directly edited and audited.
+
+### Remaining non-automatable or excluded work
+
+- Human legal/semantic review of 53 anchors.
+- Live retrieval comparison and live corpus freshness verification (excluded while Neo4j/ChromaDB remain off-limits).
+- Institution-licensed similarity and AI-text reports.
+- Final author proofreading and publisher-template certification.
+- Source-author confirmation of KYC semantics/timezone if definitive frozen-model transfer is sought.
+
+No live graph/vector-store operation, IFCB-10K access, frozen model/SHAP modification, external dataset modification, or manuscript benchmark claim was made in this update.
