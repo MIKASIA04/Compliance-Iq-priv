@@ -10,8 +10,16 @@ const API = axios.create({
   timeout: 5000,
 });
 
+// Mock data and hard-coded demo identities are strictly local-development only.
+const DEMO_MODE_ENABLED =
+  import.meta.env.DEV && import.meta.env.VITE_ENABLE_DEMO_MODE === "true";
+
 function isDemoMode() {
-  return sessionStorage.getItem("token") === "demo-token";
+  return DEMO_MODE_ENABLED && sessionStorage.getItem("token") === "demo-token";
+}
+
+function canUseDemoFallback(error) {
+  return DEMO_MODE_ENABLED && (isDemoMode() || !error.response);
 }
 
 function clearSession() {
@@ -115,7 +123,7 @@ async function hydrateAlertSummaries(summaries) {
         const detail = await API.get(`/alerts/${summary.id}`);
         return normalizeAlert(summary, detail.data);
       } catch (error) {
-        if (error.response?.status && !isDemoMode()) throw error;
+        if (!canUseDemoFallback(error)) throw error;
         return normalizeAlert(summary);
       }
     })
@@ -147,7 +155,7 @@ export async function getAlertsPage({
       demo: false,
     };
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
 
     const filtered = mockAlerts.filter((alert) => {
       const statusMatch = !status || alert.status === status;
@@ -187,7 +195,7 @@ export async function loginUser({ email, password }) {
     };
     const demoUser = demoUsers[email];
 
-    if (!error.response && demoUser && demoUser.password === password) {
+    if (DEMO_MODE_ENABLED && !error.response && demoUser && demoUser.password === password) {
       return {
         access_token: "demo-token",
         token_type: "bearer",
@@ -218,7 +226,7 @@ export async function getDashboardStats() {
     const response = await API.get("/dashboard/summary");
     return response.data;
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return {
       ...mockDashboardStats,
       total_open: mockAlerts.filter((alert) => alert.status === "open").length,
@@ -232,7 +240,7 @@ export async function getMlHealth() {
     const response = await API.get("/ml/health");
     return response.data;
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return { status: "unavailable", pipeline: "Demo mode" };
   }
 }
@@ -242,7 +250,7 @@ export async function getAlert(id) {
     const response = await API.get(`/alerts/${id}`);
     return normalizeAlert({ id }, response.data);
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     const fallback = mockAlerts.find((alert) => String(alert.id) === String(id));
     if (fallback) return normalizeAlert(fallback);
     throw error;
@@ -254,7 +262,7 @@ export async function resolveAlert(id, notes = "") {
     const response = await API.put(`/alerts/${id}/resolve`, { notes });
     return response.data;
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return { id, status: "resolved" };
   }
 }
@@ -264,7 +272,7 @@ export async function escalateAlert(id) {
     const response = await API.put(`/alerts/${id}/escalate`);
     return response.data;
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return { id, status: "escalated" };
   }
 }
@@ -315,7 +323,7 @@ export async function checkTransaction(payload) {
     const response = await API.post("/transactions/check", payload);
     return normalizeTransactionResult(response.data);
   } catch (error) {
-    if (error.response || !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
 
     if (payload.kyc_verified) {
       return {
@@ -442,7 +450,7 @@ export async function getUsers() {
     const response = await API.get("/users");
     return response.data;
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return demoUsers;
   }
 }
@@ -452,7 +460,7 @@ export async function createUser(payload) {
     const response = await API.post("/users", payload);
     return response.data;
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return {
       user_id: `demo-${Date.now()}`,
       email: payload.email,
@@ -467,7 +475,7 @@ export async function deactivateUser(id) {
     const response = await API.put(`/users/${id}/deactivate`);
     return response.data;
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return { id, demo: true };
   }
 }
@@ -498,7 +506,7 @@ export async function getAuditLogs({ limit = 100, action = "" } = {}) {
     });
     return response.data;
   } catch (error) {
-    if (error.response?.status && !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return action
       ? demoAuditLogs.filter((log) => log.action === action)
       : demoAuditLogs;
@@ -510,7 +518,7 @@ export async function askChatbot(question) {
     const response = await API.post("/chatbot/ask", { question });
     return response.data;
   } catch (error) {
-    if (error.response || !isDemoMode()) throw error;
+    if (!canUseDemoFallback(error)) throw error;
     return {
       question,
       answer:
