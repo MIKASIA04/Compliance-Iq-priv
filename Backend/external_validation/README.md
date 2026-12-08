@@ -80,3 +80,20 @@ These are saved working-paper results from the separate external benchmark packa
 ## Preservation statement
 
 IFCB-10K and its saved model/results are not retrained or altered by the external benchmark. Neo4j is not accessed. No production performance, real-bank generalisation, or independently adjudicated-label claim is made.
+
+## Reproduced rules-only run (uploaded V1 archive)
+
+The original V1 ZIP was re-opened and independently audited again. Its SHA-256 matched the committed audit (`6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b`), and ZIP integrity passed. The committed evaluator logic was reproduced directly against the archive's `transactions.csv`, using the same thresholds and fields as `Backend/ml/rule_engine.py`, with R004 disabled because the publisher does not define a Boolean KYC mapping.
+
+- Chronological split: 80,045 training-period rows / 20,012 test rows.
+- Test interval: 2024-10-17 21:13:52 through 2024-12-31 23:59:59.
+- Test labels: 682 positive / 19,330 negative.
+- Confusion matrix: TN=19,284, FP=46, FN=485, TP=197.
+- Precision: 0.8107 (95% Wilson CI 0.7568–0.8550).
+- Recall: 0.2889 (95% Wilson CI 0.2561–0.3240).
+- F1: 0.4259.
+- False-positive rate: 0.00238 (95% Wilson CI 0.00179–0.00317).
+
+Scenario recall: account takeover 179/225 (79.6%); high velocity 17/113 (15.0%); shared-device mule 1/100 (1.0%); smurfing 0/148; merchant fraud 0/51; circular transfer 0/45. This is materially different from the previous all-six-rule sensitivity result because R004 is deliberately excluded and this run uses a chronological 80/20 test partition. Do not compare the two as if they were the same rule policy.
+
+The reproduced output is stored in `results/rule_only_metrics.json`. This is a rules-only external benchmark, not an IFCB frozen-model transfer experiment and not the external-only XGBoost/network experiment.
