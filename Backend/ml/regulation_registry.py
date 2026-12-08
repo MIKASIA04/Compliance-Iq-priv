@@ -217,6 +217,8 @@ def validate_registry():
             if entity not in ENTITY_TYPES:
                 errors.append(f"{key}: unknown entity {entity}")
         parsed_dates = {}
+        if record.get("publication_date") is None:
+            errors.append(f"{key}: missing publication_date")
         for field in ("publication_date", "effective_from", "updated_as_of"):
             if record.get(field) is not None:
                 try:
@@ -234,10 +236,20 @@ def validate_registry():
                     errors.append(f"{key}: provision commencement precedes publication")
                 if not provision.get("provision"):
                     errors.append(f"{key}: provision missing identifier")
+                if not provision.get("evidence_url", "").startswith("https://"):
+                    errors.append(f"{key}: provision missing HTTPS evidence URL")
+                if not isinstance(provision.get("earlier_bank_adoption_permitted"), bool):
+                    errors.append(f"{key}: invalid early-adoption flag")
             except (KeyError, TypeError, ValueError):
                 errors.append(f"{key}: invalid provision commencement")
 
+    seen_relationships = set()
     for rel in SUCCESSION_RELATIONSHIPS:
+        identity = (rel.get("successor_document_id"), rel.get("predecessor_document_id"),
+                    rel.get("relationship_type"), tuple(rel.get("entity_scope", ())))
+        if identity in seen_relationships:
+            errors.append("duplicate succession relationship")
+        seen_relationships.add(identity)
         successor = INSTRUMENTS.get(rel.get("successor_document_id"))
         predecessor = INSTRUMENTS.get(rel.get("predecessor_document_id"))
         if not successor or not predecessor:
@@ -246,14 +258,18 @@ def validate_registry():
         rel_scope = set(rel.get("entity_scope", ()))
         if not rel_scope:
             errors.append("succession relationship has empty entity scope")
+        if not rel_scope.issubset(ENTITY_TYPES):
+            errors.append("succession relationship has unknown entity scope")
+        if rel.get("relationship_type") not in {"SUPERSEDES", "VERSION_OF", "REFERENCES"}:
+            errors.append("succession relationship has unsupported type")
         if not rel_scope.issubset(set(successor["entity_scope"]) & set(predecessor["entity_scope"])):
             errors.append("succession relationship exceeds predecessor/successor scope")
         if successor["family"] != predecessor["family"]:
             errors.append("succession relationship crosses instrument families")
         try:
             effective = _date(rel["effective_from"])
-            if effective < _date(successor["publication_date"]):
-                errors.append("succession date precedes successor publication")
+            if effective < _date(successor["publication_date"]) or effective < _date(predecessor["publication_date"]):
+                errors.append("succession date precedes an instrument publication")
         except (KeyError, TypeError, ValueError):
             errors.append("succession relationship has invalid date")
     return errors
