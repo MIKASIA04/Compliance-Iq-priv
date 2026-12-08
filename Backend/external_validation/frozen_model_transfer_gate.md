@@ -1,6 +1,6 @@
 # Frozen-model external transfer: feasibility and execution gate
 
-Status: **blocked pending source-semantic confirmation**  
+Status: **exploratory sensitivity run authorised; definitive transfer remains unverified**  
 Last reviewed: 8 December 2026
 
 ## Protected artifacts
@@ -44,10 +44,15 @@ The categorical values are not a source-defined Boolean. The project must not si
 7. Run SHAP only after model inference compatibility is established; validate explainer/model compatibility and retain per-row explanations and aggregate plots.
 8. Report the feature-distribution shift and the fact that the external source is synthetic. Do not call this evidence of production Indian-bank generalisation.
 
-## Permitted exploratory alternative
+## Approved exploratory sensitivity run
 
-If the dataset publisher cannot clarify KYC semantics, a separate sensitivity analysis may test explicitly labelled proxy mappings (for example, Full=1 versus Partial/Minimal=0) **only if the research supervisor approves the proxy experiment**. Such a run must be named exploratory proxy sensitivity, not frozen-model validation or valid cross-dataset transfer. It must not replace the primary result or hide the mapping assumption.
+The user has approved running both of the following read-only sensitivity analyses without contacting the dataset authors:
 
-## Current decision
+1. **Full-KYC-only test subset:** retain only external test rows whose sender customer has `kyc_level=Full`, and set the Boolean model input to 1. This is a conditional subset evaluation, not an all-population transfer score.
+2. **All-row proxy sensitivity:** explicitly assume `Full=1`, `Partial=0`, and `Minimal=0`. This is an exploratory proxy only and must never be presented as a source-confirmed semantic mapping.
 
-Do not emit a headline frozen-model transfer score from the current archive. The model artifact remains frozen and unmodified. The external-only XGBoost/network experiments are separate experiments and cannot be used as a substitute.
+The script `run_frozen_model_sensitivity.py` loads the existing frozen model read-only, uses the fixed chronological 80/20 test partition, derives transaction count from strictly prior sender events, and writes a separate JSON result. It does not retrain or serialize the model, change the original IFCB dataset, or overwrite either frozen pickle. The dataset archive SHA-256 is pinned in the script.
+
+## Reporting decision
+
+Results from these two analyses must be labelled **exploratory sensitivity**, with the KYC assumption and timezone/feature-distribution caveats visible. Do not present them as definitive frozen-model transfer validation or production-bank generalisation. The external-only XGBoost/network experiments remain separate experiments.
