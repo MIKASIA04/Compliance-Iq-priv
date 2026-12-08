@@ -126,7 +126,7 @@ The registry remains an offline resolver and is not connected to the chatbot's l
 
 ### Retrieval evaluation audit
 
-A static audit of `Backend/data/eval/make_questions.py` confirms 57 unique question IDs: 20 KYC, 15 PMLA, 16 DPDP and 6 fraud questions. This confirms question-set structure only; it does not validate anchor correctness or answer quality. The 53 golden anchors still require human legal/semantic adjudication. The separate legacy evaluator contains 18 questions and still expects `rbi_kyc_2023` for its first six KYC items; it is now blocked unless `COMPLIANCEIQ_ENABLE_LIVE_CITATION_EVAL=1` is explicitly supplied. No Flat-vs-GraphRAG scores were generated.
+The corrected generator count is 63 questions: 20 KYC, 15 PMLA, 16 DPDP, 6 fraud and 6 out-of-corpus abstention checks. Of these, 57 are in-scope and 6 are out-of-corpus. An earlier static count of literal `add()` calls missed the six loop-generated abstention checks. Offline structural tests verify the total and category contract; this does not validate anchor correctness or answer quality. The 53 golden anchors still require human legal/semantic adjudication. The separate legacy evaluator contains 18 questions and still expects `rbi_kyc_2023` for its first six KYC items; it is now blocked unless `COMPLIANCEIQ_ENABLE_LIVE_CITATION_EVAL=1` is explicitly supplied. No Flat-vs-GraphRAG scores were generated.
 
 ### External-validation interpretation guard
 
@@ -156,3 +156,8 @@ No live graph/vector-store operation, IFCB-10K access, frozen model/SHAP modific
 ## Question-set count correction — 8 December 2026
 
 A static count of only literal `add("...")` calls undercounted the generated question set because six out-of-corpus questions are created in a loop. The correct total is 63: 20 KYC, 15 PMLA, 16 DPDP, 6 fraud and 6 out-of-corpus abstention checks. The in-scope total is 57. An offline `--questions-only` generation path and structural tests now verify this count without reading the regulatory chunk corpus. This does not validate legal semantics or constitute a live retrieval run.
+
+
+### Automated anchor audit result — 8 December 2026
+
+The latest completed report-only audit (Actions run 48095270850) generated 71 anchor records across 51 primary questions. Status counts: 28 exact-match heuristic passes, 21 version-ambiguous matches, 13 anchors not found, 6 version-ambiguous reviews and 3 low-question-overlap reviews. The audit also reports 58 exact-match records under its broader exact-match field; this is not the same as the 28 final status classifications. Human semantic/legal validation was NOT PERFORMED. The KYC source label is generic and cannot establish 2016-versus-2025 provenance. Workflow success means the report and artifact were generated, not that anchors passed. Artifact: https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48095270850/artifacts/16184285068.
