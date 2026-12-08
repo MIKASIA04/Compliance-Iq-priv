@@ -118,7 +118,7 @@ def train_and_score(X_train, y_train, X_test, y_test, name):
         n_estimators=350, max_depth=6, learning_rate=0.05,
         subsample=0.85, colsample_bytree=0.9, min_child_weight=3,
         reg_lambda=2, objective="binary:logistic", eval_metric="logloss",
-        tree_method="hist", n_jobs=4, random_state=42,
+        tree_method="hist", n_jobs=1, random_state=42,
     )
     model.fit(X_train, y_train)
     probabilities = model.predict_proba(X_test)[:, 1]
