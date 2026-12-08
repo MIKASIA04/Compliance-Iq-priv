@@ -81,3 +81,41 @@ Official index: https://www.rbi.org.in/Scripts/Fs_AmendmentDirections.aspx
 - UCB, RCB, NBFC and AIFI repeal-and-saving clauses are now confirmed at the direction level, but predecessor identities are still not fully resolved. The repeal text refers to prior KYC materials applicable to each respective class; it does not identify a single universal predecessor ID in the clause itself.
 - The 2025 framework also includes an Asset Reconstruction Companies (ARC) KYC direction, visible in RBI's amendment index. ARC should be added to the scope inventory and separately audited before implementation; it was omitted from the initial list above.
 - The source mapping remains a research note. No registry, extraction allow-list, PDF corpus, ChromaDB collection or graph data was changed. The next safe step is to obtain the exact circular dated 28 November 2025 referenced by the repeal clauses (DOR.RRC.REC.302/33-01-010/2025-26), then map each entity-specific prior instrument and the related 2025/2026 amendments.
+
+
+## Addendum — umbrella withdrawal circular and ARC verification (8 December 2026)
+
+### Umbrella circular identified
+
+RBI/2025-26/100, DOR.RRC.REC.302/33-01-010/2025-26, dated 28 November 2025, is titled **Consolidation of Regulations – Withdrawal of circulars**. RBI states that 244 Master Directions consolidate Department of Regulation instructions and that 9,445 circulars listed in its annex, either consolidated or obsolete/redundant, are withdrawn and repealed with immediate effect. The circular preserves actions taken or initiated under the repealed directions, instructions or guidelines, which continue to be governed by the former provisions.
+
+Official RBI circular: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx?Id=13170
+
+**Important modelling distinction:** this umbrella circular establishes a broad withdrawal event for the circulars in its annex. It does not, by itself, identify which historical KYC instruction applied to each institution type. The annex must be inspected and the relevant entries matched to each institution-specific 2025 KYC direction before assigning canonical predecessor IDs. Avoid treating the general withdrawal circular as proof that every entity class shared the same predecessor document.
+
+### Asset Reconstruction Companies (ARC) — primary instrument confirmed
+
+RBI publishes a separate **Asset Reconstruction Companies – Know Your Customer Directions, 2025**, identifier RBI/DOR/2025-26/377, dated 28 November 2025, updated as on 29 December 2025. Paragraph 3 applies it to all ARCs. The consolidated page shows a 29 December 2025 amendment affecting paragraph 59, concerning responsibility for identity/address verification when relying on CKYCR records.
+
+- Consolidated RBI direction: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12927
+- Amendment circular: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13234&Mode=0
+
+The amendment is not a wholesale replacement of the direction; it inserts an explanation into paragraph 59. The amendment index also lists ARC among the 29 December 2025 KYC amendment instruments.
+
+### Local Area Banks — repeal/saving clause now confirmed
+
+The Local Area Banks KYC Directions previous-version page shows paragraph 79 repealing existing KYC directions/instructions/guidelines applicable to Local Area Banks, expressly referring to the 28 November 2025 umbrella circular. Paragraph 80 preserves actions and accrued rights/liabilities and related proceedings. The consolidated direction page reports an update as at 27 November 2026.
+
+- RBI previous-version page and repeal text: https://rbi.org.in/ScriptS/NotificationPreVersion.aspx?Histid=236&id=13064
+
+### 2026 amendments materially change the audit's freshness
+
+The RBI amendment index now lists **27 November 2026** KYC amendment directions for Payments Banks, Urban Co-operative Banks (second amendment), Regional Rural Banks (second amendment), Local Area Banks, Small Finance Banks and Commercial Banks. Therefore, the earlier 2025 amendment inventory is incomplete for a current-as-of-8-December-2026 audit. Each of these 2026 instruments must be inspected for exact changed paragraphs and commencement before updating the consolidated registry metadata.
+
+- RBI amendment index: https://www.rbi.org.in/Scripts/Fs_AmendmentDirections.aspx
+
+### Updated predecessor-mapping decision
+
+The umbrella circular is now identified, but predecessor mapping is **not yet complete**. Next inspect its annex for the exact withdrawn KYC circulars/instructions and map each entry to the relevant institution class. For each entity-specific 2025 direction, record (a) its own scope, (b) its repeal clause, (c) annex-listed predecessor circular IDs relevant to that class, (d) amendment instruments and paragraph-level effects, and (e) the consolidated version date. Only then create registry edges. Keep legacy documents queryable for historical as-of dates and preserve the distinction between repeal of a circular and a later direction superseding a particular instrument.
+
+No production registry, extraction allow-list, source PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
