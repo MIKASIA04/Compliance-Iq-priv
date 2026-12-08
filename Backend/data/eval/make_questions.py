@@ -1,7 +1,13 @@
 """Generate anchor questions and a non-blocking phrase-presence diagnostic report.
 A zero exit status means the diagnostic ran; it does not mean all anchors matched or were
 semantically/legal validated. See README_ANCHOR_AUDIT.md. Run from Backend."""
-import json, re, sys
+import argparse, json, re, sys
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Generate the offline retrieval question set.")
+parser.add_argument("--questions-only", action="store_true", help="Write the question JSON and exit without reading data/chunks.json.")
+parser.add_argument("--output", default="data/eval/questions.json", help="Output JSON path (default: data/eval/questions.json).")
+args = parser.parse_args()
 
 def norm(s):
     # Remove OCR/PDF footnote markers inserted immediately before bracketed text (e.g. 1[proceeds).
@@ -95,8 +101,15 @@ add("F04","fraud","temporal","What is a Red Flagged Account?",anchors_cur=["Red 
 add("F05","fraud","temporal","How often must the Board review the Fraud Risk Management Policy?",anchors_cur=["at least once in three years"],cur=F,enabled=False)
 add("F06","fraud","temporal","What is the date of detection to be reported in the Fraud Monitoring Return?",anchors_cur=["to be reported in FMR, is the actual date when the fraud"],cur=F,enabled=False)
 
-json.dump(Q, open("data/eval/questions.json","w",encoding="utf-8"), indent=2, ensure_ascii=False)
+output_path = Path(args.output)
+output_path.parent.mkdir(parents=True, exist_ok=True)
+with output_path.open("w", encoding="utf-8") as output_file:
+    json.dump(Q, output_file, indent=2, ensure_ascii=False)
 print(len(Q), "questions;", sum(q["enabled"] for q in Q), "enabled")
+print(sum(q["family"] != "none" for q in Q), "in-scope questions;", sum(q["family"] == "none" for q in Q), "out-of-corpus questions")
+if args.questions_only:
+    print("Question-only mode: regulatory corpus was not read.")
+    sys.exit(0)
 
 # ---- schema-aware source-presence verification (repository chunks use source/section/status) ----
 try:
