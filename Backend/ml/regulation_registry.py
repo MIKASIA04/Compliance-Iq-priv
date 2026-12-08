@@ -66,6 +66,14 @@ def status_as_of(reg_id, as_of, institution=None):
     if reg.effective_from and as_of < reg.effective_from:
         return StatusResult("not_yet_effective", since=reg.effective_from)
     successors = _successors(reg_id)
+    if institution is None and any(
+        REGISTRY_BY_ID[s].scope not in {"all", "regulated_entities", "legacy-regulated-entities"}
+        for s in successors
+    ):
+        return StatusResult(
+            "unknown",
+            reason="Institution type is required to determine whether a restricted successor applies.",
+        )
     if any(REGISTRY_BY_ID[s].effective_from is None for s in successors):
         return StatusResult("unknown", reason="A superseding instrument has no verified effective date.")
     active = [
@@ -116,6 +124,12 @@ def applicable_version(reg_id, as_of, institution=None):
                 return current if institution is None or institution_applies(current, institution) else None
             current = prior[0]
             continue
+        successors = _successors(current)
+        if institution is None and any(
+            REGISTRY_BY_ID[s].scope not in {"all", "regulated_entities", "legacy-regulated-entities"}
+            for s in successors
+        ):
+            return None
         if not _scope_applies(current, institution):
             prior = _predecessors(current)
             if not prior:
