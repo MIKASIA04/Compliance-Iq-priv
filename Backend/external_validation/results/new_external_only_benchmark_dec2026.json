@@ -1,0 +1,108 @@
+{
+  "experiment": "New independent external-only benchmark; distinct from historical working-paper experiments",
+  "dataset": {
+    "title": "Multi-Dimensional Banking Dataset for Fraud Research",
+    "doi": "10.17632/wsc4tkgk26.1",
+    "archive_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+    "zip_integrity": "passed",
+    "transactions": 100057
+  },
+  "protocol": {
+    "chronological_split": "first 80% train, final 20% test",
+    "train_rows": 80045,
+    "test_rows": 20012,
+    "test_positive_labels": 682,
+    "random_seed": 42,
+    "threshold": 0.5,
+    "algorithm": "XGBoost",
+    "model_artifacts": "new in-memory models only; no IFCB model or SHAP artifact loaded",
+    "kyc": "No kyc_verified proxy used",
+    "feature_generation": "strictly prior transaction history; current and future events excluded",
+    "timezone": "source timestamps used as supplied; timezone unspecified"
+  },
+  "feature_sets": {
+    "baseline_4": [
+      "amount",
+      "hour_of_day",
+      "sender_prior_transaction_count_7d",
+      "transaction_type_code"
+    ],
+    "temporal_19": [
+      "amount",
+      "log_amount",
+      "hour_of_day",
+      "day_of_week",
+      "transaction_type_code",
+      "channel_code",
+      "status_code",
+      "sender_prior_count_1d",
+      "sender_prior_count_7d",
+      "sender_prior_count_30d",
+      "sender_prior_mean_amount_7d",
+      "sender_prior_sum_amount_7d",
+      "recipient_prior_incoming_count_7d",
+      "recipient_prior_incoming_count_30d",
+      "sender_recipient_pair_prior_count_30d",
+      "device_prior_transaction_count_30d",
+      "device_prior_distinct_senders_30d",
+      "ip_prior_transaction_count_30d",
+      "ip_prior_distinct_senders_30d"
+    ]
+  },
+  "results": {
+    "baseline_4": {
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 19313,
+        "fp": 17,
+        "fn": 294,
+        "tp": 388
+      },
+      "precision": 0.958025,
+      "recall": 0.568915,
+      "f1": 0.713891,
+      "fpr": 0.000879,
+      "roc_auc": 0.91048,
+      "pr_auc": 0.702373,
+      "scenario_recall": {
+        "ACCOUNT_TAKEOVER": "211/225",
+        "HIGH_VELOCITY": "85/113",
+        "SHARED_DEVICE_MULE": "1/100",
+        "SMURFING": "91/148",
+        "MERCHANT_FRAUD": "0/51",
+        "CIRCULAR_TRANSFER": "0/45"
+      }
+    },
+    "temporal_19": {
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 19299,
+        "fp": 31,
+        "fn": 202,
+        "tp": 480
+      },
+      "precision": 0.939335,
+      "recall": 0.703812,
+      "f1": 0.804694,
+      "fpr": 0.001604,
+      "roc_auc": 0.981196,
+      "pr_auc": 0.854408,
+      "scenario_recall": {
+        "ACCOUNT_TAKEOVER": "211/225",
+        "HIGH_VELOCITY": "98/113",
+        "SHARED_DEVICE_MULE": "44/100",
+        "SMURFING": "123/148",
+        "MERCHANT_FRAUD": "0/51",
+        "CIRCULAR_TRANSFER": "4/45"
+      }
+    }
+  },
+  "limitations": [
+    "This is a new benchmark protocol, not a reproduction of the missing historical run_external_benchmark.py or run_network_benchmark.py.",
+    "The four-feature baseline intentionally uses transaction_type_code instead of the unavailable source-defined Boolean KYC feature; it is not the historical four-feature model.",
+    "The temporal model has 19 explicitly listed features, not the previously documented historical 18-feature set.",
+    "Synthetic labels and repeated temporal patterns may make this dataset easier than operational bank data; results do not establish real-bank generalisation.",
+    "Merchant fraud recall is zero for both models; circular-transfer recall remains very low.",
+    "This benchmark does not test frozen IFCB model transfer."
+  ]
+}
