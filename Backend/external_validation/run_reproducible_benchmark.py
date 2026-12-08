@@ -84,14 +84,17 @@ def prior_network_features(frame: pd.DataFrame) -> pd.DataFrame:
         i30 = window(maps["i30"][ip], 30) if pd.notna(ip) and ip else []
         pair = window(maps["pair30"][(sender, receiver)], 30) if pd.notna(receiver) and receiver else []
         values[idx] = [
-            len(s7), sum(e[1] for e in s7), len({e[2] for e in s7 if e[2]}),
-            len({e[3] for e in s7 if e[3]}), len({e[4] for e in s7 if e[4]}),
-            len(r7), len({e[2] for e in r7 if e[2]}), sum(e[1] for e in r7),
-            len(s30), len({e[2] for e in s30 if e[2]}),
-            len({e[2] for e in r30 if e[2]}), len(d30),
-            len({e[2] for e in d30 if e[2]}), len({e[5] for e in d30 if e[5]}),
-            len(i30), len({e[2] for e in i30 if e[2]}),
-            len({e[5] for e in i30 if e[5]}), len(pair),
+            len(s7), sum(e[1] for e in s7),
+            len({e[2] for e in s7 if pd.notna(e[2]) and e[2]}),
+            len({e[3] for e in s7 if pd.notna(e[3]) and e[3]}),
+            len({e[4] for e in s7 if pd.notna(e[4]) and e[4]}),
+            len(r7), len({e[2] for e in r7 if pd.notna(e[2]) and e[2]}), sum(e[1] for e in r7),
+            len(s30), len({e[2] for e in s30 if pd.notna(e[2]) and e[2]}),
+            len({e[2] for e in r30 if pd.notna(e[2]) and e[2]}), len(d30),
+            len({e[2] for e in d30 if pd.notna(e[2]) and e[2]}),
+            len({e[5] for e in d30 if pd.notna(e[5]) and e[5]}),
+            len(i30), len({e[2] for e in i30 if pd.notna(e[2]) and e[2]}),
+            len({e[5] for e in i30 if pd.notna(e[5]) and e[5]}), len(pair),
         ]
         event = (ts, amount, receiver, device, ip, sender)
         maps["s7"][sender].append(event)
@@ -128,7 +131,7 @@ def train_and_score(X_train, y_train, X_test, y_test, name):
         "roc_auc": float(roc_auc_score(y_test, probabilities)),
         "pr_auc": float(average_precision_score(y_test, probabilities)),
     }
-    return metrics, predictions
+    return metrics, predictions, probabilities
 
 
 def main():
@@ -152,7 +155,7 @@ def main():
     results = []
     for name, matrix in [("four_feature_external_only_baseline", baseline),
                          ("18_prior_only_temporal_network_features", features)]:
-        metrics, predictions = train_and_score(
+        metrics, predictions, probabilities = train_and_score(
             matrix.iloc[:split], y[:split], matrix.iloc[split:], y[split:], name
         )
         scenarios = {}
@@ -168,6 +171,15 @@ def main():
         metrics["scenario_recall"] = scenarios
         metrics["feature_names"] = BASE_FEATURES if name.startswith("four") else FEATURES_18
         results.append(metrics)
+        if "prediction_rows" not in locals():
+            prediction_rows = pd.DataFrame({
+                "transaction_id": frame.transaction_id.iloc[split:].to_numpy(),
+                "timestamp": frame.timestamp.iloc[split:].astype(str).to_numpy(),
+                "fraud_label": y[split:],
+                "fraud_scenario": test_scenarios.to_numpy(),
+            })
+        prediction_rows[f"{name}_probability"] = probabilities
+        prediction_rows[f"{name}_prediction_at_0_50"] = predictions
     payload = {
         "dataset": {
             "title": "Multi-Dimensional Banking Dataset for Fraud Research",
