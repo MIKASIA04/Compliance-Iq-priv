@@ -11,55 +11,20 @@ import toast from "react-hot-toast";
 import { loginUser } from "../api/client";
 import useAuth from "../hooks/useAuth";
 
-const DEMO_PROFILES = [
-  {
-    role: "admin",
-    label: "Admin",
-    email: "admin@complianceiq.com",
-    description: "Full system access",
-  },
-  {
-    role: "officer",
-    label: "Compliance Officer",
-    email: "officer@complianceiq.com",
-    description: "Resolve and escalate alerts",
-  },
-  {
-    role: "analyst",
-    label: "Analyst",
-    email: "analyst@complianceiq.com",
-    description: "View-only investigations",
-  },
-];
-
 export default function Login() {
 
   const { login } = useAuth();
 
-  const [email, setEmail] =
-    useState("admin@complianceiq.com");
+  const [email, setEmail] = useState("");
 
   const [password, setPassword] =
     useState("");
-
-  const [role, setRole] =
-    useState("admin");
 
   const [error, setError] =
     useState("");
 
   const [submitting, setSubmitting] =
     useState(false);
-
-  function selectDemoProfile(nextRole) {
-    const profile = DEMO_PROFILES.find((item) => item.role === nextRole);
-    if (!profile) return;
-
-    setRole(profile.role);
-    setEmail(profile.email);
-    setPassword("");
-    setError("");
-  }
 
   async function handleLogin(e) {
 
@@ -357,79 +322,6 @@ export default function Login() {
               />
 
             </div>
-
-          </div>
-
-          {/* ROLE */}
-
-          <div>
-
-            <label
-              className="
-                block
-
-                mb-2
-
-                text-sm
-                font-medium
-
-                text-slate-700
-                dark:text-slate-300
-              "
-            >
-              Login Role
-            </label>
-
-            <select
-              value={role}
-
-              onChange={(e) =>
-                selectDemoProfile(e.target.value)
-              }
-
-              className="
-                w-full
-
-                px-4
-                py-3
-
-                rounded-2xl
-
-                border
-                border-slate-300
-                dark:border-slate-700
-
-                bg-white
-                dark:bg-slate-800
-
-                text-slate-900
-                dark:text-white
-
-                outline-none
-
-                focus:ring-2
-                focus:ring-blue-500/20
-              "
-            >
-
-              <option value="admin">
-                Admin
-              </option>
-
-              <option value="analyst">
-                Analyst
-              </option>
-
-              <option value="officer">
-                Compliance Officer
-              </option>
-
-            </select>
-
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              {DEMO_PROFILES.find((profile) => profile.role === role)?.description}
-              {" · type the password manually"}
-            </p>
 
           </div>
 
