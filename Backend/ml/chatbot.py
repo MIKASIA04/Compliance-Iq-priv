@@ -1,21 +1,21 @@
 # ============================================================
 # FILE: ml/chatbot.py
 # ============================================================
-# ComplianceIQ — GraphRAG Compliance Chatbot
+# ComplianceIQ — Temporal Registry RAG Compliance Chatbot
 #
-# Pipeline:
-#   1. Retrieve relevant regulation chunks from ChromaDB
-#   2. Read regulation_id from retrieved metadata
-#   3. Resolve the regulation through Neo4j
-#   4. Detect superseded -> current regulation relationships
-#   5. Retrieve CURRENT regulation text from ChromaDB
-#   6. Build grounded context using current regulation text
-#   7. Generate answer using Gemini
-#   8. Return detailed citations and retrieval metadata
+# Current implemented pipeline:
+#   1. Retrieve relevant regulation chunks from ChromaDB.
+#   2. Read canonical regulation_id metadata.
+#   3. Resolve date/institution applicability through the local registry.
+#   4. Retrieve applicable regulation text from ChromaDB.
+#   5. Keep historical comparison text separate from answer context.
+#   6. Generate an answer using Gemini and run lexical citation screening.
 #
-# Supports:
-#   use_graph=True  -> GraphRAG
-#   use_graph=False -> Flat RAG baseline
+# IMPORTANT:
+# This function does NOT currently execute Neo4j graph traversal.
+# Neo4j helper functions remain separate and runtime integration is pending.
+# The temporal path is registry_temporal_rag, not verified GraphRAG.
+# use_graph=False with no temporal filters selects the flat_rag baseline.
 #
 # Run from Backend:
 #   python ml/chatbot.py
@@ -393,8 +393,9 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
         User's compliance question.
 
     use_graph : bool
-        True  -> GraphRAG
-        False -> Flat RAG baseline.
+        False with no temporal filters selects the flat RAG baseline.
+        The temporal registry path does not currently execute Neo4j traversal;
+        use_graph=True must not be interpreted as verified GraphRAG.
 
     Returns
     -------
@@ -415,7 +416,7 @@ def answer_question(question, use_graph=True, as_of=None, institution=None, comp
             "sources": [],
             "citations": [],
             "retrieval_mode": (
-                "graph_rag" if use_graph else "flat_rag"
+                "registry_temporal_rag" if use_graph else "flat_rag"
             ),
             "found_in_regulations": False,
         }
