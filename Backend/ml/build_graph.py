@@ -52,8 +52,6 @@ RELATIONSHIPS = [
 
 
 def main():
-    from neo4j import GraphDatabase
-
     # Curated static graph writes require explicit operator approval.
     if os.getenv("ALLOW_NEO4J_GRAPH_WRITE", "").lower() != "true":
         raise RuntimeError(
@@ -66,6 +64,8 @@ def main():
     if not all([NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD]):
         print("ERROR: NEO4J_URI, NEO4J_USERNAME, or NEO4J_PASSWORD missing from .env")
         return
+
+    from neo4j import GraphDatabase
 
     print("Connecting to Neo4j...")
     driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USERNAME, NEO4J_PASSWORD))
