@@ -120,6 +120,18 @@ class TestAuthenticationAndAlertLifecycle(unittest.TestCase):
             self.login()
         self.assertEqual(caught.exception.status_code, 403)
 
+
+    def test_jwt_with_missing_or_non_string_subject_is_rejected(self):
+        for subject in (None, "", 123, [], {}):
+            token = main.jwt.encode(
+                {"sub": subject, "exp": datetime.utcnow() + timedelta(minutes=5)},
+                main.SECRET_KEY,
+                algorithm=main.ALGORITHM,
+            )
+            with self.assertRaises(HTTPException) as caught:
+                main.get_current_user(token=token, db=self.db)
+            self.assertEqual(caught.exception.status_code, 401)
+
     def add_alert(self, status="open"):
         alert = Alert(
             id="alert-1",
