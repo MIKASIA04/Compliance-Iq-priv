@@ -84,6 +84,28 @@ class TestApiSafety(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "must be disabled in production"):
                 main.validate_demo_user_configuration()
 
+    def test_demo_user_passwords_must_be_unique(self):
+        with patch.dict(os.environ, {
+            "ENVIRONMENT": "development",
+            "CREATE_DEMO_USERS": "true",
+            "DEMO_ADMIN_PASSWORD": "same-password-123",
+            "DEMO_OFFICER_PASSWORD": "same-password-123",
+            "DEMO_ANALYST_PASSWORD": "different-password-456",
+        }, clear=False):
+            with self.assertRaisesRegex(RuntimeError, "different password"):
+                main.validate_demo_user_configuration()
+
+    def test_demo_user_passwords_must_fit_bcrypt_byte_limit(self):
+        with patch.dict(os.environ, {
+            "ENVIRONMENT": "development",
+            "CREATE_DEMO_USERS": "true",
+            "DEMO_ADMIN_PASSWORD": "a" * 73,
+            "DEMO_OFFICER_PASSWORD": "officer-password-123",
+            "DEMO_ANALYST_PASSWORD": "analyst-password-123",
+        }, clear=False):
+            with self.assertRaisesRegex(RuntimeError, "72-byte"):
+                main.validate_demo_user_configuration()
+
     def test_demo_user_provisioning_remains_opt_in_outside_production(self):
         with patch.dict(os.environ, {
             "ENVIRONMENT": "development",
