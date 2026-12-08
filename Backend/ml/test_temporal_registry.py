@@ -11,8 +11,8 @@ def test_kyc_edition_boundary():
 
 
 def test_fraud_edition_boundary():
-    assert applicable_version("rbi_fraud_2024", date(2026, 7, 30)) == "rbi_fraud_2024"
-    assert applicable_version("rbi_fraud_2024", date(2026, 7, 31)) == "rbi_fraud_2026"
+    assert applicable_version("rbi_fraud_2024", date(2026, 7, 30), "commercial_bank") == "rbi_fraud_2024"
+    assert applicable_version("rbi_fraud_2024", date(2026, 7, 31), "commercial_bank") == "rbi_fraud_2026"
 
 
 def test_dpdp_phases_fail_closed():
@@ -49,7 +49,7 @@ def test_empty_evidence_is_not_supported():
 
 def test_historical_version_is_selected_before_replacement():
     assert applicable_version("rbi_kyc_2025", date(2025, 11, 27)) == "rbi_kyc_2016"
-    assert applicable_version("rbi_kyc_2025", date(2025, 11, 28)) is None
+    assert applicable_version("rbi_kyc_2025", date(2025, 11, 28), "commercial_bank") == "rbi_kyc_2025"
 
 
 def test_fraud_2024_applies_to_sfb_before_commercial_bank_2026_edition():
