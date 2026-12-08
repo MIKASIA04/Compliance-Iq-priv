@@ -206,3 +206,43 @@ Historical validity and current status must be resolved separately. A repealed i
 The current public RBI withdrawal-annex HTML index can be searched for exact listed circular titles and identifiers, but a complete institution-by-institution predecessor mapping still requires a systematic export/review of all relevant KYC annex rows and comparison against each 2025 direction's repeal clause. This addendum records the exact evidence found so far; it does not claim that the predecessor map is complete.
 
 No production registry, extraction mapping, PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifact or frontend source was modified.
+
+
+## Addendum — correction to annex indexing and source provenance (8 December 2026)
+
+### Correction: displayed row numbers are not asserted as annex item numbers
+
+Earlier addenda referred to “Annex item 94/95/407/408/514/515”. The RBI search/index material currently available identifies these as displayed row numbers in the withdrawn-circular listing/search result, not independently verified numbered entries in the PDF annex to RBI/2025-26/100. Treat the prior “Annex item” wording as over-specific and do not use those numbers as canonical source identifiers. The stable identifiers are the circular numbers and titles below.
+
+The official RBI withdrawn-circular listing/search result identifies:
+
+- **DBR.AML.BC.No.81/14.01.001/2015-16** — *Master Direction - Know Your Customer (KYC) Direction, 2016 (Updated as on 06-11-2024)*, dated 6 November 2024.
+- **DOR.AML.REC.49/14.01.001/2024-25** — amendment to the 2016 KYC Master Direction, dated 6 November 2024.
+- **DBR.AML.BC.48/14.01.01/2016-17** — compliance to provisions of the KYC Master Direction, dated 15 December 2016.
+- **DBR.AML.BC.47/14.01.01/2016-17** — amendment to the KYC Master Direction, dated 8 December 2016.
+
+Official RBI withdrawn-circular listing: https://rbi.org.in/scripts/NotificationUserWithdrawnCircular.aspx
+Official RBI umbrella circular: https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13170
+
+The umbrella circular itself states that 9,445 circulars **listed in its annex** are withdrawn with immediate effect, and that actions taken or initiated under the repealed instruments continue to be governed by their provisions. The withdrawn-circular listing is useful corroborating evidence for the individual circular identities; it is not a substitute for preserving the annex artifact and its exact row/entry locator.
+
+### Scope-specific transition evidence is stronger than generic inference
+
+RBI/2025-26/101 (CO.DPSS.POLC.No.S-955/02-30-010/2025-26), dated 28 November 2025, expressly repeals the 2016 KYC Master Direction and says references to it in instructions to Payment System Providers and Payment System Participants are to be read as references to the Commercial Banks – KYC Directions, 2025. This is a direct, explicit redirect for the stated payment-system instructions. It does not establish that all PSPs/PSPs are commercial banks or that the Commercial Banks KYC Direction governs every entity in every legal context.
+
+Official RBI source: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13171&Mode=0
+
+### RBI's own annual report confirms the consolidation design
+
+RBI's Annual Report describes the 28 November 2025 consolidation as an “as-is” exercise, with separate Master Directions based on applicability to each type of regulated entity. It reports 244 directions across 11 entity categories, including ARCs and Credit Information Companies. This supports maintaining entity-specific scope and avoiding a universal KYC successor assumption.
+
+Official RBI Annual Report: https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1466
+
+### Current verification state
+
+- The 2016 Master Direction and the listed amendments above are corroborated as withdrawn-circular records; the umbrella circular supplies the repeal date/effect and saving rule.
+- The exact predecessor map for each 2025 KYC instrument remains incomplete. Do not infer direct `SUPERSEDES` edges merely from inclusion in a general withdrawal list.
+- The payment-system cross-reference redirection is explicit and can be represented separately from entity applicability.
+- The previous wording about numbered “annex items” is superseded by this correction. Use circular identifiers, exact titles, source URL, and a verified annex locator once the actual annex file is retained in the repository.
+
+No production registry, extraction mappings, PDFs, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was changed.
