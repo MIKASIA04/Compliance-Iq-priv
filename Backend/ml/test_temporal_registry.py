@@ -140,7 +140,7 @@ def test_missing_institution_does_not_assume_restricted_successor_scope():
     # must not silently apply it to every regulated institution.
     assert applicable_version("rbi_kyc_2016", date(2025, 12, 1)) == "rbi_kyc_2016"
     assert status_as_of("rbi_kyc_2016", date(2025, 12, 1)).status == "current"
-    assert applicable_version("rbi_kyc_2025", date(2025, 12, 1)) is None
+    assert applicable_version("rbi_kyc_2025", date(2025, 12, 1)) == "rbi_kyc_2016"
 
 
 def test_retrieved_2025_kcy_chunk_resolves_to_2016_for_sfb():
