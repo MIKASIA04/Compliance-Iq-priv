@@ -61,5 +61,46 @@ class MLServiceTests(unittest.TestCase):
         mocked_predict.assert_called_once()
 
 
+    def test_prediction_response_rejects_unknown_risk_level_and_invalid_probability(self):
+        valid = {
+            "risk_level": "LOW",
+            "ml_probability": 0.1,
+            "rule_violations": [],
+            "shap_explanation": [],
+            "summary": "No risk detected.",
+            "flagged": False,
+        }
+        from ml_service.schemas import PredictionResponse
+
+        for field, value in (
+            ("risk_level", "CRITICAL"),
+            ("risk_level", "low"),
+            ("ml_probability", float("nan")),
+            ("ml_probability", 1.01),
+            ("summary", ""),
+        ):
+            data = dict(valid)
+            data[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValidationError):
+                PredictionResponse.model_validate(data)
+
+    @patch(
+        "ml_service.predict.model.predict",
+        return_value={
+            "risk_level": "UNRECOGNIZED",
+            "ml_probability": 0.1,
+            "rule_violations": [],
+            "shap_explanation": [],
+            "summary": "No risk detected.",
+            "flagged": False,
+        },
+    )
+    def test_predict_returns_503_when_pipeline_risk_level_is_invalid(self, mocked_predict):
+        response = self.client.post("/predict", json=self.payload)
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("UNRECOGNIZED", response.text)
+        mocked_predict.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main()
