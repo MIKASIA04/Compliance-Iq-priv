@@ -931,13 +931,30 @@ def resolve_alert(
     alert = db.query(Alert).filter(Alert.id == alert_id).first()
     if not alert:
         raise HTTPException(status_code=404, detail="Alert not found.")
-    if alert.status == "resolved":
-        raise HTTPException(status_code=400, detail="Alert is already resolved.")
+    # Compare-and-set the lifecycle state in the database so two officers
+    # cannot both resolve the same alert from stale ORM snapshots.
+    resolved_at = datetime.utcnow()
+    changed = (
+        db.query(Alert)
+        .filter(Alert.id == alert_id, Alert.status.in_(["open", "escalated"]))
+        .update(
+            {
+                Alert.status: "resolved",
+                Alert.resolved_by: current_user.id,
+                Alert.resolved_at: resolved_at,
+                Alert.resolution_notes: body.notes,
+            },
+            synchronize_session=False,
+        )
+    )
+    if changed != 1:
+        current_status = db.query(Alert.status).filter(Alert.id == alert_id).scalar()
+        if current_status is None:
+            raise HTTPException(status_code=404, detail="Alert not found.")
+        if current_status == "resolved":
+            raise HTTPException(status_code=400, detail="Alert is already resolved.")
+        raise HTTPException(status_code=409, detail="Alert state changed. Refresh before retrying.")
 
-    alert.status = "resolved"
-    alert.resolved_by = current_user.id
-    alert.resolved_at = datetime.utcnow()
-    alert.resolution_notes = body.notes
     write_audit_log(
         db,
         action="alert_resolved",
@@ -969,9 +986,19 @@ def escalate_alert(
     if not alert:
         raise HTTPException(status_code=404, detail="Alert not found.")
 
-    if alert.status != "open":
-        raise HTTPException(status_code=400, detail="Only open alerts can be escalated.")
-    alert.status = "escalated"
+    # Compare-and-set prevents duplicate or conflicting escalations when
+    # multiple officers act on the same alert concurrently.
+    changed = (
+        db.query(Alert)
+        .filter(Alert.id == alert_id, Alert.status == "open")
+        .update({Alert.status: "escalated"}, synchronize_session=False)
+    )
+    if changed != 1:
+        current_status = db.query(Alert.status).filter(Alert.id == alert_id).scalar()
+        if current_status is None:
+            raise HTTPException(status_code=404, detail="Alert not found.")
+        raise HTTPException(status_code=409, detail="Only open alerts can be escalated. Refresh the alert state.")
+
     write_audit_log(db, "alert_escalated", f"Alert {alert_id} escalated", user_id=current_user.id)
     try:
         db.commit()
