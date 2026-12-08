@@ -11,9 +11,6 @@ on:
       - "Backend/tests/test_chatbot_direct_run_safety.py"
       - "Backend/ml/chatbot.py"
       - "Backend/ml/test_graphrag_supersession.py"
-      - "Backend/ml/chatbot.py"
-      - "Backend/tests/test_graphrag_citation_provenance.py"
-      - "Backend/tests/test_chatbot_direct_run_safety.py"
       - "Backend/requirements-test.txt"
       - ".github/workflows/api-request-validation.yml"
   push:
@@ -21,6 +18,11 @@ on:
     paths:
       - "Backend/app/main.py"
       - "Backend/tests/test_request_validation.py"
+      - "Backend/tests/test_auth_sessions.py"
+      - "Backend/tests/test_chatbot_api_isolation.py"
+      - "Backend/tests/test_graphrag_citation_provenance.py"
+      - "Backend/tests/test_chatbot_direct_run_safety.py"
+      - "Backend/ml/chatbot.py"
       - "Backend/ml/test_graphrag_supersession.py"
       - "Backend/requirements-test.txt"
       - ".github/workflows/api-request-validation.yml"
