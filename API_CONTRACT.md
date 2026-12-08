@@ -280,15 +280,21 @@ Response:
       "current_regulation_name": "<resolved name or empty>",
       "current_year": "<resolved year or empty>",
       "status": "<resolved status or empty>",
-      "retrieval_mode": "<flat_rag or graph_rag>"
+      "retrieval_mode": "<flat_rag, graph_rag, or graph_rag_fallback>"
     }
   ],
-  "retrieval_mode": "<flat_rag or graph_rag>",
+  "retrieval_mode": "<flat_rag, graph_rag, or graph_rag_fallback>",
   "found_in_regulations": true
 }
 ```
 
-The response above is illustrative; source names, citation metadata, and retrieval mode depend on the retrieved records and runtime configuration. Flat RAG uses the initially retrieved ChromaDB excerpts. The graph-enabled path attempts Neo4j regulation-version resolution and then retrieves text for the resolved regulation from ChromaDB. If Neo4j is unavailable or a current-version lookup fails, the implementation can fall back to the original retrieved text; therefore, a `graph_rag` label alone must not be treated as evidence that a graph traversal succeeded. The knowledge base and graph must be validated separately before making GraphRAG performance claims.
+The response above is illustrative; source names and citation metadata depend on retrieved records and runtime configuration.
+
+- `flat_rag`: the initially retrieved ChromaDB excerpts are used directly.
+- `graph_rag`: Neo4j returned a regulation-version lookup result, and the chatbot attempted to retrieve the resolved regulation's text from ChromaDB. This label alone does not establish that the graph or indexed corpus is legally correct.
+- `graph_rag_fallback`: graph version resolution was unavailable or failed. The original retrieved passage may be returned as context, but the citation marks current status as `unknown` and does not claim that the passage is current.
+
+If a resolved regulation's text is absent from ChromaDB, the original passage may be retained with an explicit warning that it is not verified as current. A successful offline test with mocked Neo4j/ChromaDB does not establish live GraphRAG integration or legal correctness.
 
 ---
 
