@@ -1,5 +1,6 @@
 """Authentication and alert-lifecycle tests using disposable SQLite only."""
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 
@@ -160,7 +161,7 @@ class TestAuthenticationAndAlertLifecycle(unittest.TestCase):
 
     def test_resolve_commit_failure_rolls_back_alert_and_audit(self):
         self.add_alert()
-        with unittest.mock.patch.object(self.db, "commit", side_effect=RuntimeError("database write failed")):
+        with patch.object(self.db, "commit", side_effect=RuntimeError("database write failed")):
             with self.assertRaises(HTTPException) as caught:
                 main.resolve_alert(
                     "alert-1",
