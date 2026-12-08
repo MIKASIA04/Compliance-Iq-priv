@@ -5,7 +5,7 @@ Status: offline audit only. No live retrieval evaluation was run in this work.
 
 ## What is available
 
-- A 57-question retrieval evaluation set and an evaluator were prepared in prior work. Their existence does not mean they have been executed against the live stack.
+- The generator defines 63 questions: 57 in-scope items (20 KYC, 15 PMLA, 16 DPDP and 6 fraud) plus 6 out-of-corpus abstention checks. The question-only generation path and structural contract tests do not read the regulatory corpus. No question has been executed against the live retrieval stack.
 - Backend/data/eval/make_questions.py contains temporal KYC anchors plus PMLA/DPDP direct anchors. Its lexical phrase report is diagnostic; it cannot certify legal or semantic correctness.
 - Backend/ml/citation_validation.py provides claim-level citation-presence, mapping and lexical-overlap screening. It explicitly disclaims semantic entailment, source authority and legal correctness.
 - The legacy Backend/ml/evaluate_citations.py contains only 18 questions and uses rbi_kyc_2023 for its first six KYC expectations. That identifier must be reconciled with the current source corpus before any result is interpreted.
@@ -22,7 +22,7 @@ Status: offline audit only. No live retrieval evaluation was run in this work.
 
 | Work item | Status | What the status means |
 |---|---|---|
-| 57-question question set | Prepared, not live-run | No answers or scores are claimed |
+| 63-question set (57 in-scope + 6 out-of-corpus) | Structurally tested, not live-run | No answers or scores are claimed |
 | 53 golden anchors | Human legal/semantic review outstanding | Automated phrase matching is triage only |
 | Claim-level citation screening | Offline utility available | Lexical and citation mapping signals only |
 | Legacy 18-question evaluator | Guarded, not executed | Old KYC expected IDs need reconciliation |
@@ -42,3 +42,9 @@ Status: offline audit only. No live retrieval evaluation was run in this work.
 ## Scope exclusions
 
 This record does not authorize or perform Neo4j access, ChromaDB access or mutation, corpus rebuilds, IFCB-10K changes, external-dataset changes, frozen-model/SHAP changes, or legal source re-extraction. No benchmark metric is added to the manuscript from this offline work.
+
+## Offline question-set contract
+
+- `python data/eval/make_questions.py --questions-only --output /tmp/complianceiq-questions.json` generates the question JSON and exits before opening `data/chunks.json`.
+- `python -m pytest -q data/eval/test_question_set.py` verifies the 63-question total, category counts, unique IDs, source/anchor fields, disabled fraud items pending corpus indexing, and six enabled out-of-corpus abstention checks.
+- This structural validation does not establish that legal anchors are accurate, current, or semantically sufficient. It does not invoke retrieval services.
