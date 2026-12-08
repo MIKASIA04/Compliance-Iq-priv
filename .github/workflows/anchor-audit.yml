@@ -1,0 +1,46 @@
+name: Automated regulatory anchor audit
+
+on:
+  pull_request:
+    paths:
+      - "Backend/data/eval/make_questions.py"
+      - "Backend/tools/audit_anchors.py"
+      - "Backend/data/chunks.json"
+      - ".github/workflows/anchor-audit.yml"
+  push:
+    branches:
+      - automated-anchor-audit-dec2026
+    paths:
+      - "Backend/data/eval/make_questions.py"
+      - "Backend/tools/audit_anchors.py"
+      - "Backend/data/chunks.json"
+      - ".github/workflows/anchor-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  anchor-audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate questions and run schema-aware source checks
+        run: |
+          python data/eval/make_questions.py
+      - name: Run automated anchor audit
+        run: |
+          python tools/audit_anchors.py
+      - name: Upload machine-readable audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: complianceiq-anchor-audit
+          path: |
+            Backend/results/anchor_audit.csv
+            Backend/results/anchor_audit.json
+          if-no-files-found: error
