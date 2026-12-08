@@ -276,19 +276,19 @@ Response:
       "source": "rbi_kyc_master_direction.pdf",
       "section": "Relevant section",
       "original_regulation_id": "rbi_kyc_master_direction",
-      "current_regulation_id": "rbi_kyc_master_direction",
-      "current_regulation_name": "RBI KYC Master Direction",
-      "current_year": 2023,
-      "status": "current",
-      "retrieval_mode": "graph_rag"
+      "current_regulation_id": "<resolved ID or empty when unavailable>",
+      "current_regulation_name": "<resolved name or empty>",
+      "current_year": "<resolved year or empty>",
+      "status": "<resolved status or empty>",
+      "retrieval_mode": "<flat_rag or graph_rag>"
     }
   ],
-  "retrieval_mode": "graph_rag",
+  "retrieval_mode": "<flat_rag or graph_rag>",
   "found_in_regulations": true
 }
 ```
 
-The chatbot uses the RAG pipeline to retrieve relevant regulation excerpts from the ChromaDB knowledge base and generate a grounded answer.
+The response above is illustrative; source names, citation metadata, and retrieval mode depend on the retrieved records and runtime configuration. Flat RAG uses the initially retrieved ChromaDB excerpts. The graph-enabled path attempts Neo4j regulation-version resolution and then retrieves text for the resolved regulation from ChromaDB. If Neo4j is unavailable or a current-version lookup fails, the implementation can fall back to the original retrieved text; therefore, a `graph_rag` label alone must not be treated as evidence that a graph traversal succeeded. The knowledge base and graph must be validated separately before making GraphRAG performance claims.
 
 ---
 
