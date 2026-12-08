@@ -97,6 +97,11 @@ class TestAuthenticationSessions(unittest.TestCase):
             user = db.query(User).filter_by(id="auth-test-user").one()
             self.assertIsNotNone(user.locked_until)
             self.assertEqual(user.failed_login_count, 0)
+            lockout_events = db.query(AuditLog).filter_by(
+                action="login_locked", user_id="auth-test-user"
+            ).all()
+            self.assertEqual(len(lockout_events), 1)
+            self.assertIn("15 minutes", lockout_events[0].detail)
 
     @patch("app.main.verify_password", return_value=True)
     def test_locked_account_cannot_login_even_with_correct_password(self, _verify):
