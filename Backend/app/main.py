@@ -61,11 +61,29 @@ logger = logging.getLogger(__name__)
 
 
 def validate_demo_user_configuration() -> None:
-    """Prevent opt-in demo credentials from ever provisioning in production."""
+    """Validate opt-in demo credentials and prohibit them in production."""
     is_production = os.getenv("ENVIRONMENT", "development").lower() == "production"
     demo_enabled = os.getenv("CREATE_DEMO_USERS", "false").lower() == "true"
     if is_production and demo_enabled:
         raise RuntimeError("CREATE_DEMO_USERS must be disabled in production.")
+    if not demo_enabled:
+        return
+
+    passwords = [
+        os.getenv("DEMO_ADMIN_PASSWORD", ""),
+        os.getenv("DEMO_OFFICER_PASSWORD", ""),
+        os.getenv("DEMO_ANALYST_PASSWORD", ""),
+    ]
+    if any(len(password) < 12 for password in passwords):
+        raise RuntimeError(
+            "All three DEMO_*_PASSWORD values must contain at least 12 characters."
+        )
+    if any(len(password.encode("utf-8")) > 72 for password in passwords):
+        raise RuntimeError(
+            "Demo passwords must not exceed bcrypt's 72-byte UTF-8 limit."
+        )
+    if len(set(passwords)) != len(passwords):
+        raise RuntimeError("Each demo role must use a different password.")
 
 
 def safe_json(obj):
