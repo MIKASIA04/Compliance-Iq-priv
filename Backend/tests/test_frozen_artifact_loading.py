@@ -38,6 +38,19 @@ class TestFrozenArtifactLoading(unittest.TestCase):
         self.assertIsNone(pipeline._model)
         self.assertIsNone(pipeline._explainer)
 
+    @patch("ml.pipeline.pickle.load")
+    @patch("ml.pipeline.open")
+    @patch("ml.pipeline.os.path.isfile", return_value=True)
+    def test_failed_explainer_load_does_not_leave_partial_model_state(
+        self, is_file, mocked_open, mocked_pickle_load
+    ):
+        mocked_pickle_load.side_effect = [object(), RuntimeError("corrupt explainer")]
+        with self.assertRaisesRegex(RuntimeError, "corrupt explainer"):
+            pipeline._load_models()
+        self.assertIsNone(pipeline._model)
+        self.assertIsNone(pipeline._explainer)
+        self.assertEqual(mocked_open.call_count, 2)
+
     @patch("ml.pipeline.open")
     @patch("ml.pipeline.os.path.isfile", return_value=False)
     def test_missing_artifact_error_never_suggests_retraining(self, is_file, mocked_open):
