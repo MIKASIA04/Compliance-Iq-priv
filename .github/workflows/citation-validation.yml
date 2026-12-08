@@ -1,0 +1,33 @@
+name: Citation validation offline tests
+
+on:
+  pull_request:
+    paths:
+      - "Backend/ml/citation_validation.py"
+      - "Backend/ml/test_citation_validation.py"
+      - ".github/workflows/citation-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "Backend/ml/citation_validation.py"
+      - "Backend/ml/test_citation_validation.py"
+      - ".github/workflows/citation-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  citation-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test runner
+        run: python -m pip install pytest==8.3.5
+      - name: Run isolated citation-screening tests
+        env:
+          PYTHONPATH: Backend
+        run: python -m pytest Backend/ml/test_citation_validation.py -q
