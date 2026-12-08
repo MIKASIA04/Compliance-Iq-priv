@@ -246,3 +246,35 @@ Official RBI Annual Report: https://www.rbi.org.in/Scripts/AnnualReportPublicati
 - The previous wording about numbered “annex items” is superseded by this correction. Use circular identifiers, exact titles, source URL, and a verified annex locator once the actual annex file is retained in the repository.
 
 No production registry, extraction mappings, PDFs, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was changed.
+
+
+## Addendum — exact 27 November 2026 KYC amendment identifiers (8 December 2026)
+
+RBI's November 2026 circular index provides exact identifiers for the six KYC amendments issued on 27 November 2026. This upgrades the earlier amendment-index inventory from titles-only to identifier-level evidence.
+
+| Institution / direction amended | RBI circular number | Department reference | Date |
+|---|---|---|---|
+| Payments Banks – KYC Amendment Directions, 2026 | RBI/2026-2027/316 | DoR.AML.REC.No.266/14-01-001/2026-27 | 27 Nov 2026 |
+| Urban Co-operative Banks – KYC Second Amendment Directions, 2026 | RBI/2026-2027/315 | DoR.AML.REC.No.268/14-01-001/2026-27 | 27 Nov 2026 |
+| Regional Rural Banks – KYC Second Amendment Directions, 2026 | RBI/2026-2027/314 | DoR.AML.REC.No.265/14-01-001/2026-27 | 27 Nov 2026 |
+| Local Area Banks – KYC Second Amendment Directions, 2026 | RBI/2026-2027/313 | DoR.AML.REC.No.264/14-01-001/2026-27 | 27 Nov 2026 |
+| Small Finance Banks – KYC Second Amendment Directions, 2026 | RBI/2026-2027/312 | DoR.AML.REC.No.267/14-01-001/2026-27 | 27 Nov 2026 |
+| Commercial Banks – KYC Second Amendment Directions, 2026 | RBI/2026-2027/311 | DoR.AML.REC.No.263/14-01-001/2026-27 | 27 Nov 2026 |
+
+Primary RBI sources:
+- November 2026 circular index: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx/Scripts/BS_CircularIndexDisplay.aspx
+- Amendment Directions index: https://www.rbi.org.in/Scripts/Fs_AmendmentDirections.aspx
+- Consolidated SFB KYC page confirms its version updated as at 27 November 2026: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13109
+- Consolidated LAB KYC page confirms its version updated as at 27 November 2026: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13064
+
+**Important limitation:** the circular index establishes title, number, department reference and issue date. It does not, by itself, establish the exact paragraphs amended or whether each change is immediately effective. Those details must be extracted from each individual amendment instrument before registry metadata or legal-answer content is updated. Do not infer paragraph-level effects from the amendment title or file size.
+
+### Current CI and PR check
+
+At commit `0157432def5ec28253248f22b139d4dd432c1714`, GitHub Actions workflow **ComplianceIQ temporal and citation tests** completed successfully. PR #1 remains open, draft and unmerged. This verifies the configured offline test workflow for that commit only; it does not validate RBI source correctness, live Neo4j/ChromaDB integration, or production deployment.
+
+### Next concrete action
+
+Retrieve the six amendment texts above and build a paragraph-level change matrix (old paragraph, new wording, effective date, scope, source citation). The 2025 amendments should be inventoried separately, including ARC and AIFI. Once that matrix is checked against each consolidated direction's “Previous Versions”, update only source-backed metadata and regression tests.
+
+No production registry, extraction allow-list, PDFs, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified in this addendum.
