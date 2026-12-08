@@ -23,6 +23,11 @@ class FakeCollection:
                 "documents": [["2025 commercial bank KYC source passage"]],
                 "metadatas": [[{"source": "RBI KYC 2025", "section": "3", "regulation_id": regulation_id}]],
             }
+        if regulation_id in {"dpdp_2023", "dpdp_rules_2025"}:
+            return {
+                "documents": [["DPDP source passage; commencement must be checked"]],
+                "metadatas": [[{"source": "DPDP Act", "section": "1", "regulation_id": regulation_id}]],
+            }
         return {"documents": [[]], "metadatas": [[]]}
 
 
