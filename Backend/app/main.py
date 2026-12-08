@@ -307,7 +307,7 @@ class TransactionCheckRequest(BaseModel):
     transaction_type: str = Field(default="transfer", pattern="^(transfer|payment|withdrawal|deposit)$")
     hour_of_day: int = Field(default=12, ge=0, le=23)
     tx_count_7d: int = Field(default=1, ge=0, le=100_000)
-    kyc_verified: bool = True
+    kyc_verified: bool
 
     @field_validator("sender_account", "receiver_account")
     @classmethod
