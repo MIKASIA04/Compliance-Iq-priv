@@ -114,3 +114,30 @@ The PR #33–#37 changes were merged after their relevant CI checks passed. The 
 - No Neo4j, ChromaDB, IFCB-10K, external dataset source files, frozen model/SHAP artifacts, or persistent research assets were accessed or changed during PR #33–#37.
 - The independent banking dataset remains synthetic; the external-only benchmark does not demonstrate frozen IFCB model transfer or real-bank generalization.
 - Similarity and AI-text reports still require the institution's licensed service.
+
+
+## Repository maintenance update — after PR #44 (8 December 2026)
+
+This section supersedes any earlier repository-maintenance paragraph in this document that described PR #33 as open or listed PR #37 as the latest completed change.
+
+The following additional changes are merged into `main`:
+
+- PR #38: refreshed this reviewer-status record through PR #37.
+- PR #39: repaired root `.gitignore` conflict markers and consolidated generated-file, secret, local database/vector-store, Node, log and editor exclusions.
+- PR #40: constrained ML-service risk-level responses and added fail-closed validation tests.
+- PR #41: aligned backend CI path filters so the ML response schema and related safety tests trigger the expected workflows on pull requests and main pushes.
+- PR #42: tightened production CORS origin validation, including hostname and port validation.
+- PR #43: records audit events for login attempts using unknown account identifiers without persisting the submitted identifier.
+- PR #44: enforces cross-field consistency in ML-service responses; inconsistent HIGH/MEDIUM or rule-violation responses that are not flagged fail closed.
+
+PRs #39–#44 are merged. The repository's recent PR history reports these changes as merged; this status note does not claim production deployment or runtime validation against a deployed environment.
+
+### Current safe-work boundary
+
+- The above changes are code/configuration and isolated-test hardening. They do not establish live GraphRAG retrieval quality, legal correctness of regulatory anchors, or real-bank generalization.
+- The 53 golden anchors still require human legal/semantic review.
+- The 57-question live retrieval evaluation remains unrun; no Neo4j/ChromaDB/Groq evaluation is claimed.
+- Entity-specific regulatory metadata remains a specification/source-audit task, not a complete runtime registry implementation.
+- The independent banking dataset remains synthetic. External-only benchmark results are not frozen IFCB model transfer.
+- IFCB-10K, Neo4j, ChromaDB contents, external dataset source files, frozen model/SHAP artifacts, and persistent research outputs remain outside the authorized work scope.
+- Final human proofreading, full bibliography metadata validation, publisher-template verification, and institution-run similarity/AI-text reports remain outstanding.
