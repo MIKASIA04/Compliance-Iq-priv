@@ -1,1 +1,54 @@
-PLACEHOLDER
+{
+  "archive_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+  "rows": 100057,
+  "train_rows": 80045,
+  "test_rows": 20012,
+  "train_start": "2024-01-03 12:45:28",
+  "train_end": "2024-10-17 21:13:52",
+  "test_start": "2024-10-17 21:13:52",
+  "test_end": "2024-12-31 23:59:59",
+  "numeric_features": [
+    {
+      "feature": "amount",
+      "train_mean": 49191.199502,
+      "test_mean": 50638.318212,
+      "psi_train_quantile_bins": 0.001117,
+      "ks_statistic": 0.010966,
+      "ks_pvalue": 0.042249
+    },
+    {
+      "feature": "hour_of_day",
+      "train_mean": 13.758161,
+      "test_mean": 13.760544,
+      "psi_train_quantile_bins": 0.001433,
+      "ks_statistic": 0.007438,
+      "ks_pvalue": 0.336851
+    },
+    {
+      "feature": "tx_count_7d_prior",
+      "train_mean": 0.491986,
+      "test_mean": 0.463372,
+      "psi_train_quantile_bins": 0.0005,
+      "ks_statistic": 0.010155,
+      "ks_pvalue": 0.073129
+    }
+  ],
+  "categorical_features": [
+    {
+      "feature": "transaction_type",
+      "categories": 3,
+      "psi": 0.000444
+    },
+    {
+      "feature": "channel",
+      "categories": 7,
+      "psi": 0.001041
+    },
+    {
+      "feature": "status",
+      "categories": 3,
+      "psi": 0.000058
+    }
+  ],
+  "scope": "External dataset chronological train/test drift only; not IFCB-versus-external and not frozen-model transfer."
+}
