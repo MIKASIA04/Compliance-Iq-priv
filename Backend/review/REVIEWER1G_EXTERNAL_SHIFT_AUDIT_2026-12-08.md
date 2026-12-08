@@ -50,9 +50,7 @@ This supports a qualitative statement about a covariate-generation mismatch and 
 
 ## 4. What is not calculated and why
 
-A numeric feature-distribution comparison (e.g. PSI, KS statistic, Wasserstein distance) and a true IFCB-versus-external feature-shift plot are not included. The user explicitly instructed that IFCB-10K must not be touched. The current external prediction export does not contain raw feature values, and the original external ZIP is not currently present in the working container. The IFCB training feature distribution was not opened or recomputed. Do not manufacture a PSI or label external score histograms as feature-shift evidence.
-
-A permissible next step, if the author later authorises it, is a read-only comparison using a previously exported IFCB feature-summary file (not the source dataset), or a pre-existing model-training audit report. Until then, keep the qualitative limitation and do not claim a quantified shift analysis.
+A numeric chronological train-versus-test comparison was subsequently completed within the external dataset after recovering the original ZIP from the Library. The archive hash matched the audited hash and ZIP integrity passed. Using training-derived decile bins, numeric-feature PSI was: amount 0.001117; hour_of_day 0.001433; prior sender tx_count_7d 0.000500. Two-sample KS statistics were 0.010966 (p=0.042249), 0.007438 (p=0.336851), and 0.010155 (p=0.073129), respectively. Categorical PSI was transaction_type 0.000444, channel 0.001041 and status 0.000058. The small amount KS p-value should be interpreted with its very small effect statistic and the large sample size. These metrics describe temporal train/test drift within the external synthetic source only. They are not an IFCB-10K-versus-external comparison. The external raw feature matrix is now available, but IFCB-10K remains explicitly excluded; no cross-dataset PSI, KS or Wasserstein calculation is permitted under that boundary.
 
 ## 5. Manuscript reconciliation
 
@@ -66,7 +64,21 @@ The stale row matches a different `reproduced_external_test_predictions.csv` exp
 
 - External-only metrics and scenario recall: independently recomputed from the verified prediction CSV and matched to the JSON.
 - Stale manuscript values: identified and corrected in a separate review copy.
-- Qualitative feature-generation shift: documented.
-- Numeric feature-distribution distance / true feature-shift plot: not computed because IFCB-10K was explicitly excluded and the external archive/raw feature matrix was unavailable in this working session.
+- Qualitative feature-generation mismatch: documented.
+- External chronological train/test feature and categorical drift: calculated; CSVs, JSON and three distribution plots generated.
+- IFCB-10K-versus-external feature distance: intentionally not calculated because IFCB-10K is excluded.
 - Frozen IFCB transfer: remains a separate sensitivity experiment with unresolved KYC semantics and timezone limitations; not established by the external-only benchmark.
 - No IFCB-10K, model/SHAP, Neo4j, ChromaDB or Groq files/services were modified or accessed by this audit.
+
+
+## 7. External chronological drift measurements
+
+| Feature | Train mean | Test mean | PSI (train decile bins) | KS statistic | KS p-value |
+|---|---:|---:|---:|---:|---:|
+| Amount (INR) | 49,191.20 | 50,638.32 | 0.001117 | 0.010966 | 0.042249 |
+| Hour of day | 13.7582 | 13.7605 | 0.001433 | 0.007438 | 0.336851 |
+| Prior sender transactions in 7 days | 0.4920 | 0.4634 | 0.000500 | 0.010155 | 0.073129 |
+
+Categorical PSI: transaction_type 0.000444; channel 0.001041; transaction status 0.000058. The split is chronological: training 80,045 rows; test 20,012 rows. The sender count is computed from strictly earlier events only; same-timestamp and future events are excluded.
+
+Artifacts generated separately: `external_chronological_feature_shift.csv`, `external_chronological_categorical_shift.csv`, `external_chronological_shift_summary.json`, and PNG distributions for amount, hour and prior seven-day count. These plots show external-source train/test drift, not cross-dataset transfer.
