@@ -13,7 +13,10 @@ on:
     branches: [main]
     paths:
       - "Backend/ml_service/**"
+      - "Backend/ml/chatbot.py"
+      - "Backend/ml/citation_validation.py"
       - "Backend/tests/test_ml_service.py"
+      - "Backend/tests/test_chatbot_citation_screening.py"
       - ".github/workflows/ml-service-safety.yml"
 
 jobs:
