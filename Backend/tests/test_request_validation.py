@@ -71,6 +71,12 @@ class TestTransactionCheckRequest(unittest.TestCase):
             "kyc_verified": True,
         }
 
+    def test_requires_explicit_kyc_status(self):
+        payload = self.valid_payload()
+        payload.pop("kyc_verified")
+        with self.assertRaises(ValidationError):
+            TransactionCheckRequest(**payload)
+
     def test_accepts_valid_transaction(self):
         request = TransactionCheckRequest(**self.valid_payload())
         self.assertEqual(request.hour_of_day, 12)
