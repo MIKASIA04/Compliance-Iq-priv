@@ -344,32 +344,47 @@ def root():
 
 @app.get("/ml/health", tags=["health"])
 def ml_health():
-    """
-    Checks whether the ML pipeline is available and the model can be loaded.
-    """
-    try:
-        sample_transaction = {
-            "sender_account": "TEST001",
-            "receiver_account": "TEST002",
-            "amount": 1000,
-            "hour_of_day": 12,
-            "tx_count_7d": 1,
-            "kyc_verified": True,
-        }
-
-        return {
-        "status": "healthy",
-        "pipeline": "ML Service Connected"
+    """Run a non-persistent inference probe and validate the complete response."""
+    sample_transaction = {
+        "sender_account": "TEST001",
+        "receiver_account": "TEST002",
+        "amount": 1000,
+        "hour_of_day": 12,
+        "tx_count_7d": 1,
+        "kyc_verified": True,
     }
-
-        
-
-    except Exception as e:
-        return {
-            "status": "unhealthy",
-            "pipeline": "failed",
-            "error": str(e),
+    try:
+        result = analyze_transaction(sample_transaction)
+        required = {
+            "risk_level", "ml_probability", "flagged",
+            "rule_violations", "shap_explanation", "summary",
         }
+        if not isinstance(result, dict) or not required.issubset(result):
+            raise RuntimeError("ML pipeline returned an incomplete response.")
+        probability = result["ml_probability"]
+        if (
+            result["risk_level"] not in {"HIGH", "MEDIUM", "LOW"}
+            or isinstance(probability, bool)
+            or not isinstance(probability, (int, float))
+            or not 0 <= probability <= 1
+            or not isinstance(result["flagged"], bool)
+            or not isinstance(result["rule_violations"], list)
+            or not all(isinstance(item, dict) for item in result["rule_violations"])
+            or not isinstance(result["shap_explanation"], list)
+            or not all(isinstance(item, dict) for item in result["shap_explanation"])
+            or not isinstance(result["summary"], str)
+        ):
+            raise RuntimeError("ML pipeline returned an invalid response.")
+        expected_flagged = (
+            result["risk_level"] in {"HIGH", "MEDIUM"}
+            or bool(result["rule_violations"])
+        )
+        if result["flagged"] != expected_flagged:
+            raise RuntimeError("ML pipeline returned an inconsistent flagged value.")
+        return {"status": "healthy", "pipeline": "local inference available", "model_response": "valid"}
+    except Exception as exc:
+        logger.exception("ML health check failed")
+        raise HTTPException(status_code=503, detail="ML pipeline is unavailable.") from exc
 
 
 # â”€â”€ LOGIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -471,7 +486,7 @@ def get_my_profile(current_user: User = Depends(get_current_user)):
 
 # â”€â”€ CHECK A TRANSACTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 @app.post("/transactions/check", tags=["transactions"])
-async def check_transaction(
+def check_transaction(
     request: TransactionCheckRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -496,8 +511,15 @@ async def check_transaction(
     )
 
     db.add(tx)
-    db.commit()
-    db.refresh(tx)
+    try:
+        db.flush()
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Transaction could not be persisted before scoring")
+        raise HTTPException(
+            status_code=503,
+            detail="Transaction could not be accepted because the database is unavailable.",
+        ) from exc
 
     # â”€â”€ PREPARE DATA FOR ML PIPELINE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     tx_data = {
@@ -508,7 +530,41 @@ async def check_transaction(
     }
 
     # â”€â”€ RUN ML + RULE ENGINE PIPELINE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    result = analyze_transaction(tx_data)
+    try:
+        result = analyze_transaction(tx_data)
+        required_fields = {
+            "risk_level", "ml_probability", "flagged",
+            "rule_violations", "shap_explanation", "summary",
+        }
+        if not isinstance(result, dict) or not required_fields.issubset(result):
+            raise RuntimeError("ML pipeline returned an incomplete response.")
+        probability = result["ml_probability"]
+        if (
+            result["risk_level"] not in {"HIGH", "MEDIUM", "LOW"}
+            or isinstance(probability, bool)
+            or not isinstance(probability, (int, float))
+            or not 0 <= probability <= 1
+            or not isinstance(result["flagged"], bool)
+            or not isinstance(result["rule_violations"], list)
+            or not all(isinstance(item, dict) for item in result["rule_violations"])
+            or not isinstance(result["shap_explanation"], list)
+            or not all(isinstance(item, dict) for item in result["shap_explanation"])
+            or not isinstance(result["summary"], str)
+        ):
+            raise RuntimeError("ML pipeline returned an invalid response.")
+        expected_flagged = (
+            result["risk_level"] in {"HIGH", "MEDIUM"}
+            or bool(result["rule_violations"])
+        )
+        if result["flagged"] != expected_flagged:
+            raise RuntimeError("ML pipeline returned an inconsistent flagged value.")
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Transaction inference failed; transaction was rolled back")
+        raise HTTPException(
+            status_code=503,
+            detail="Transaction could not be scored because the risk engine is unavailable.",
+        ) from exc
 
         # â”€â”€ EXTRACT RESULTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     is_flagged = result.get("flagged", False)
@@ -553,10 +609,17 @@ async def check_transaction(
         db.add(alert)
 
     # â”€â”€ SAVE CHANGES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    db.commit()
-
-    if alert:
-        db.refresh(alert)
+    try:
+        db.commit()
+        if alert:
+            db.refresh(alert)
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Transaction result could not be committed")
+        raise HTTPException(
+            status_code=503,
+            detail="Transaction result could not be saved. Please retry safely.",
+        ) from exc
     logger.info(
     "Transaction %s completed | Flagged=%s",
     tx.id,
