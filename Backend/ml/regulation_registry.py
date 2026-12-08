@@ -63,6 +63,11 @@ def status_as_of(reg_id, as_of, institution=None):
     reg = REGISTRY_BY_ID[reg_id]
     if reg.phased:
         return StatusResult("unknown", reason="Phased commencement is not modelled at provision level.")
+    if not _scope_applies(reg_id, institution):
+        return StatusResult(
+            "unknown",
+            reason="Institution type is required to determine whether this regulation applies.",
+        )
     if reg.effective_from and as_of < reg.effective_from:
         return StatusResult("not_yet_effective", since=reg.effective_from)
     successors = _successors(reg_id)
@@ -84,9 +89,7 @@ def status_as_of(reg_id, as_of, institution=None):
     if active:
         latest = max(active, key=lambda x:x.effective_from)
         return StatusResult("superseded", latest.id, latest.effective_from)
-    if reg.repealed_on and as_of >= reg.repealed_on and (
-        institution is None or institution_applies(reg_id, institution)
-    ):
+    if reg.repealed_on and as_of >= reg.repealed_on and _scope_applies(reg_id, institution):
         return StatusResult("repealed", since=reg.repealed_on)
     return StatusResult("current", since=reg.effective_from)
 
