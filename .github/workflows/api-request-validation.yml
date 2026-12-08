@@ -12,6 +12,8 @@ on:
       - "Backend/ml/chatbot.py"
       - "Backend/ml/regulation_registry.py"
       - "Backend/ml/test_regulation_registry.py"
+      - "Backend/ml/evaluate_citations.py"
+      - "Backend/ml/test_evaluate_citations_safety.py"
       - "Backend/ml/test_graphrag_supersession.py"
       - "Backend/requirements-test.txt"
       - ".github/workflows/api-request-validation.yml"
@@ -25,6 +27,10 @@ on:
       - "Backend/tests/test_graphrag_citation_provenance.py"
       - "Backend/tests/test_chatbot_direct_run_safety.py"
       - "Backend/ml/chatbot.py"
+      - "Backend/ml/regulation_registry.py"
+      - "Backend/ml/test_regulation_registry.py"
+      - "Backend/ml/evaluate_citations.py"
+      - "Backend/ml/test_evaluate_citations_safety.py"
       - "Backend/ml/test_graphrag_supersession.py"
       - "Backend/requirements-test.txt"
       - ".github/workflows/api-request-validation.yml"
@@ -57,4 +63,4 @@ jobs:
           PYTHONPATH: .
         run: |
           python -m unittest tests.test_request_validation tests.test_auth_sessions tests.test_chatbot_api_isolation tests.test_graphrag_citation_provenance tests.test_chatbot_direct_run_safety -v
-          python -m pytest -q ml/test_graphrag_supersession.py ml/test_regulation_registry.py
+          python -m pytest -q ml/test_graphrag_supersession.py ml/test_regulation_registry.py ml/test_evaluate_citations_safety.py
