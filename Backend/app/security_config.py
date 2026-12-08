@@ -1,4 +1,5 @@
 """Fail-closed runtime security configuration for ComplianceIQ."""
+import ipaddress
 from urllib.parse import urlsplit
 
 
@@ -46,16 +47,60 @@ def get_cors_origins(env) -> list[str]:
     configured = env.get("CORS_ORIGINS")
     if production and not configured:
         raise RuntimeError("Set CORS_ORIGINS to exact deployed frontend origins in production.")
+    raw_origins = configured.split(",") if configured else DEFAULT_CORS_ORIGINS
+    if configured and any(not origin.strip() for origin in raw_origins):
+        raise RuntimeError("CORS_ORIGINS must not contain empty entries.")
     origins = [
         origin.strip().rstrip("/")
-        for origin in (configured.split(",") if configured else DEFAULT_CORS_ORIGINS)
+        for origin in raw_origins
         if origin.strip()
     ]
     if not origins:
         raise RuntimeError("At least one CORS origin must be configured.")
     if production:
         for origin in origins:
-            parsed = urlsplit(origin)
-            if origin == "*" or parsed.scheme != "https" or not parsed.netloc or parsed.path or parsed.query or parsed.fragment or parsed.username or parsed.password:
-                raise RuntimeError("Production CORS_ORIGINS must contain exact HTTPS origins without paths or wildcards.")
+            try:
+                parsed = urlsplit(origin)
+                # Accessing .port validates that any supplied port is numeric
+                # and within the legal TCP port range.
+                port = parsed.port
+            except ValueError as exc:
+                raise RuntimeError(
+                    "Production CORS_ORIGINS must contain valid exact HTTPS origins."
+                ) from exc
+
+            hostname = parsed.hostname or ""
+            valid_host = False
+            if hostname and "*" not in hostname and not any(
+                character.isspace() for character in hostname
+            ):
+                try:
+                    ipaddress.ip_address(hostname)
+                    valid_host = True
+                except ValueError:
+                    labels = hostname.rstrip(".").split(".")
+                    valid_host = bool(labels) and all(
+                        1 <= len(label) <= 63
+                        and label[0].isalnum()
+                        and label[-1].isalnum()
+                        and all(character.isalnum() or character == "-" for character in label)
+                        for label in labels
+                    )
+
+            if (
+                parsed.scheme != "https"
+                or not parsed.netloc
+                or not valid_host
+                or parsed.path
+                or parsed.query
+                or parsed.fragment
+                or parsed.username
+                or parsed.password
+                or (port is not None and not 1 <= port <= 65535)
+            ):
+                raise RuntimeError(
+                    "Production CORS_ORIGINS must contain exact HTTPS origins "
+                    "with valid hosts and ports, without paths, credentials, "
+                    "queries, fragments, or wildcards."
+                )
     return origins
