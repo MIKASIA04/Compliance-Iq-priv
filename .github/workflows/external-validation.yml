@@ -25,5 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run isolated external rule-evaluation tests
+      - name: Install pinned external experiment dependencies
+        run: python -m pip install -r external_validation/requirements-experiments.txt
+      - name: Run isolated external validation tests
         run: python -m unittest external_validation.test_evaluate_rules -v
