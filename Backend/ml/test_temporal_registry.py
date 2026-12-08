@@ -153,3 +153,35 @@ def test_retrieved_2025_kcy_chunk_is_withheld_for_unknown_institution():
     assert applicable_version(
         "rbi_kyc_2025", date(2025, 12, 1), "unknown_entity"
     ) is None
+
+
+def test_kyc_2025_has_entity_specific_successors_for_major_rbi_classes():
+    expected = {
+        "commercial_bank": "rbi_kyc_2025",
+        "sfb": "rbi_kyc_sfb_2025",
+        "payments_bank": "rbi_kyc_payments_2025",
+        "lab": "rbi_kyc_lab_2025",
+        "aifi": "rbi_kyc_aifi_2025",
+        "nbfc": "rbi_kyc_nbfc_2025",
+    }
+    for institution, regulation_id in expected.items():
+        assert applicable_version(
+            "rbi_kyc_2016", date(2025, 11, 28), institution
+        ) == regulation_id
+
+
+def test_kyc_2025_successors_do_not_cross_apply_between_entity_classes():
+    assert not institution_applies("rbi_kyc_sfb_2025", "commercial_bank")
+    assert not institution_applies("rbi_kyc_payments_2025", "sfb")
+    assert not institution_applies("rbi_kyc_lab_2025", "payments_bank")
+    assert not institution_applies("rbi_kyc_aifi_2025", "nbfc")
+    assert not institution_applies("rbi_kyc_nbfc_2025", "aifi")
+
+
+def test_kyc_successor_without_institution_remains_ambiguous():
+    for regulation_id in (
+        "rbi_kyc_sfb_2025", "rbi_kyc_payments_2025",
+        "rbi_kyc_lab_2025", "rbi_kyc_aifi_2025", "rbi_kyc_nbfc_2025",
+    ):
+        assert applicable_version(regulation_id, date(2025, 12, 1)) is None
+        assert status_as_of(regulation_id, date(2025, 12, 1)).status == "unknown"
