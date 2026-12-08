@@ -2,7 +2,24 @@
 import unittest
 from unittest.mock import patch
 
-from external_validation.evaluate_rules import calculate, prior_sender_counts
+from external_validation.evaluate_rules import audited_archive_hash, calculate, prior_sender_counts
+
+
+class TestAuditHashCompatibility(unittest.TestCase):
+    def test_reads_hash_from_enriched_dataset_audit(self):
+        self.assertEqual(
+            audited_archive_hash({"dataset": {"archive_sha256": "abc"}}),
+            "abc",
+        )
+
+    def test_reads_hash_from_raw_acquisition_audit(self):
+        self.assertEqual(
+            audited_archive_hash({"archive_sha256": "def"}),
+            "def",
+        )
+
+    def test_missing_hash_returns_none(self):
+        self.assertIsNone(audited_archive_hash({"files": []}))
 
 
 class TestPriorSenderCounts(unittest.TestCase):
