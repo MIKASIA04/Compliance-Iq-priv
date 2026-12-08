@@ -188,36 +188,6 @@ export async function loginUser({ email, password }) {
 
     return response.data;
   } catch (error) {
-    // Local-only demo credentials are supplied through Vite environment
-    // variables; never ship reusable demo passwords in the source bundle.
-    const demoUsers = [
-      {
-        email: import.meta.env.VITE_DEMO_ADMIN_EMAIL,
-        password: import.meta.env.VITE_DEMO_ADMIN_PASSWORD,
-        role: "admin",
-      },
-      {
-        email: import.meta.env.VITE_DEMO_OFFICER_EMAIL,
-        password: import.meta.env.VITE_DEMO_OFFICER_PASSWORD,
-        role: "officer",
-      },
-      {
-        email: import.meta.env.VITE_DEMO_ANALYST_EMAIL,
-        password: import.meta.env.VITE_DEMO_ANALYST_PASSWORD,
-        role: "analyst",
-      },
-    ].filter((user) => user.email && user.password);
-    const demoUser = demoUsers.find((user) => user.email === email);
-
-    if (DEMO_MODE_ENABLED && !error.response && demoUser && demoUser.password === password) {
-      return {
-        access_token: "demo-token",
-        token_type: "bearer",
-        email,
-        role: demoUser.role,
-      };
-    }
-
     throw error;
   }
 }
