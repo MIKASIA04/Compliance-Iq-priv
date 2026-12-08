@@ -1,0 +1,15 @@
+# Lightweight dependencies for isolated backend request-validation tests.
+# Deliberately excludes ML runtimes, model artifacts, ChromaDB, and Neo4j.
+fastapi==0.115.12
+httpx==0.28.1
+numpy==2.2.6
+pandas==2.2.3
+passlib==1.7.4
+bcrypt==4.0.1
+pydantic==2.11.5
+python-dateutil==2.9.0.post0
+python-dotenv==1.1.0
+python-jose[cryptography]==3.5.0
+python-multipart==0.0.20
+requests==2.34.2
+SQLAlchemy==2.0.41
