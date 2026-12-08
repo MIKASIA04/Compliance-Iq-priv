@@ -1,66 +1,49 @@
-# ============================================================
-# FILE: ml_service/model_loader.py
-# ============================================================
-# Loads the REAL trained model + SHAP explainer and wraps them
-# so the ml_service microservice returns real predictions
-# instead of placeholder fake numbers.
-# ============================================================
+"""Lazy, fail-closed adapter for the shared ComplianceIQ inference pipeline.
 
-import os
-import pickle
+The service must not unpickle model artifacts during module import. The shared
+pipeline owns artifact loading and reports missing/corrupt artifacts at inference
+time, allowing the API to start and its health endpoint to report unavailable.
+"""
 
-
-def load_model():
-    path = "ml/model.pkl"
-    if not os.path.exists(path):
-        raise FileNotFoundError(f"Model not found at {path}")
-    with open(path, "rb") as f:
-        return pickle.load(f)
-
-
-def load_explainer():
-    path = "ml/shap_explainer.pkl"
-    if not os.path.exists(path):
-        raise FileNotFoundError(f"Explainer not found at {path}")
-    with open(path, "rb") as f:
-        return pickle.load(f)
-
-
-try:
-    _model = load_model()
-    _explainer = load_explainer()
-    print("  Real ML model and SHAP explainer loaded.")
-except FileNotFoundError as e:
-    print(f"  WARNING: {e}")
-    _model = _explainer = None
+from __future__ import annotations
 
 
 class FraudDetectionModel:
-    """
-    Wraps the real trained pipeline (rule engine + XGBoost + SHAP)
-    so ml_service/main.py can call it exactly as before, but now
-    it returns real predictions instead of fake placeholder ones.
-    """
+    """Adapt ML-service requests to the canonical transaction pipeline."""
 
     def predict(self, transaction) -> dict:
-        from ml.pipeline import analyze_transaction
-
-        # transaction may be a dict OR a Pydantic model (PredictionRequest) —
-        # normalize to a plain dict either way
         if hasattr(transaction, "model_dump"):
             transaction = transaction.model_dump()
         elif hasattr(transaction, "dict"):
             transaction = transaction.dict()
 
-        tx_data = {
-            "amount": transaction.get("amount", 0),
-            "hour_of_day": transaction.get("hour_of_day", 12),
-            "tx_count_7d": transaction.get("tx_count_7d", 1),
-            "kyc_verified": transaction.get("kyc_verified", True),
+        if not isinstance(transaction, dict):
+            raise TypeError("Transaction input must be a mapping.")
+
+        required = {
+            "sender_account", "receiver_account", "amount",
+            "transaction_type", "hour_of_day", "tx_count_7d",
+            "kyc_verified",
         }
-        result = analyze_transaction(tx_data)
-        return result
+        missing = sorted(required.difference(transaction))
+        if missing:
+            raise ValueError("Missing required transaction fields.")
+
+        # Import lazily: missing ML dependencies/artifacts should make inference
+        # unavailable, not prevent unrelated service modules from importing.
+        from ml.pipeline import analyze_transaction
+
+        tx_data = {
+            "sender_account": transaction["sender_account"],
+            "receiver_account": transaction["receiver_account"],
+            "amount": transaction["amount"],
+            "transaction_type": transaction["transaction_type"],
+            "hour_of_day": transaction["hour_of_day"],
+            "tx_count_7d": transaction["tx_count_7d"],
+            "kyc_verified": transaction["kyc_verified"],
+        }
+        return analyze_transaction(tx_data)
 
 
-# predict.py imports this exact name — an instance ready to call .predict() on
+# Keep the existing import contract used by ml_service.predict.
 model = FraudDetectionModel()

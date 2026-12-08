@@ -1,22 +1,31 @@
-from typing import Dict, List
+from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class PredictionRequest(BaseModel):
-    sender_account: str
-    receiver_account: str
-    amount: float
-    transaction_type: str
-    hour_of_day: int
-    tx_count_7d: int
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    sender_account: str = Field(min_length=1, max_length=128)
+    receiver_account: str = Field(min_length=1, max_length=128)
+    amount: float = Field(gt=0, le=1_000_000_000_000, allow_inf_nan=False)
+    transaction_type: str = Field(pattern="^(transfer|payment|withdrawal|deposit)$")
+    hour_of_day: int = Field(ge=0, le=23)
+    tx_count_7d: int = Field(ge=0, le=100_000)
     kyc_verified: bool
+
+    @field_validator("sender_account", "receiver_account")
+    @classmethod
+    def reject_blank_account(cls, value: str) -> str:
+        if not value:
+            raise ValueError("Account identifier cannot be blank.")
+        return value
 
 
 class PredictionResponse(BaseModel):
     risk_level: str
-    ml_probability: float
-    rule_violations: List[Dict]
-    shap_explanation: List[Dict]
-    summary: str
+    ml_probability: float = Field(ge=0, le=1, allow_inf_nan=False)
+    rule_violations: list[dict[str, Any]]
+    shap_explanation: list[dict[str, Any]]
+    summary: str = Field(min_length=1)
     flagged: bool
