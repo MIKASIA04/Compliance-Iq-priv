@@ -133,6 +133,9 @@ def provision_effective_on(document_id, institution_type, *, bank_adoption_date=
             if bank_adoption_date is None:
                 return default
             adopted = _date(bank_adoption_date)
+            publication = _date(record["publication_date"])
+            if adopted < publication:
+                raise ValueError("bank adoption date cannot precede publication of the amendment")
             if adopted > default:
                 raise ValueError("bank adoption date cannot be later than default commencement")
             return adopted
