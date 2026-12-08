@@ -1030,19 +1030,34 @@ def dashboard_summary(
     today = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
     week_ago = datetime.utcnow() - timedelta(days=7)
 
-    return {
-        "alerts_today": db.query(Alert).filter(Alert.created_at >= today).count(),
-        "high_risk_open": db.query(Alert).filter(
-            Alert.risk_level == "high",
-            Alert.status == "open",
-        ).count(),
-        "resolved_week": db.query(Alert).filter(
-            Alert.status == "resolved",
-            Alert.resolved_at >= week_ago,
-        ).count(),
-        "total_open": db.query(Alert).filter(Alert.status == "open").count(),
-        "system_status": "operational",
-    }
+    try:
+        # Keep the existing response field for frontend compatibility, but
+        # report degraded status when the actual inference path is unavailable.
+        ml_status = "operational"
+        try:
+            ml_health()
+        except HTTPException:
+            ml_status = "degraded"
+
+        return {
+            "alerts_today": db.query(Alert).filter(Alert.created_at >= today).count(),
+            "high_risk_open": db.query(Alert).filter(
+                Alert.risk_level == "high",
+                Alert.status == "open",
+            ).count(),
+            "resolved_week": db.query(Alert).filter(
+                Alert.status == "resolved",
+                Alert.resolved_at >= week_ago,
+            ).count(),
+            "total_open": db.query(Alert).filter(Alert.status == "open").count(),
+            "system_status": ml_status,
+        }
+    except Exception as exc:
+        logger.exception("Dashboard summary could not be assembled")
+        raise HTTPException(
+            status_code=503,
+            detail="Dashboard summary is temporarily unavailable.",
+        ) from exc
 
 
 # â”€â”€ CREATE USER (admin only) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -1076,8 +1091,16 @@ def create_user(
         f"User {body.email} created with role {body.role}",
         user_id=current_user.id,
     )
-    db.commit()
-    db.refresh(new_user)
+    try:
+        db.commit()
+        db.refresh(new_user)
+    except Exception as exc:
+        db.rollback()
+        logger.exception("User creation and audit log could not be committed")
+        raise HTTPException(
+            status_code=503,
+            detail="User account could not be created. Please retry safely.",
+        ) from exc
 
     return {
         "message": "User created.",
@@ -1125,10 +1148,24 @@ def deactivate_user(
 
     if not user.is_active:
         raise HTTPException(status_code=400, detail="User is already deactivated.")
+    user_email = user.email
     user.is_active = False
-    write_audit_log(db, "user_deactivated", f"User {user.email} deactivated", user_id=current_user.id)
-    db.commit()
-    return {"message": f"User {user.email} deactivated."}
+    write_audit_log(
+        db,
+        "user_deactivated",
+        f"User {user_email} deactivated",
+        user_id=current_user.id,
+    )
+    try:
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        logger.exception("User deactivation and audit log could not be committed")
+        raise HTTPException(
+            status_code=503,
+            detail="User account could not be deactivated. Please retry safely.",
+        ) from exc
+    return {"message": f"User {user_email} deactivated."}
 
 
 # â”€â”€ AUDIT LOGS (admin only) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
