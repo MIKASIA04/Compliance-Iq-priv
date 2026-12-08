@@ -54,6 +54,15 @@ RELATIONSHIPS = [
 def main():
     from neo4j import GraphDatabase
 
+    # Curated static graph writes require explicit operator approval.
+    if os.getenv("ALLOW_NEO4J_GRAPH_WRITE", "").lower() != "true":
+        raise RuntimeError(
+            "Neo4j graph writes are disabled by default. Set "
+            "ALLOW_NEO4J_GRAPH_WRITE=true only after reviewing the "
+            "REGULATIONS and RELATIONSHIPS against official sources and "
+            "backing up the target database."
+        )
+
     if not all([NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD]):
         print("ERROR: NEO4J_URI, NEO4J_USERNAME, or NEO4J_PASSWORD missing from .env")
         return
@@ -64,16 +73,15 @@ def main():
     print("Connected successfully.")
 
     with driver.session() as session:
-        print("Clearing existing graph...")
-        session.run("MATCH (n) DETACH DELETE n")
-
-        print("Creating regulation nodes...")
+        # Preserve unrelated and existing graph data; never wipe the database.
+        print("Upserting curated regulation nodes...")
         for reg_id, name, year, status in REGULATIONS:
             session.run(
                 """
-                CREATE (r:Regulation {
-                    id: $id, name: $name, year: $year, status: $status
-                })
+                MERGE (r:Regulation {id: $id})
+                SET r.name = $name,
+                    r.year = $year,
+                    r.status = $status
                 """,
                 id=reg_id, name=name, year=year, status=status,
             )
@@ -85,7 +93,7 @@ def main():
             session.run(
                 f"""
                 MATCH (a:Regulation {{id: $from_id}}), (b:Regulation {{id: $to_id}})
-                CREATE (a)-[:{rel_type}]->(b)
+                MERGE (a)-[:{rel_type}]->(b)
                 """,
                 from_id=from_id, to_id=to_id,
             )
