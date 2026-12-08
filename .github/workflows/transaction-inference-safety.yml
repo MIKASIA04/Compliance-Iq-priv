@@ -5,6 +5,7 @@ on:
     paths:
       - "Backend/app/main.py"
       - "Backend/tests/test_api_transactions.py"
+      - "Backend/tests/test_api_access_control.py"
       - "Backend/requirements-test.txt"
       - ".github/workflows/transaction-inference-safety.yml"
   push:
@@ -34,4 +35,6 @@ jobs:
       - name: Run transaction rollback tests
         env:
           PYTHONPATH: .
-        run: python -m unittest tests.test_api_transactions -v
+        run: |
+          python -m unittest tests.test_api_transactions -v
+          python -m unittest tests.test_api_access_control -v
