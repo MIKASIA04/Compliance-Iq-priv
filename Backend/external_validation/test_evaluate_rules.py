@@ -164,4 +164,4 @@ class TestExternalKycRuleExclusion(unittest.TestCase):
         self.assertEqual(checked.call_count, 2)
         for call in checked.call_args_list:
             self.assertIs(call.args[0]["kyc_verified"], True)
-            self.assertNotIn("R004", [finding.rule_id for finding in call.return_value])
+            self.assertNotIn("R004", [finding.rule_id for finding in real_check_rules(call.args[0])])
