@@ -4,6 +4,7 @@ These tests call route functions with a disposable in-memory SQLite database.
 They do not start the application lifespan, contact Neo4j, or load ML artifacts.
 The inference function is mocked so the approved frozen artifacts are untouched.
 """
+import os
 import unittest
 from unittest.mock import patch
 
@@ -74,6 +75,21 @@ class TestApiSafety(unittest.TestCase):
             "shap_explanation": [{"feature_name": "amount", "contribution": 0.8}],
             "summary": "High risk transaction.",
         }
+
+    def test_demo_user_provisioning_is_rejected_in_production(self):
+        with patch.dict(os.environ, {
+            "ENVIRONMENT": "production",
+            "CREATE_DEMO_USERS": "true",
+        }, clear=False):
+            with self.assertRaisesRegex(RuntimeError, "must be disabled in production"):
+                main.validate_demo_user_configuration()
+
+    def test_demo_user_provisioning_remains_opt_in_outside_production(self):
+        with patch.dict(os.environ, {
+            "ENVIRONMENT": "development",
+            "CREATE_DEMO_USERS": "true",
+        }, clear=False):
+            main.validate_demo_user_configuration()
 
     def test_clean_transaction_is_saved_without_alert(self):
         with patch.object(main, "analyze_transaction", return_value=self.clean_result()):
