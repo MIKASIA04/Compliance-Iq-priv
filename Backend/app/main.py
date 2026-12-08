@@ -186,6 +186,11 @@ def get_current_user(
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         user_id = payload.get("sub")
+        if not isinstance(user_id, str) or not user_id.strip():
+            raise HTTPException(
+                status_code=401,
+                detail="Token is invalid or has expired. Please log in again.",
+            )
     except JWTError:
         raise HTTPException(
             status_code=401,
