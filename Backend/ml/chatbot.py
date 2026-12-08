@@ -343,6 +343,19 @@ Answer in 2-4 sentences with inline source citations.
         )
 
 
+def _citation_screening(answer, evidence_by_citation=None):
+    """Attach a report-only lexical citation screen to a generated answer."""
+    from ml.citation_validation import validate_answer_support
+
+    evidence_by_citation = evidence_by_citation or {}
+    evidence_text = "\n\n".join(evidence_by_citation.values())
+    return validate_answer_support(
+        answer,
+        evidence_text,
+        evidence_by_citation=evidence_by_citation,
+    )
+
+
 # ============================================================
 # MAIN QUESTION ANSWER FUNCTION
 # ============================================================
@@ -382,6 +395,9 @@ def answer_question(question, use_graph=True):
                 "graph_rag" if use_graph else "flat_rag"
             ),
             "found_in_regulations": False,
+            "citation_screening": _citation_screening(
+                "The regulation knowledge base isn't built yet."
+            ),
         }
 
     # --------------------------------------------------------
@@ -409,6 +425,9 @@ def answer_question(question, use_graph=True):
                 "graph_rag" if use_graph else "flat_rag"
             ),
             "found_in_regulations": False,
+            "citation_screening": _citation_screening(
+                "No relevant regulation content was found for this question."
+            ),
         }
 
     # --------------------------------------------------------
@@ -418,6 +437,7 @@ def answer_question(question, use_graph=True):
     if not use_graph:
 
         context_parts = []
+        evidence_by_citation = {}
         sources = []
         citations = []
 
@@ -438,9 +458,11 @@ def answer_question(question, use_graph=True):
                 ""
             )
 
+            citation_label = f"{source} — {section}".strip(" —")
             context_parts.append(
-                f"[{source} — {section}]\n{doc}"
+                f"[{citation_label}]\n{doc}"
             )
+            evidence_by_citation[citation_label] = doc
 
             if source not in sources:
                 sources.append(source)
@@ -472,6 +494,9 @@ def answer_question(question, use_graph=True):
             "citations": citations,
             "retrieval_mode": "flat_rag",
             "found_in_regulations": True,
+            "citation_screening": _citation_screening(
+                answer, evidence_by_citation
+            ),
         }
 
     # --------------------------------------------------------
@@ -479,6 +504,7 @@ def answer_question(question, use_graph=True):
     # --------------------------------------------------------
 
     graph_context_parts = []
+    evidence_by_citation = {}
     sources = []
     citations = []
 
@@ -550,13 +576,15 @@ def answer_question(question, use_graph=True):
                         ""
                     )
 
+                    citation_label = f"{current_source} — {current_section}".strip(" —")
                     graph_context_parts.append(
                         "[CURRENT REGULATION: "
                         f"{current_details['name'] if current_details else current_regulation_id}"
                         "]\n"
-                        f"[{current_source} — {current_section}]\n"
+                        f"[{citation_label}]\n"
                         f"{current_doc}"
                     )
+                    evidence_by_citation[citation_label] = current_doc
 
                 processed_regulations.add(
                     current_regulation_id
@@ -564,12 +592,14 @@ def answer_question(question, use_graph=True):
 
         else:
 
+            citation_label = f"{source} — {section}".strip(" —")
             graph_context_parts.append(
                 "[CURRENT REGULATION TEXT NOT FOUND IN "
                 "VECTOR STORE]\n"
-                f"[Original source: {source} — {section}]\n"
+                f"[{citation_label}]\n"
                 f"{original_doc}"
             )
+            evidence_by_citation[citation_label] = original_doc
 
         # ----------------------------------------------------
         # Citation metadata
@@ -627,6 +657,9 @@ def answer_question(question, use_graph=True):
         "citations": citations,
         "retrieval_mode": "graph_rag",
         "found_in_regulations": True,
+        "citation_screening": _citation_screening(
+            answer, evidence_by_citation
+        ),
     }
 
 
