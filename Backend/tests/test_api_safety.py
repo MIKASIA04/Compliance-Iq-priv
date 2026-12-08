@@ -211,5 +211,18 @@ class TestApiSafety(unittest.TestCase):
         self.assertEqual(caught.exception.status_code, 403)
 
 
+    def test_dashboard_reports_degraded_when_ml_inference_is_unavailable(self):
+        with patch.object(main, "analyze_transaction", side_effect=RuntimeError("artifact unavailable")):
+            response = main.dashboard_summary(self.user, self.db)
+        self.assertEqual(response["system_status"], "degraded")
+        self.assertIn("alerts_today", response)
+        self.assertIn("total_open", response)
+
+    def test_dashboard_reports_operational_when_ml_inference_is_healthy(self):
+        with patch.object(main, "analyze_transaction", return_value=self.clean_result()):
+            response = main.dashboard_summary(self.user, self.db)
+        self.assertEqual(response["system_status"], "operational")
+
+
 if __name__ == "__main__":
     unittest.main()
