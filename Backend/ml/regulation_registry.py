@@ -54,24 +54,24 @@ INSTRUMENTS = {
 }
 
 _KYC = (
-    ("rbi_kyc_commercial_banks_2025", "commercial_bank", "Commercial Banks", "13141", "RBI/DOR/2025-26/169", "2026-11-27"),
-    ("rbi_kyc_sfb_2025", "small_finance_bank", "Small Finance Banks", "13109", "RBI/DOR/2025-26/200", "2026-11-27"),
-    ("rbi_kyc_payments_banks_2025", "payments_bank", "Payments Banks", "13090", "RBI/DOR/2025-26/218", "2026-11-27"),
-    ("rbi_kyc_lab_2025", "local_area_bank", "Local Area Banks", "13064", "RBI/DOR/2025-26/243", "2026-11-27"),
-    ("rbi_kyc_rrb_2025", "regional_rural_bank", "Regional Rural Banks", "13040", "RBI/DOR/2025-26/266", "2026-11-27"),
-    ("rbi_kyc_aifi_2025", "all_india_financial_institution", "All India Financial Institutions", "12969", "RBI/DOR/2025-26/335", "2025-12-29"),
-    ("rbi_kyc_ucb_2025", "urban_cooperative_bank", "Urban Co-operative Banks", "13014", "RBI/DOR/2025-26/291", "2026-11-27"),
-    ("rbi_kyc_rcb_2025", "rural_cooperative_bank", "Rural Co-operative Banks", "12988", "RBI/DOR/2025-26/316", "2026-09-18"),
-    ("rbi_kyc_nbfc_2025", "non_bank_financial_company", "Non-Banking Financial Companies", "12943", "RBI/DOR/2025-26/361", "2025-12-29"),
+    ("rbi_kyc_commercial_banks_2025", "commercial_bank", "Commercial Banks", "13141", "RBI/DOR/2025-26/169", "2026-11-27", "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141"),
+    ("rbi_kyc_sfb_2025", "small_finance_bank", "Small Finance Banks", "13109", "RBI/DOR/2025-26/200", "2026-11-27", "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13109"),
+    ("rbi_kyc_payments_banks_2025", "payments_bank", "Payments Banks", "13090", "RBI/DOR/2025-26/218", "2026-11-27", "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13090"),
+    ("rbi_kyc_lab_2025", "local_area_bank", "Local Area Banks", "13064", "RBI/DOR/2025-26/243", "2026-11-27", "https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13064"),
+    ("rbi_kyc_rrb_2025", "regional_rural_bank", "Regional Rural Banks", "13040", "RBI/DOR/2025-26/266", "2026-11-27", "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13040"),
+    ("rbi_kyc_aifi_2025", "all_india_financial_institution", "All India Financial Institutions", "12969", "RBI/DOR/2025-26/335", "2025-12-29", "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12969"),
+    ("rbi_kyc_ucb_2025", "urban_cooperative_bank", "Urban Co-operative Banks", "13014", "RBI/DOR/2025-26/291", "2026-11-27", "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014"),
+    ("rbi_kyc_rcb_2025", "rural_cooperative_bank", "Rural Co-operative Banks", "12988", "RBI/DOR/2025-26/316", "2026-09-18", "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12988"),
+    ("rbi_kyc_nbfc_2025", "non_bank_financial_company", "Non-Banking Financial Companies", "12943", "RBI/DOR/2025-26/361", "2025-12-29", "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12943"),
 )
-for doc_id, entity, label, source_id, reference_number, updated_as_of in _KYC:
+for doc_id, entity, label, source_id, reference_number, updated_as_of, source_url in _KYC:
     INSTRUMENTS[doc_id] = {
         "document_id": doc_id, "family": "kyc",
         "official_title": f"RBI Know Your Customer Directions 2025 — {label}",
         "instrument_type": "master_direction", "entity_scope": (entity,), "excluded_entities": (),
         "publication_date": "2025-11-28", "effective_from": None,
         "updated_as_of": updated_as_of, "provision_effectivity": (),
-        "source_url": f"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id={source_id}",
+        "source_url": source_url,
         "reference_number": reference_number, "source_file_sha256": None, "retrieved_at": None,
         "provenance_status": "source_audited; commencement_not_inferred_from_update_date",
     }
