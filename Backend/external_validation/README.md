@@ -1,109 +1,82 @@
 # Independent external validation — dataset and protocol
 
-## Selected independent dataset
+## Dataset
 
 - **Title:** Multi-Dimensional Banking Dataset for Fraud Research
-- **Contributor:** Anuj Panda
-- **Repository:** Mendeley Data
-- **Version:** 1
+- **Contributor:** Anuj Panda; Mendeley Data, version 1
 - **DOI:** [10.17632/wsc4tkgk26.1](https://doi.org/10.17632/wsc4tkgk26.1)
-- **Dataset landing page:** https://data.mendeley.com/datasets/wsc4tkgk26/1
+- **Landing page:** https://data.mendeley.com/datasets/wsc4tkgk26/1
 - **Published:** 27 November 2026
-- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0)
-- **Data type:** Fully synthetic; India-centred banking ecosystem, not records from real Indian banks.
-- **Published population counts, fraud counts, typology counts and exact file inventory:** not yet independently verified from the versioned dataset metadata and downloaded archive. Do not quote any counts or schema until the source metadata and files are acquired and audited.
-- **Related entity tables and exact feature definitions:** pending verification from the dataset's data dictionary and files.
+- **Licence:** CC BY 4.0 (publisher-reported)
+- **Provenance:** synthetic India-centred banking ecosystem, not operational bank records or independently adjudicated fraud labels.
 
-Do not describe the data as real bank transactions or claim operational representativeness. A previous working note mentioned population and label counts, but these are deliberately excluded from the protocol until checked against the primary source.
+The supplied V1 archive passed ZIP integrity checks. The audit recorded 100,057 transactions, 3,557 fraud labels, INR currency, unique transaction IDs, and the related entity tables. The archive SHA-256 is recorded in `results/data_audit.json`; the source ZIP is intentionally not committed.
 
-## Data isolation and preservation rules
+## Strict isolation rules
 
-1. Keep the downloaded source files under `Backend/external_validation/data/raw/` (or another explicitly configured external-data directory).
-2. Keep derived external-only tables and reports under `Backend/external_validation/data/processed/` and `Backend/external_validation/results/`.
-3. Never read, overwrite, regenerate, rename, or use `Backend/dataset/transactions.csv`. That path belongs to the protected internal IFCB-10K workstream.
-4. Never retrain, overwrite, or replace `Backend/ml/model.pkl` or `Backend/ml/shap_explainer.pkl`.
-5. Do not rebuild, migrate, or alter Neo4j or ChromaDB for this evaluation.
-6. Record source version, file names, byte sizes, SHA-256 hashes, row counts, label counts, date ranges, and missingness before preprocessing.
-7. Do not commit source data unless its licence, size, and repository policy have been checked. A citation and acquisition manifest are sufficient initially.
+1. Keep external source data and derived outputs under `Backend/external_validation/`.
+2. Do not read, overwrite, regenerate, rename, or use `Backend/dataset/transactions.csv` for this work.
+3. Do not retrain, overwrite, or replace `Backend/ml/model.pkl` or `Backend/ml/shap_explainer.pkl`.
+4. Do not access or modify Neo4j or ChromaDB.
+5. Do not mix external benchmark results with IFCB-10K results.
 
-## Evaluation objective
+## Important distinction between experiments
 
-Measure how the already-frozen ComplianceIQ transaction screening pipeline transfers to a separate Indian-context synthetic banking dataset. This is **external evaluation only**. Do not fit, fine-tune, recalibrate, or select thresholds using the external test records.
+There are two different questions:
 
-Run the frozen system on the external transaction population and compare, on the same eligible records:
+- **Within-dataset external benchmark:** train an external-only model on the chronological training partition and test it on the later external partition. The four-feature baseline and the 18 prior-only network-feature experiment belong here. These results are reproducible external experiments, but they are not transfer of the frozen IFCB model.
+- **Frozen IFCB-model transfer:** load the existing committed IFCB model without retraining and run inference on the external test records. This remains outstanding. The frozen model expects `amount`, `hour_of_day`, `tx_count_7d`, and Boolean `kyc_verified`. The external source only defines categorical `kyc_level` values and does not define their Boolean semantics. Any Full=1 / Partial-or-Minimal=0 mapping is a proxy and must be explicitly disclosed; it is not an authoritative equivalence. The source timestamp timezone is unspecified, and external `tx_count_7d` is historically derived while the IFCB training generator sampled it independently.
 
-- Deterministic rules only.
-- Frozen XGBoost model only.
-- Combined deployed decision policy (rules OR model threshold).
+Never claim the external-only models demonstrate cross-dataset transfer.
 
-Use the actual deployed threshold documented in the implementation (currently 0.40 for the transaction screening policy); verify this against the exact commit being evaluated before execution. Do not silently substitute 0.50 or tune a threshold on the external labels.
+## Audited feature mapping
 
-Report confusion matrix, precision, recall, F1, false-positive rate, specificity, ROC-AUC and PR-AUC where probability scores are available. Because fraud is a minority class, do not use accuracy as the headline metric. Report the six publisher-defined typologies separately where the source labels permit a reliable mapping. Include confidence intervals (preferably bootstrap intervals) and the number of positive/negative examples for every reported subgroup.
-
-## Feature mapping gate — must pass before model scoring
-
-The existing frozen ComplianceIQ model expects four input features:
-
-| Model feature | Candidate external derivation | Required validation |
+| Feature | External source | Status |
 |---|---|---|
-| `amount` | Transaction amount | Confirm numeric value, currency (INR), units and null handling |
-| `hour_of_day` | Hour extracted from transaction timestamp | Confirm timezone and timestamp semantics |
-| `tx_count_7d` | Count of prior transactions for the relevant account in the preceding seven days | Define account direction (sender/debiting account), strict time ordering, interval boundaries and exclusion of the current/future transaction |
-| `kyc_verified` | KYC status joined from account/customer data | Confirm exact field semantics, join cardinality and missing-value policy |
+| `amount` | `transactions.amount` | Mapped; INR |
+| `hour_of_day` | `transactions.timestamp` | Derivable; source timezone unspecified |
+| `tx_count_7d` | Prior sender-account events | Derivable from strictly earlier events in [t-7 days,t) |
+| `kyc_verified` | Joined customer `kyc_level` | No source-defined Boolean mapping |
 
-Do not score records until the data dictionary and raw columns confirm these mappings. In particular:
-- Never infer KYC status from unrelated customer attributes.
-- Never use future transactions to calculate `tx_count_7d`.
-- Never use the dataset's own model-generated fraud scores, labels, post-event outcomes, or other target-derived fields as model inputs.
-- If an exact feature cannot be derived, report that limitation and stop the full four-feature comparison rather than imputing a convenient value.
+Do not infer KYC semantics from category names. If a proxy mapping is used for an external-only model experiment, report it as a proxy and keep it separate from frozen-model transfer claims.
 
-## Preprocessing and leakage controls
+## Reproduction
 
-- Preserve an immutable copy of the source files.
-- Validate unique transaction identifiers, duplicate rows, missing values, timestamp parsing, account joins and label consistency.
-- Sort chronologically before deriving rolling activity features.
-- For each transaction at time t, derive activity only from records with timestamps strictly earlier than t; use a clearly documented seven-day interval.
-- Keep the publisher's fraud label and typology fields out of all model inputs.
-- Do not use oversampling, SMOTE, class balancing, feature selection or threshold tuning on the external evaluation population.
-- Record excluded rows and reasons. Publish both the original population counts and the scored population counts.
-- Treat linked-account, device and IP relationships as potential additional analysis, not as inputs to the four-feature frozen model unless the model architecture explicitly supports them.
-
-## Acquisition and audit commands
-
-From the repository's `Backend/` directory, run:
+From `Backend/` with the project dependencies installed:
 
 ```bash
-python external_validation/acquire_and_audit.py all
+python -m unittest external_validation.test_evaluate_rules -v
+python -m external_validation.evaluate_rules --archive /path/to/mendeley_dataset_v1.zip
 ```
 
-The utility uses only the Python standard library. The Mendeley Data API documentation specifies OAuth2/OIDC authentication for dataset metadata and archive endpoints. API access requires a registered client; Mendeley currently asks users to contact `data-queries@mendeley.com` with a contact email, name, and brief use case to register one. Do not use legacy Mendeley OAuth clients.
+The rule evaluator uses the final chronological 20% as the test partition, derives sender velocity using only strictly earlier transactions, excludes KYC rule R004 because the source mapping is undefined, and reports subgroup denominators and Wilson intervals. It does not load model/SHAP artifacts or connect to Neo4j/ChromaDB.
 
-After obtaining an access token through the documented OIDC/OAuth2 flow, set `MENDELEY_ACCESS_TOKEN` in the local environment. The utility applies a 2 GiB download limit, checks archive size and publisher-provided SHA-256 when available, and audits CSV headers, row counts and missing values directly from the ZIP without extracting or altering project data. The token is not written to the manifest.
+The external-only model runners (`run_external_benchmark.py` and `run_network_benchmark.py`) are maintained in the separate external benchmark package referenced by the working paper. They use the same Mendeley ZIP and train only on the external chronological training partition. Record the exact runner version, dependency versions, dataset hash, seed, and output files when reproducing them.
 
-If API client registration is not practical, download the versioned ZIP manually from the official [dataset landing page](https://data.mendeley.com/datasets/wsc4tkgk26/1), then audit it with:
+## Existing external-only results (working-paper run)
 
-```bash
-python external_validation/acquire_and_audit.py audit --archive /path/to/downloaded_dataset.zip
-```
+Chronological split: 80,045 training / 20,012 test transactions; test positives: 682.
 
-The audit writes only under `Backend/external_validation/results/`. Do not substitute a different dataset or mirror without documenting and approving the source change.
+| Model / policy | Precision | Recall | F1 | FPR | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Existing rules R001–R006 OR | 0.0694 | 0.4282 | 0.1195 | 0.2024 | — | — |
+| External-only XGBoost, four features, threshold 0.50 | 0.2244 | 0.7390 | 0.3443 | 0.0901 | 0.8915 | 0.6741 |
+| External-only XGBoost + 18 prior-only network features, threshold 0.50 | 0.5098 | 0.7991 | 0.6225 | 0.0271 | 0.9616 | 0.8183 |
+| External-only XGBoost + 18 network features, threshold 0.40 | 0.4079 | 0.8152 | 0.5438 | 0.0417 | 0.9616 | 0.8183 |
 
-Offline unit tests:
+At threshold 0.50, network-model recall by fraud scenario was: account takeover 223/225 (99.1%), high velocity 77/113 (68.1%), shared-device mule 100/100 (100%), smurfing 124/148 (83.8%), merchant fraud 0/51 (0%), and circular transfer 21/45 (46.7%). The zero merchant-fraud recall is a material limitation and must remain visible. The network-enhanced model is XGBoost with engineered temporal network features, not a GNN.
 
-```bash
-python -m unittest external_validation.test_acquire_and_audit -v
-```
+These are saved working-paper results from the separate external benchmark package; the evaluator in this repository is a rules-only test harness and does not regenerate those XGBoost metrics.
 
-## Required outputs
+## Remaining work
 
-1. `source_manifest.json` — source identity, version, licence, file names, hashes, sizes and publisher-reported facts.
-2. `data_audit.json` — actual dimensions, schema, data types, missingness, duplicates, label counts, date range and join integrity.
-3. `feature_mapping.md` — exact source columns, transformations, join logic and limitations.
-4. `external_metrics.json` and `external_metrics.csv` — aggregate and typology-level metrics with denominators.
-5. `confusion_matrices/` and PR/ROC plots.
-6. `reproduction.md` — environment, command, commit SHA, frozen artifact hashes and random seeds for any bootstrap procedure.
-7. A paper-ready results table with explicit caveats about synthetic data and domain transfer.
+1. Reproduce the external-only model and network-feature runs from the exact source package and archive, then preserve logs, hashes, predictions, and figures.
+2. Execute the frozen IFCB model inference-only on the external test partition when the exact committed binary can be loaded safely. Do not overwrite it; document the KYC proxy limitation and feature-distribution shift.
+3. Run full backend tests and deployment smoke tests in the intended environment.
+4. Build and test the frontend; replace or label hard-coded demo dashboard and notification values and fix chatbot citation rendering.
+5. Finish paper placeholders only from verified outputs and author confirmations.
+6. Neo4j/ChromaDB graph and citation evaluation remains intentionally paused until explicitly resumed.
 
-## Current status
+## Preservation statement
 
-The user supplied the version-1 ZIP in the conversation. The archive was inspected directly and its ZIP integrity passed. A SHA-256 manifest and CSV audit are recorded in `results/data_audit.json`; the feature mapping decision is recorded in `feature_mapping.md`. The actual archive is not committed to this repository. Audit findings: 100,057 transactions, 3,557 fraud labels, all INR, unique transaction IDs, no fraud-label/scenario mismatches, and all checked account/customer/merchant/device/IP references resolve. However, the frozen-model feature mapping is **blocked** because the source provides categorical `kyc_level` values (Full/Partial/Minimal) without defining a binary `kyc_verified` mapping. `tx_count_7d` can be derived chronologically but its distribution differs from the original model's randomly generated training feature. Timestamp timezone is also unspecified. Therefore no frozen-model scoring, threshold tuning, or external performance metrics have been produced. The existing internal dataset and frozen artifacts remain out of scope and unchanged.
+IFCB-10K and its saved model/results are not retrained or altered by the external benchmark. Neo4j is not accessed. No production performance, real-bank generalisation, or independently adjudicated-label claim is made.
