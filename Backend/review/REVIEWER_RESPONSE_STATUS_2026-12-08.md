@@ -55,6 +55,21 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 - IFCB-10K and Neo4j were not modified.
 
 
+## Reference metadata spot-check
+
+Publisher and institutional records were checked for selected high-risk bibliography entries:
+- Ref. 16 (de Martim, JURIX 2025): volume 416, pages 282–287, DOI 10.3233/FAIA251598.
+- Ref. 17 (Arner, Barberis and Buckley): Northwestern Journal of International Law & Business, vol. 37, no. 3, pages 371–414; the previous manuscript had 371–413 and was corrected.
+- Ref. 1: Information Systems, vol. 54, pages 209–234.
+- Ref. 2: Future Generation Computer Systems, vol. 159, pages 161–171.
+- Ref. 3: Journal of Money Laundering Control, vol. 23, no. 1, pages 173–186.
+- Ref. 5: IEEE Transactions on Knowledge and Data Engineering, vol. 35, no. 12, pages 12444–12457.
+- Ref. 6: Frontiers of Computer Science, vol. 19, issue 9, article 199609.
+- Ref. 9: Artificial Intelligence Review, vol. 57, article 216.
+- Ref. 15: LegalBench, NeurIPS 2023 Datasets and Benchmarks Track, DOI 10.52202/075280-1915.
+
+This is a spot-check, not a complete audit of all regulatory source versions or every bibliographic field. The corrected reference 17 page range is in the separate revised DOCX/PDF.
+
 ## Additional manuscript audit — 8 December 2026
 
 A revised manuscript copy was prepared separately from the Library source:
