@@ -157,3 +157,37 @@ This specification does not authorise:
 5. Have institution-specific compliance/legal owners approve policy mapping before production deployment.
 
 Until those gaps close, this matrix is a development/test plan, not a production legal ruleset.
+
+
+## Addendum — all six final RBI primary notifications located (8 December 2026)
+
+The official RBI notification/circular search now returns primary RBI pages for all six final instruments. This confirms the instrument identities, dates and default commencement uniformly. It does **not** complete the detailed paragraph-by-paragraph comparison.
+
+| Institution | RBI identifier | Official RBI source |
+|---|---|---|
+| Commercial Banks | RBI/2026-27/311; DoR.AML.REC.No.263/14-01-001/2026-27 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13763&Mode=0 |
+| Small Finance Banks | RBI/2026-27/312; DoR.AML.REC.No.267/14-01-001/2026-27 | https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=13764&Mode=0&fn=2 |
+| Local Area Banks | RBI/2026-27/313; DoR.AML.REC.No.264/14-01-001/2026-27 | https://rbi.org.in/scripts/NotificationUser.aspx?Id=13765&Mode=0 |
+| Regional Rural Banks | RBI/2026-27/314; DoR.AML.REC.No.265/14-01-001/2026-27 | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13766&Mode=0 |
+| Urban Co-operative Banks | RBI/2026-27/315; DoR.AML.REC.No.268/14-01-001/2026-27 | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13767&Mode=0 |
+| Payments Banks | RBI/2026-27/316; DoR.AML.REC.No.266/14-01-001/2026-27 | https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13768&Mode=0 |
+
+RBI's press release lists all six and states the common commencement rule: 1 July 2027 or an earlier date the individual bank decides to implement the SOP. This is not an assumed date from the draft.
+
+### Cross-instrument content confirmed in RBI primary excerpts
+
+- The Commercial Banks, SFB, LAB, RRB, UCB and Payments Banks notification descriptions all state the same policy objective: identify highly suspicious transactions/accounts, including money mule activity, cyber-enabled and other financial fraud, and terrorist-financing-related transactions, while protecting genuine customers; put in place a time-bound SOP including debit holds.
+- Full or substantial operative SOP excerpts are surfaced in RBI primary search results for Commercial Banks, LAB, RRB, UCB and Payments Banks. UCB and RRB excerpts expressly show the higher-level approval requirement, avoidance of mechanical account-level holds, seven-day customer explanation/decision windows, 30-day authority-response period, conditional day-31 release, EDD and complaint redressal requirements.
+- SFB primary page confirms the final instrument identity, common purpose and commencement; its full detailed text still needs a structured extraction and comparison before asserting identical operative wording.
+
+### Remaining comparison gap
+
+Do not mark the six-way legal diff complete yet. Still required:
+
+1. Download each primary RBI notification file (or capture its complete HTML body) and preserve the exact source artifact.
+2. Compute SHA-256 for each downloaded artifact.
+3. Compare each instrument's inserted definitions and SOP paragraphs against the matching consolidated 2025 KYC Direction.
+4. Record paragraph numbering, retention provision, cross-references to the institution-specific Responsible Business Conduct Directions, and any differences in the day-31/inoperative-account provision.
+5. Confirm the bank-specific early adoption process and evidence model with the actual instrument wording.
+
+No application code, registry, production corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was changed by this addendum.
