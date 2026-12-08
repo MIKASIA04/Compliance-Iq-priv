@@ -164,5 +164,43 @@ class TestExternalKycRuleExclusion(unittest.TestCase):
             self.assertNotIn("R004", [finding.rule_id for finding in real_check_rules(call.args[0])])
 
 
+class TestPriorNetworkFeatures(unittest.TestCase):
+    def test_features_use_only_strictly_prior_events_and_exclude_ties(self):
+        import pandas as pd
+        from external_validation.run_reproducible_benchmark import prior_network_features
+
+        frame = pd.DataFrame([
+            {"timestamp": pd.Timestamp("2024-01-01 00:00:00"), "amount": 10.0,
+             "sender_account": "A", "receiver_account": "B", "device_id": "D1", "ip_id": "I1"},
+            {"timestamp": pd.Timestamp("2024-01-01 00:00:00"), "amount": 20.0,
+             "sender_account": "A", "receiver_account": "C", "device_id": "D2", "ip_id": "I2"},
+            {"timestamp": pd.Timestamp("2024-01-02 00:00:00"), "amount": 30.0,
+             "sender_account": "A", "receiver_account": "B", "device_id": "D1", "ip_id": "I1"},
+        ])
+        features = prior_network_features(frame)
+        self.assertEqual(features.loc[0, "sender_count_7d"], 0)
+        self.assertEqual(features.loc[1, "sender_count_7d"], 0)
+        self.assertEqual(features.loc[2, "sender_count_7d"], 2)
+        self.assertEqual(features.loc[2, "sender_amount_sum_7d"], 30.0)
+        self.assertEqual(features.loc[2, "sender_unique_receivers_7d"], 2)
+        self.assertEqual(features.loc[2, "receiver_count_7d"], 2)
+
+    def test_missing_receiver_device_and_ip_are_supported(self):
+        import pandas as pd
+        from external_validation.run_reproducible_benchmark import prior_network_features
+
+        frame = pd.DataFrame([
+            {"timestamp": pd.Timestamp("2024-01-01 00:00:00"), "amount": 10.0,
+             "sender_account": "A", "receiver_account": None, "device_id": None, "ip_id": None},
+            {"timestamp": pd.Timestamp("2024-01-02 00:00:00"), "amount": 20.0,
+             "sender_account": "A", "receiver_account": None, "device_id": None, "ip_id": None},
+        ])
+        features = prior_network_features(frame)
+        self.assertEqual(features.loc[1, "sender_count_7d"], 1)
+        self.assertEqual(features.loc[1, "sender_unique_receivers_7d"], 0)
+        self.assertEqual(features.loc[1, "device_count_30d"], 0)
+        self.assertEqual(features.loc[1, "ip_count_30d"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
