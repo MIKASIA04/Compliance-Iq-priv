@@ -124,3 +124,15 @@ Rerun note (8 December 2026): the four-feature result matched the previously che
 The 18 features summarize sender, receiver, device, IP, and sender-receiver-pair activity over prior 7- or 30-day windows. Device/IP account-cardinality features count both sender and receiver accounts involved in each historical event; their corresponding unique-sender features count senders only. KYC is excluded because the dataset does not define a valid Boolean mapping. The models are external-only XGBoost models; they are not GNNs and do not test transfer of the frozen IFCB model.
 
 Limitations remain: synthetic labels/data, one chronological holdout, unspecified timestamp timezone, failed/reversed transactions included in observed activity histories, no threshold tuning, and no repeated-seed uncertainty estimates. These results do not establish real-bank performance or production readiness.
+
+## Frozen IFCB-model KYC sensitivity workflow
+
+The frozen-model runner reads the original model artifact only and verifies the external archive SHA-256 before evaluation. Mendeley Data's dataset ZIP metadata endpoint requires OAuth2 authentication. The CI workflow reads a repository Actions secret named `MENDELEY_ACCESS_TOKEN` as a bearer token; the credential is not stored in source control or emitted in the result file.
+
+If the secret is not configured, the run stops with an explicit message. For local/offline execution, supply the audited archive directly:
+
+```bash
+python -m external_validation.run_frozen_model_sensitivity --model ml/model.pkl --dataset-zip /path/to/audited-dataset.zip --output external_validation/results/frozen_model_kyc_sensitivity.json
+```
+
+The supplied archive must match SHA-256 `6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b`. Both reported slices remain sensitivity analyses: Full-KYC-only and the explicitly exploratory all-row proxy.
