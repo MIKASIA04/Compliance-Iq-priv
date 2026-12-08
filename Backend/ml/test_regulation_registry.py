@@ -140,3 +140,26 @@ def test_kyc_records_keep_entity_specific_official_source_urls():
         "rbi_kyc_nbfc_2025": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12943",
     }
     assert {key: INSTRUMENTS[key]["source_url"] for key in expected} == expected
+
+
+def test_validator_rejects_succession_scope_outside_predecessor(monkeypatch):
+    import ml.regulation_registry as registry
+
+    original = registry.SUCCESSION_RELATIONSHIPS
+    monkeypatch.setattr(registry, "SUCCESSION_RELATIONSHIPS", original + ({
+        "successor_document_id": "rbi_fraud_commercial_banks_2026",
+        "predecessor_document_id": "rbi_fraud_2024",
+        "relationship_type": "SUPERSEDES",
+        "entity_scope": ("small_finance_bank",),
+        "effective_from": "2026-07-31",
+    },))
+    assert "succession relationship exceeds predecessor/successor scope" in registry.validate_registry()
+
+
+def test_validator_rejects_non_https_source(monkeypatch):
+    import ml.regulation_registry as registry
+
+    original = registry.INSTRUMENTS["rbi_kyc_rrb_2025"]["source_url"]
+    monkeypatch.setitem(registry.INSTRUMENTS["rbi_kyc_rrb_2025"], "source_url", "http://example.invalid")
+    assert "rbi_kyc_rrb_2025: missing title or HTTPS source" in registry.validate_registry()
+    monkeypatch.setitem(registry.INSTRUMENTS["rbi_kyc_rrb_2025"], "source_url", original)
