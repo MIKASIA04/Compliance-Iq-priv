@@ -13,7 +13,7 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 | R1e | Open / blocked | 63-question set (57 in-scope plus 6 out-of-corpus) and evaluator are prepared; automated phrase audit is report-only. Live Chroma/Neo4j/Groq evaluation and human semantic/legal anchor review remain outstanding. |
 | R1f | Addressed | Formal risk-combination equation and algorithm included. |
 | R1g | Partly addressed | Per-category counts, repeated seeds, fresh synthetic draws and external chronological PSI/KS results are included. No IFCB-10K cross-dataset comparison was made because IFCB-10K was explicitly excluded. |
-| R1h | Partly addressed | Official RBI source audit and manuscript scope corrections are documented. Registry remains incomplete for entity-specific directions; Neo4j was not modified. |
+| R1h | Partly addressed | Offline registry now represents nine entity-specific 2025 KYC editions and separate 2026 fraud successors for commercial banks, RRBs and AIFIs. Fraud-direction applicability for other entity classes, exact commencement, source hashes and paragraph-level repeal provenance remain unresolved; no Neo4j changes were made. |
 | R1i | Addressed | Six implemented rules are distinguished from five synthetic violation categories. |
 | R1j | Partly addressed | Terminology and technical prose revised; final human copyedit remains. |
 
@@ -161,3 +161,8 @@ A static count of only literal `add("...")` calls undercounted the generated que
 ### Automated anchor audit result — 8 December 2026
 
 The latest completed report-only audit (Actions run 48095270850) generated 71 anchor records across 51 primary questions. Status counts: 28 exact-match heuristic passes, 21 version-ambiguous matches, 13 anchors not found, 6 version-ambiguous reviews and 3 low-question-overlap reviews. The audit also reports 58 exact-match records under its broader exact-match field; this is not the same as the 28 final status classifications. Human semantic/legal validation was NOT PERFORMED. The KYC source label is generic and cannot establish 2016-versus-2025 provenance. Workflow success means the report and artifact were generated, not that anchors passed. Artifact: https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48095270850/artifacts/16184285068.
+
+
+### Latest registry expansion and CI — 8 December 2026
+
+The offline registry now contains nine institution-specific KYC 2025 entries: Commercial Banks, SFBs, Payments Banks, LABs, RRBs, AIFIs, UCBs, RCBs and NBFCs. RBI reference numbers and consolidated update dates are populated where the checked-in source audit supports them; commencement remains unverified and is not inferred from update dates. The test matrix now covers all nine entity classes. The latest CI run for commit `4f4f7a611615a6cbd8a348f3bd943a49bf489adb` passed backend compilation, 16 unittest cases and 32 pytest tests (1 skipped). The anchor audit also completed successfully as a report-generation workflow; its legal/semantic limitations remain unchanged.
