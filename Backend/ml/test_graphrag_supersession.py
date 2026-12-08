@@ -1,16 +1,19 @@
-"""
-test_graphrag_supersession.py
+"""Live integration test for the GraphRAG supersession path.
 
-End-to-end verification of the ComplianceIQ GraphRAG supersession flow:
-
-OLD regulation
-    ↓
-Neo4j supersession traversal
-    ↓
-CURRENT regulation
-    ↓
-ChromaDB current-regulation text retrieval
+This test is opt-in because it queries configured Neo4j and ChromaDB services.
+Ordinary test discovery must never contact those services. Set
+COMPLIANCEIQ_RUN_LIVE_GRAPHRAG_TESTS=1 only in an approved disposable
+integration environment.
 """
+
+import os
+import pytest
+
+pytestmark = pytest.mark.skipif(
+    os.getenv("COMPLIANCEIQ_RUN_LIVE_GRAPHRAG_TESTS") != "1",
+    reason="live Neo4j/ChromaDB integration test is opt-in",
+)
+
 
 from chatbot import (
     _get_collection,
@@ -84,4 +87,6 @@ def test_supersession_resolution():
 
 
 if __name__ == "__main__":
+    if os.getenv("COMPLIANCEIQ_RUN_LIVE_GRAPHRAG_TESTS") != "1":
+        raise SystemExit("Refusing live Neo4j/ChromaDB access; set COMPLIANCEIQ_RUN_LIVE_GRAPHRAG_TESTS=1 only in an approved disposable integration environment.")
     test_supersession_resolution()
