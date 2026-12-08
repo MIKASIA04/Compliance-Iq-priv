@@ -86,6 +86,41 @@ class TestChronologicalRuleEvaluation(unittest.TestCase):
         self.assertEqual(scenario["false_positives"], 1)
         self.assertEqual(scenario["recall"], 0.0)
 
+    def test_rejects_non_finite_amount(self):
+        rows = [
+            self.make_row(f"2024-01-{day:02d} 00:00:00", 0)
+            for day in range(1, 9)
+        ] + [
+            self.make_row("2024-01-09 00:00:00", 1, "ACCOUNT_TAKEOVER", amount="nan"),
+            self.make_row("2024-01-10 00:00:00", 0),
+        ]
+        with self.assertRaisesRegex(ValueError, "finite and positive"):
+            calculate(rows)
+
+    def test_rejects_duplicate_transaction_ids(self):
+        rows = [
+            self.make_row(f"2024-01-{day:02d} 00:00:00", 0)
+            for day in range(1, 9)
+        ] + [
+            self.make_row("2024-01-09 00:00:00", 1, "ACCOUNT_TAKEOVER"),
+            self.make_row("2024-01-10 00:00:00", 0),
+        ]
+        rows[-1]["transaction_id"] = rows[-2]["transaction_id"]
+        with self.assertRaisesRegex(ValueError, "Duplicate transaction_id"):
+            calculate(rows)
+
+    def test_rejects_missing_sender_account(self):
+        rows = [
+            self.make_row(f"2024-01-{day:02d} 00:00:00", 0)
+            for day in range(1, 9)
+        ] + [
+            self.make_row("2024-01-09 00:00:00", 1, "ACCOUNT_TAKEOVER"),
+            self.make_row("2024-01-10 00:00:00", 0),
+        ]
+        rows[0]["sender_account"] = " "
+        with self.assertRaisesRegex(ValueError, "sender_account"):
+            calculate(rows)
+
     def test_rejects_non_binary_label(self):
         rows = [
             self.make_row(f"2024-01-{day:02d} 00:00:00", 0)
