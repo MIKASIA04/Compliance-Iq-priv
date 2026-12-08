@@ -16,6 +16,29 @@ function sourceLabel(source) {
   return source?.title || source?.name || source?.url || "Regulation source";
 }
 
+function CitationScreening({ result }) {
+  if (!result) return null;
+
+  const missing = result.claims_missing_citations?.length || 0;
+  const unsupported = result.unsupported_claims?.length || 0;
+  const unmapped = result.unmapped_citation_items?.length || 0;
+  const needsReview = missing > 0 || unsupported > 0 || unmapped > 0;
+
+  return (
+    <section className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-950/50">
+      <p className="font-semibold text-slate-800 dark:text-slate-200">
+        Automated citation screen: {needsReview ? "review recommended" : "no issues detected"}
+      </p>
+      <p className="mt-1 text-slate-600 dark:text-slate-400">
+        {result.checked_claims || 0} answer statements checked · {missing} missing citations · {unmapped} unmapped citations · {unsupported} weak lexical matches
+      </p>
+      <p className="mt-2 leading-5 text-slate-500 dark:text-slate-400">
+        This is an automated lexical and citation-mapping check only. It does not verify legal accuracy, source authority, or whether a source semantically supports a claim.
+      </p>
+    </section>
+  );
+}
+
 export default function Chatbot() {
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
@@ -39,6 +62,7 @@ export default function Chatbot() {
           role: "assistant",
           text: response.answer || "No answer was returned.",
           sources: response.sources || [],
+          citationScreening: response.citation_screening,
           placeholder: isPlaceholder,
           demo: response.demo,
         },
@@ -69,7 +93,7 @@ export default function Chatbot() {
           <div className="min-h-[420px] space-y-5 bg-slate-50/70 p-5 dark:bg-slate-950/30">
             {messages.length === 0 && <div className="flex min-h-[300px] flex-col items-center justify-center text-center"><Bot size={38} className="text-violet-500" /><h3 className="mt-4 font-semibold text-slate-800 dark:text-slate-200">How can I help?</h3><p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">Start with a question below, or choose a common question to test the flow.</p><div className="mt-5 flex flex-wrap justify-center gap-2">{SUGGESTIONS.map((suggestion) => <button key={suggestion} onClick={() => setQuestion(suggestion)} className="rounded-full border border-slate-300 bg-white px-3 py-2 text-xs text-slate-600 hover:border-violet-400 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-violet-300">{suggestion}</button>)}</div></div>}
 
-            {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}><div className={`max-w-3xl rounded-2xl px-4 py-3 ${message.role === "user" ? "bg-blue-600 text-white" : "border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"}`}><p className="whitespace-pre-line text-sm leading-6">{message.text}</p>{message.placeholder && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">The backend endpoint is connected, but its RAG implementation is still a placeholder in this checkout.</p>}{message.demo && <p className="mt-3 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-700 dark:bg-blue-950/30 dark:text-blue-300">Demo response — the backend service is not currently available.</p>}{message.sources?.length > 0 && <div className="mt-3 border-t border-slate-200 pt-3 dark:border-slate-700"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Sources</p><ul className="mt-2 space-y-1">{message.sources.map((source, sourceIndex) => <li key={`${sourceLabel(source)}-${sourceIndex}`} className="text-xs text-blue-700 dark:text-blue-300">{sourceLabel(source)}</li>)}</ul></div>}</div></div>)}
+            {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}><div className={`max-w-3xl rounded-2xl px-4 py-3 ${message.role === "user" ? "bg-blue-600 text-white" : "border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"}`}><p className="whitespace-pre-line text-sm leading-6">{message.text}</p>{message.placeholder && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">The backend endpoint is connected, but its RAG implementation is still a placeholder in this checkout.</p>}{message.demo && <p className="mt-3 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-700 dark:bg-blue-950/30 dark:text-blue-300">Demo response — the backend service is not currently available.</p>}<CitationScreening result={message.citationScreening} />{message.sources?.length > 0 && <div className="mt-3 border-t border-slate-200 pt-3 dark:border-slate-700"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Sources</p><ul className="mt-2 space-y-1">{message.sources.map((source, sourceIndex) => <li key={`${sourceLabel(source)}-${sourceIndex}`} className="text-xs text-blue-700 dark:text-blue-300">{sourceLabel(source)}</li>)}</ul></div>}</div></div>)}
             {submitting && <div className="flex items-center gap-2 text-sm text-slate-500"><Loader2 size={16} className="animate-spin" /> Checking the compliance knowledge base…</div>}
           </div>
 
