@@ -81,6 +81,21 @@ def test_claim_level_citation_completeness_and_source_mapping():
     assert not result["claim_checks"][1]["citation_checks"][0]["supported_lexically"]
 
 
+def test_every_citation_must_map_even_when_another_citation_maps():
+    result = validate_answer_support(
+        "The Act requires notice [DPDP Act — Section 5] [Unknown Circular].",
+        "The Act requires notice to the data principal describing personal data and purpose.",
+        evidence_by_citation={
+            "DPDP Act — Section 5": "The Act requires notice to the data principal describing personal data and purpose.",
+        },
+    )
+    assert not result["all_citations_mapped"]
+    assert result["unmapped_citation_items"] == [{
+        "claim": "The Act requires notice [DPDP Act — Section 5] [Unknown Circular].",
+        "citation": "Unknown Circular",
+    }]
+
+
 def test_claim_without_citation_is_flagged():
     result = validate_answer_support(
         "The Act requires notice.",
