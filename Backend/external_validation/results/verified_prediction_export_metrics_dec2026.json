@@ -1,0 +1,78 @@
+{
+  "audit_date": "2026-12-08",
+  "dataset": {
+    "title": "Multi-Dimensional Banking Dataset for Fraud Research",
+    "doi": "10.17632/wsc4tkgk26.1",
+    "archive_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+    "transactions": 100057,
+    "fraud_labels": 3557,
+    "currency": "INR",
+    "provenance": "Synthetic India-centred dataset; not operational bank records."
+  },
+  "prediction_export": {
+    "filename": "external_test_predictions_verified.csv",
+    "sha256": "8384f2c2f3aa334f427f9127e7c7de92837ec66d84dbf102c257383f16950179",
+    "rows": 20012,
+    "unique_transaction_ids": 20012,
+    "positive_labels": 682,
+    "first_timestamp": "2024-10-17 21:13:52",
+    "last_timestamp": "2024-12-31 23:59:59",
+    "threshold": 0.5,
+    "sort_order": "chronological"
+  },
+  "protocol": {
+    "type": "External-only holdout evaluation; models trained and tested within the external dataset.",
+    "split": "First 80045 rows train; final 20012 rows test.",
+    "ifcb_10k": "Not accessed or compared.",
+    "neo4j": "Not accessed."
+  },
+  "results": {
+    "four_feature_external_only_baseline": {
+      "confusion_matrix": {"tn": 19300, "fp": 30, "fn": 300, "tp": 382},
+      "precision": 0.9271844660194175,
+      "recall": 0.5601173020527859,
+      "f1": 0.6983546617915904,
+      "false_positive_rate": 0.0015519917227108122,
+      "roc_auc": 0.8926977879187382,
+      "pr_auc": 0.6824371585637293,
+      "scenario_recall": {
+        "ACCOUNT_TAKEOVER": {"positive_labels": 225, "true_positives": 209, "recall": 0.9288888888888889},
+        "HIGH_VELOCITY": {"positive_labels": 113, "true_positives": 91, "recall": 0.8053097345132744},
+        "SHARED_DEVICE_MULE": {"positive_labels": 100, "true_positives": 1, "recall": 0.01},
+        "SMURFING": {"positive_labels": 148, "true_positives": 81, "recall": 0.5472972972972973},
+        "MERCHANT_FRAUD": {"positive_labels": 51, "true_positives": 0, "recall": 0.0},
+        "CIRCULAR_TRANSFER": {"positive_labels": 45, "true_positives": 0, "recall": 0.0}
+      }
+    },
+    "18_prior_only_temporal_network_features": {
+      "confusion_matrix": {"tn": 19302, "fp": 28, "fn": 455, "tp": 227},
+      "precision": 0.8901960784313725,
+      "recall": 0.33284457478005863,
+      "f1": 0.48452508004268946,
+      "false_positive_rate": 0.0014485256078634247,
+      "roc_auc": 0.8396473959763515,
+      "pr_auc": 0.5082659137040711,
+      "scenario_recall": {
+        "ACCOUNT_TAKEOVER": {"positive_labels": 225, "true_positives": 28, "recall": 0.12444444444444444},
+        "HIGH_VELOCITY": {"positive_labels": 113, "true_positives": 96, "recall": 0.8495575221238938},
+        "SHARED_DEVICE_MULE": {"positive_labels": 100, "true_positives": 35, "recall": 0.35},
+        "SMURFING": {"positive_labels": 148, "true_positives": 68, "recall": 0.4594594594594595},
+        "MERCHANT_FRAUD": {"positive_labels": 51, "true_positives": 0, "recall": 0.0},
+        "CIRCULAR_TRANSFER": {"positive_labels": 45, "true_positives": 0, "recall": 0.0}
+      }
+    }
+  },
+  "interpretation": [
+    "The four-feature baseline outperformed the 18-feature model on precision, recall, F1, ROC-AUC and PR-AUC at threshold 0.50.",
+    "The 18-feature model had two fewer false positives but 155 fewer true positives.",
+    "Both models missed every merchant-fraud and circular-transfer positive in this holdout.",
+    "The 18-feature model is XGBoost with engineered prior-only temporal/network features, not a GNN.",
+    "These are external-only results and do not establish frozen IFCB-model transfer or real-bank generalisation."
+  ],
+  "limitations": [
+    "Synthetic source labels and records; not independently adjudicated operational-bank data.",
+    "Single chronological holdout; no repeated-seed uncertainty analysis or threshold tuning.",
+    "Source timestamp timezone is unspecified.",
+    "This audit recomputes metrics from prediction scores and thresholded predictions supplied in the verified CSV."
+  ]
+}
