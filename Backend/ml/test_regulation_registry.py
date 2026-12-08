@@ -62,6 +62,8 @@ def test_kyc_consolidated_update_is_not_commencement():
     ("regional_rural_bank", "rbi_kyc_rrb_2025"),
     ("all_india_financial_institution", "rbi_kyc_aifi_2025"),
     ("urban_cooperative_bank", "rbi_kyc_ucb_2025"),
+    ("rural_cooperative_bank", "rbi_kyc_rcb_2025"),
+    ("non_bank_financial_company", "rbi_kyc_nbfc_2025"),
 ])
 def test_kyc_resolves_to_entity_specific_edition(entity, expected):
     result = resolve_instruments("kyc", entity, "2026-12-01")
