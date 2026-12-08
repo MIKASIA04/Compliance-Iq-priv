@@ -91,9 +91,26 @@ Important limitations still open:
 - The 12-page copy is a formatting revision, not a publisher-template compliance certification.
 
 
-## Repository maintenance update — after PR #32
+## Repository maintenance update — after PR #37
 
-- The chatbot HTTP route now explicitly requests flat retrieval by default (`use_graph=False`). This reduces accidental Neo4j access through the normal API route; it does not prove that the GraphRAG path works or that the current corpus is complete.
-- The GraphRAG supersession test was identified as a live integration test that directly calls Neo4j and ChromaDB. PR #33 makes it opt-in and adds a CI check that default discovery skips it. This is test isolation, not a live GraphRAG evaluation.
-- No live Neo4j, ChromaDB, Groq, IFCB-10K, independent external dataset, model artifact, or persistent research asset was accessed or changed during this maintenance work.
-- Human legal/semantic review of the 53 golden anchors remains outstanding. Automated lexical/metadata checks must not be described as human validation.
+The following maintenance changes are merged into `main`:
+
+- PR #30: safe setup and offline citation-screening corrections.
+- PR #31: removed remaining frontend demo credentials and improved chatbot citation display.
+- PR #32: changed the chatbot HTTP route to default to flat retrieval rather than implicitly invoke Neo4j-backed retrieval.
+- PR #33: made the live GraphRAG supersession test explicitly opt-in, preventing ordinary test discovery from unexpectedly contacting Neo4j/ChromaDB.
+- PR #34: refreshed reviewer-status documentation.
+- PR #35: corrected GraphRAG citation provenance so citations identify the current-version chunks actually used; fallback citations are explicitly marked when current text is unavailable.
+- PR #36: made direct execution of the chatbot script default to flat retrieval; live GraphRAG requires the explicit `COMPLIANCEIQ_ENABLE_LIVE_GRAPHRAG=1` opt-in.
+- PR #37: records a dedicated `login_locked` audit event after five failed login attempts and tests that event using isolated in-memory SQLite.
+
+The PR #33–#37 changes were merged after their relevant CI checks passed. The latest main commit at this status refresh is to be recorded in the repository history; this document does not claim deployment or production validation.
+
+### Boundaries that remain
+
+- The 53 golden anchors still require human legal/semantic review. Automated phrase matching is triage only.
+- No live Neo4j/ChromaDB/Groq evaluation was performed.
+- The API and direct-script defaults reduce accidental graph access; they do not validate the live GraphRAG integration.
+- No Neo4j, ChromaDB, IFCB-10K, external dataset source files, frozen model/SHAP artifacts, or persistent research assets were accessed or changed during PR #33–#37.
+- The independent banking dataset remains synthetic; the external-only benchmark does not demonstrate frozen IFCB model transfer or real-bank generalization.
+- Similarity and AI-text reports still require the institution's licensed service.
