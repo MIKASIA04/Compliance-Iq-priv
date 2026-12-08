@@ -51,11 +51,9 @@ python -m external_validation.evaluate_rules --archive /path/to/mendeley_dataset
 
 The rule evaluator uses the final chronological 20% as the test partition, derives sender velocity using only strictly earlier transactions, excludes KYC rule R004 because the source mapping is undefined, and reports subgroup denominators and Wilson intervals. It does not load model/SHAP artifacts or connect to Neo4j/ChromaDB.
 
-The working-paper results below refer to two external-only model runners (`run_external_benchmark.py` and `run_network_benchmark.py`). **Those runner source files are not present in this repository branch's tracked file tree at this revision.** The paper's saved metrics and the earlier experiment notes are not a substitute for executable source code. Therefore, the XGBoost/network results are documented historical experiment outputs, but they are not yet independently reproducible from this repository alone.
+The historical working-paper XGBoost results below came from separate runners (`run_external_benchmark.py` and `run_network_benchmark.py`) that are not included in this repository. They are retained solely as historical context and are **not independently reproducible from this branch**. Do not use them as the current benchmark or claim that the new runner reproduces them.
 
-Before describing those model results as fully reproducible, add the exact runner source (without changing IFCB artifacts), a pinned experiment requirements file, deterministic seed/configuration, dataset SHA-256 check, prediction-level test output, and a machine-readable metrics report. Preserve the chronological split, the exact 18 feature definitions and update order, and the threshold policy. Do not rewrite a new implementation and claim it reproduces the old numbers unless the outputs match on the same archive.
-
-The rules-only evaluator in this repository is separate and is reproducible using the commands above. It does not regenerate the XGBoost/network metrics.
+The repository now contains a distinct, executable external-only ML experiment (`run_reproducible_benchmark.py`) with pinned dependencies, deterministic configuration, archive SHA-256 verification, strictly prior-only feature construction, prediction-level output, and a machine-readable metrics report. Its results are reported in the dedicated section below. The separate rules-only evaluator remains independently reproducible and does not regenerate either set of XGBoost results.
 
 ## Existing external-only results (working-paper run)
 
@@ -74,7 +72,7 @@ These are saved working-paper results from the separate external benchmark packa
 
 ## Remaining work
 
-1. Reproduce the external-only model and network-feature runs from the exact source package and archive, then preserve logs, hashes, predictions, and figures.
+1. Optionally recover the original historical runner package if those older working-paper metrics must be independently audited; the new reproducible experiment is already included and has its own output.
 2. Execute the frozen IFCB model inference-only on the external test partition when the exact committed binary can be loaded safely. Do not overwrite it; document the KYC proxy limitation and feature-distribution shift.
 3. Run full backend tests and deployment smoke tests in the intended environment.
 4. Build and test the frontend; replace or label hard-coded demo dashboard and notification values and fix chatbot citation rendering.
