@@ -58,6 +58,9 @@ class SecurityConfigTests(unittest.TestCase):
             "https://example.com:0",
             "https://exa mple.com",
             "https://example.com,",
+            "https://example..com",
+            "https://-example.com",
+            "https://example-.com",
         )
         for origin in invalid_origins:
             with self.subTest(origin=origin), self.assertRaises(RuntimeError):
