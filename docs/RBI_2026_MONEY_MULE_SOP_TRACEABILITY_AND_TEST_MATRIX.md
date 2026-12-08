@@ -257,3 +257,41 @@ Primary RBI sources:
 **Matrix correction:** the RRB row is now verified as definitions paragraph 4(2), record-retention paragraph 49(1A), and SOP paragraph 67. The previous “pending full-text locator check” qualification can be closed. The six-way comparison is still not complete because the complete texts of all other five instruments have not yet been preserved and compared line by line.
 
 No production registry, extraction mapping, source PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
+
+
+## Addendum — Small Finance Banks final text and paragraph map verified (8 December 2026)
+
+The full RBI notification search result for the Small Finance Banks Second Amendment Directions, 2026 exposes the operative insertion and replacement clauses. This closes the paragraph-locator gap for SFB.
+
+**Verified SFB references:**
+- Instrument: Reserve Bank of India (Small Finance Banks – Know Your Customer) Second Amendment Directions, 2026.
+- Identifier: RBI/2026-27/312; DoR.AML.REC.No.267/14-01-001/2026-27.
+- Issued: 27 November 2026.
+- Commencement: 1 July 2027, or earlier date the bank may decide to implement the SOP.
+- Definitions: paragraph 5(2), inserted after clauses (vi) and (vii); the inserted clauses include Debit Hold, Highly Suspicious Account/Transaction, Jurisdictional Police Authority, Money Mule Account and NCRP-CFCFRMS.
+- Five-year hold-record provision: paragraph 50(1A), inserted after paragraph 50(1).
+- SOP: paragraph 68 substituted in full.
+- Existing-hold transition: the RBI consolidated SFB KYC page footnote says banks may review accounts where debit holds were placed before the SOP and adhere to the SOP suitably for operational consistency.
+
+The SFB paragraph 68 text confirms:
+- Objective parameters and suitable technological/other solutions, with safeguards against erroneously identifying genuine accounts/transactions.
+- Debit hold on transaction amount or account as appropriate, based on a high degree of suspicion, with appropriately higher-level approval; mechanical account-level holds are to be avoided.
+- Customer notice promptly in digital mode where contact details are on record, otherwise by end of next working day; reasons, removal process, officer contact and explanation/documents request are included.
+- Seven calendar days for customer explanation from the debit-hold date; decision within seven calendar days after receipt of explanation.
+- If no explanation is received within seven calendar days after notification, continue hold and report to jurisdictional police authority with reasons.
+- EDD after reporting; statutory directions from competent authorities must be followed.
+- If no qualifying direction specifically requiring continuation is received within 30 calendar days from referral, remove hold on day 31 if EDD is satisfactory; otherwise continue hold and apply the extant inoperative-account instructions under the **Small Finance Banks – Responsible Business Conduct Directions, 2025**.
+- Prompt customer notice of release/continuation; designated nodal officers, published contact details, complaint acknowledgement and resolution within 30 calendar days, plus complaint MIS.
+- Five-year recordkeeping in paragraph 50(1A) covers amounts/accounts on debit hold, placement/release dates, reasons and correspondence with account holder and jurisdictional police authority.
+
+Primary RBI sources:
+- SFB final amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13764&Mode=0
+- RBI consolidated SFB KYC Directions (updated 27 November 2026): https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13109
+
+### Matrix correction
+
+The SFB row is verified as definitions paragraph 5(2), five-year record paragraph 50(1A), and SOP paragraph 68. Its inoperative-account cross-reference is institution-specific to the SFB Responsible Business Conduct Directions, 2025. Do not substitute the Commercial Banks or RRB cross-reference.
+
+**Six-way comparison status:** SFB and RRB paragraph locators are now verified; detailed source-preservation and comparison for all six is still outstanding. The RBI notification search excerpts provide operative text but do not replace retaining each complete official source artifact and calculating its SHA-256 checksum.
+
+No production registry, extraction mapping, source PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifacts or frontend source was modified.
