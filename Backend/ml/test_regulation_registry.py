@@ -60,6 +60,8 @@ def test_kyc_consolidated_update_is_not_commencement():
     ("payments_bank", "rbi_kyc_payments_banks_2025"),
     ("local_area_bank", "rbi_kyc_lab_2025"),
     ("regional_rural_bank", "rbi_kyc_rrb_2025"),
+    ("all_india_financial_institution", "rbi_kyc_aifi_2025"),
+    ("urban_cooperative_bank", "rbi_kyc_ucb_2025"),
 ])
 def test_kyc_resolves_to_entity_specific_edition(entity, expected):
     result = resolve_instruments("kyc", entity, "2026-12-01")
@@ -110,3 +112,12 @@ def test_lookup_returns_defensive_copy():
 def test_supported_entity_taxonomy_is_explicit():
     assert "urban_cooperative_bank" in ENTITY_TYPES
     assert "regional_rural_bank" in ENTITY_TYPES
+
+
+def test_aifi_kyc_update_date_and_reference_are_not_inferred():
+    result = resolve_instruments("kyc", "all_india_financial_institution", "2026-01-01")
+    record = result["records"][0]
+    assert record["reference_number"] == "RBI/DOR/2025-26/335"
+    assert record["updated_as_of"] == "2025-12-29"
+    assert record["effective_from"] is None
+    assert record["resolution_status"] == "effective_date_unverified"
