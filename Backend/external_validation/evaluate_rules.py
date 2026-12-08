@@ -123,13 +123,15 @@ def calculate(rows):
     for scenario in sorted(set(scenarios) - {"NORMAL"}):
         indices = [i for i, name in enumerate(scenarios) if name == scenario]
         positives = sum(y_true[i] for i in indices)
-        detected = sum(y_pred[i] for i in indices)
+        true_positives = sum(y_true[i] == 1 and y_pred[i] == 1 for i in indices)
+        false_positives = sum(y_true[i] == 0 and y_pred[i] == 1 for i in indices)
         by_scenario[scenario] = {
             "n": len(indices),
             "positive_labels": positives,
-            "detected": detected,
-            "recall": round(detected / positives, 6) if positives else None,
-            "ci95_wilson": wilson_interval(detected, positives),
+            "true_positives": true_positives,
+            "false_positives": false_positives,
+            "recall": round(true_positives / positives, 6) if positives else None,
+            "ci95_wilson": wilson_interval(true_positives, positives),
         }
 
     return {
