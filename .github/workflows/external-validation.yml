@@ -28,4 +28,6 @@ jobs:
       - name: Install pinned external experiment dependencies
         run: python -m pip install -r external_validation/requirements-experiments.txt
       - name: Run isolated external validation tests
-        run: python -m unittest external_validation.test_evaluate_rules -v
+        run: |
+          python -m unittest external_validation.test_evaluate_rules -v
+          python -m unittest external_validation.test_reproducible_benchmark -v
