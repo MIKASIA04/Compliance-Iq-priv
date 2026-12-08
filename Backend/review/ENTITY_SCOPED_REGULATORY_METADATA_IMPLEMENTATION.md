@@ -7,7 +7,7 @@ Status: offline runtime registry and tests added on branch `entity-scoped-regist
 - `Backend/ml/regulation_registry.py` provides a deterministic, side-effect-free resolver.
 - Explicit entity classes: commercial banks, SFBs, Payments Banks, LABs, RRBs, AIFIs, UCBs, RCBs and NBFCs.
 - Fraud succession is date-aware and entity-scoped. The 2026 commercial-bank direction cannot supersede the 2024 direction for RRBs or AIFIs; those classes have separate 2026 instrument records.
-- KYC 2025 editions are represented separately for commercial banks, SFBs, Payments Banks, LABs and RRBs.
+- KYC 2025 editions are represented separately for commercial banks, SFBs, Payments Banks, LABs, RRBs, AIFIs, UCBs, RCBs and NBFCs. RBI reference numbers and entity-specific consolidated update dates are recorded where the checked-in source audit provides them; commencement remains unverified rather than inferred.
 - Publication date, consolidated update date and commencement are separate. KYC commencement remains unknown where the checked-in source audit did not establish it; the update date is not substituted.
 - Six institution-specific money-mule SOP amendments are represented independently, with default provision commencement 1 July 2027 and optional earlier bank adoption only when supplied as verified input.
 - Unknown institution types and unknown commencement dates fail closed with review-required states.
