@@ -102,5 +102,53 @@ class MLServiceTests(unittest.TestCase):
         mocked_predict.assert_called_once()
 
 
+    def test_prediction_response_rejects_inconsistent_risk_and_flagged_fields(self):
+        from ml_service.schemas import PredictionResponse
+
+        valid = {
+            "risk_level": "LOW",
+            "ml_probability": 0.1,
+            "rule_violations": [],
+            "shap_explanation": [],
+            "summary": "No risk detected.",
+            "flagged": False,
+        }
+        invalid_cases = (
+            {"risk_level": "HIGH", "flagged": False},
+            {"risk_level": "MEDIUM", "flagged": False},
+            {"risk_level": "LOW", "flagged": False,
+             "rule_violations": [{"rule_id": "R-1"}]},
+        )
+        for overrides in invalid_cases:
+            with self.subTest(overrides=overrides), self.assertRaises(ValidationError):
+                PredictionResponse.model_validate({**valid, **overrides})
+
+        self.assertEqual(
+            PredictionResponse.model_validate({
+                **valid,
+                "risk_level": "HIGH",
+                "flagged": True,
+            }).risk_level,
+            "HIGH",
+        )
+
+    @patch(
+        "ml_service.predict.model.predict",
+        return_value={
+            "risk_level": "HIGH",
+            "ml_probability": 0.9,
+            "rule_violations": [],
+            "shap_explanation": [],
+            "summary": "Risk found.",
+            "flagged": False,
+        },
+    )
+    def test_predict_fails_closed_for_inconsistent_high_risk_response(self, mocked_predict):
+        response = self.client.post("/predict", json=self.payload)
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("Risk found", response.text)
+        mocked_predict.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class PredictionRequest(BaseModel):
@@ -29,3 +29,11 @@ class PredictionResponse(BaseModel):
     shap_explanation: list[dict[str, Any]]
     summary: str = Field(min_length=1)
     flagged: bool
+
+    @model_validator(mode="after")
+    def validate_risk_consistency(self):
+        if self.risk_level in {"HIGH", "MEDIUM"} and not self.flagged:
+            raise ValueError("HIGH and MEDIUM risk responses must be flagged.")
+        if self.rule_violations and not self.flagged:
+            raise ValueError("Responses with rule violations must be flagged.")
+        return self
