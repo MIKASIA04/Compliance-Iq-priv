@@ -95,21 +95,40 @@ add("F06","fraud","temporal","What is the date of detection to be reported in th
 json.dump(Q, open("data/eval/questions.json","w",encoding="utf-8"), indent=2, ensure_ascii=False)
 print(len(Q), "questions;", sum(q["enabled"] for q in Q), "enabled")
 
-# ---- verify anchors against chunks (only for corpora already indexed) ----
-try: chunks = json.load(open("data/chunks.json", encoding="utf-8"))
-except FileNotFoundError: sys.exit("data/chunks.json not found; run extract_regulations first to verify anchors")
-fam_old = {"kyc": "rbi_kyc_2016", "pmla": "pmla_2002", "dpdp": "dpdp_2023"}
-by_id = {}
-for c in chunks: by_id.setdefault(c["regulation_id"], []).append(norm(c["text"]))
+# ---- schema-aware source-presence verification (repository chunks use source/section/status) ----
+try:
+    chunks = json.load(open("data/chunks.json", encoding="utf-8"))
+except FileNotFoundError:
+    sys.exit("data/chunks.json not found; run regulation extraction first")
+
+def source_key(c):
+    return re.sub(r"[^a-z0-9]+", "", str(c.get("source", c.get("regulation_id", ""))).lower())
+
+by_source = {}
+for c in chunks:
+    by_source.setdefault(source_key(c), []).append(norm(c.get("text", "")))
+
+source_aliases = {
+    "pmla_2002": ["pmla2002"],
+    "dpdp_2023": ["dpdp2023"],
+    "rbi_kyc_2025": ["rbikycmasterdirection"],
+    "rbi_kyc_2016": ["rbikycmasterdirection"],
+}
 bad = 0
 def check(qid, label, anchors, rid):
     global bad
-    if rid not in by_id: return
+    aliases = source_aliases.get(rid, [re.sub(r"[^a-z0-9]+", "", rid.lower())])
+    candidates = [t for alias in aliases for t in by_source.get(alias, [])]
+    if not candidates:
+        print(f"  MISSING SOURCE CORPUS {qid} [{label}]: {rid}"); bad += 1; return
     for a in anchors:
-        if not any(norm(a) in t for t in by_id[rid]):
+        if not any(norm(a) in t for t in candidates):
             print(f"  NOT FOUND {qid} [{label}] in {rid}: {a}"); bad += 1
 for q in Q:
-    if q["family"] in ("pmla","dpdp"): check(q["id"],"anchor",q["anchors"],fam_old[q["family"]])
-    if q["family"] == "kyc": check(q["id"],"superseded",q["anchors_superseded"],"rbi_kyc_2016")
-    if q["anchors_current"]: check(q["id"],"current",q["anchors_current"],q["expected_current_id"])
-print("anchor check:", "all verified" if bad == 0 else f"{bad} problem(s)")
+    if q["family"] in ("pmla", "dpdp"):
+        check(q["id"], "anchor", q["anchors"], q["expected_current_id"])
+    if q["family"] == "kyc":
+        check(q["id"], "superseded", q["anchors_superseded"], "rbi_kyc_2016")
+        check(q["id"], "current", q["anchors_current"], "rbi_kyc_2025")
+print("anchor presence check:", "all phrases found" if bad == 0 else f"{bad} issue(s)")
+print("NOTE: KYC source label is not version-specific; phrase presence cannot establish 2016/2025 provenance.")
