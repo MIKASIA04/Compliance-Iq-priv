@@ -91,6 +91,21 @@ def test_dpdp_phased_commencement_is_withheld():
     assert result["citations"][0]["text_withheld"] is True
 
 
+def test_future_successor_is_not_labelled_historical_for_earlier_as_of_date():
+    collection = FakeCollection()
+    result = run_question(
+        collection,
+        use_graph=False,
+        as_of=date(2025, 11, 27),
+        institution="commercial_bank",
+        compare_versions=True,
+    )
+    assert result["found_in_regulations"]
+    assert result["citations"][0]["current_regulation_id"] == "rbi_kyc_2016"
+    assert not result["version_comparison_included"]
+    assert result["historical_comparison"] == []
+
+
 def test_historical_passage_is_returned_separately_from_answer_context():
     collection = FakeCollection()
     result = run_question(
