@@ -34,17 +34,25 @@ def _load_models():
     model_path = os.path.join(os.path.dirname(__file__), "model.pkl")
     explainer_path = os.path.join(os.path.dirname(__file__), "shap_explainer.pkl")
 
-    if not os.path.exists(model_path):
+    missing = [path for path in (model_path, explainer_path) if not os.path.isfile(path)]
+    if missing:
+        names = ", ".join(os.path.basename(path) for path in missing)
         raise FileNotFoundError(
-            "ml/model.pkl not found.\n"
-            "Run this command first:  python ml/train_model.py"
+            f"Required frozen ML artifact(s) missing: {names}. "
+            "Restore the approved artifacts from the repository or verified backup; "
+            "do not retrain or overwrite them during runtime startup."
         )
 
+    # Load both artifacts into local variables first. If the explainer is
+    # corrupt or incompatible, do not leave a half-initialized global model.
     with open(model_path, "rb") as f:
-        _model = pickle.load(f)
+        loaded_model = pickle.load(f)
 
     with open(explainer_path, "rb") as f:
-        _explainer = pickle.load(f)
+        loaded_explainer = pickle.load(f)
+
+    _model = loaded_model
+    _explainer = loaded_explainer
 
 
 # â”€â”€ SHAP explanation helper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -80,7 +88,7 @@ def _get_shap_explanation(transaction_df: pd.DataFrame) -> list[dict]:
         })
 
     # Sort by absolute contribution, highest first
-    explanations.sort(key=lambda x: x["contribution"], reverse=True)
+    explanations.sort(key=lambda x: abs(x["contribution"]), reverse=True)
     return explanations[:3]  # Return top 3 only
 
 
