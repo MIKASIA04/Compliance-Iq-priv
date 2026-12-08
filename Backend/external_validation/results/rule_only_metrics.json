@@ -1,0 +1,53 @@
+{
+  "dataset": {
+    "title": "Multi-Dimensional Banking Dataset for Fraud Research",
+    "doi": "10.17632/wsc4tkgk26.1",
+    "archive_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+    "zip_integrity": "passed"
+  },
+  "evaluation_type": "chronological 80/20 test-set deterministic rules only",
+  "transactions_total": 100057,
+  "training_period_transactions": 80045,
+  "test_transactions": 20012,
+  "test_timestamp_start": "2024-10-17 21:13:52",
+  "test_timestamp_end": "2024-12-31 23:59:59",
+  "test_positive_labels": 682,
+  "test_negative_labels": 19330,
+  "rules_included": ["R001", "R002", "R003", "R005", "R006"],
+  "excluded_rule": "R004 KYC: external categorical kyc_level has no source-defined Boolean mapping; kyc_verified=True is used only to disable R004, not to assert verification",
+  "threshold_tuning": "none",
+  "temporal_feature": "sender-account transaction count in [t-7 days,t); only strictly earlier events count; same-timestamp and future rows excluded",
+  "history_policy": "test-time features may use prior training-period events and earlier test events; labels are never used for feature generation",
+  "confusion_matrix": {"tn": 19284, "fp": 46, "fn": 485, "tp": 197},
+  "metrics": {
+    "precision": {"value": 0.8107, "ci95_wilson": [0.756755, 0.854973], "numerator": 197, "denominator": 243},
+    "recall": {"value": 0.288856, "ci95_wilson": [0.256098, 0.32398], "numerator": 197, "denominator": 682},
+    "f1": 0.425946,
+    "false_positive_rate": {"value": 0.00238, "ci95_wilson": [0.001785, 0.003172], "numerator": 46, "denominator": 19330},
+    "specificity": 0.99762
+  },
+  "per_scenario": {
+    "ACCOUNT_TAKEOVER": {"n": 225, "positive_labels": 225, "true_positives": 179, "false_positives": 0, "recall": 0.795556, "ci95_wilson": [0.738107, 0.843081]},
+    "CIRCULAR_TRANSFER": {"n": 45, "positive_labels": 45, "true_positives": 0, "false_positives": 0, "recall": 0.0, "ci95_wilson": [0.0, 0.078652]},
+    "HIGH_VELOCITY": {"n": 113, "positive_labels": 113, "true_positives": 17, "false_positives": 0, "recall": 0.150442, "ci95_wilson": [0.096101, 0.227769]},
+    "MERCHANT_FRAUD": {"n": 51, "positive_labels": 51, "true_positives": 0, "false_positives": 0, "recall": 0.0, "ci95_wilson": [0.0, 0.070047]},
+    "SHARED_DEVICE_MULE": {"n": 100, "positive_labels": 100, "true_positives": 1, "false_positives": 0, "recall": 0.01, "ci95_wilson": [0.001767, 0.054486]},
+    "SMURFING": {"n": 148, "positive_labels": 148, "true_positives": 0, "false_positives": 0, "recall": 0.0, "ci95_wilson": [0.0, 0.025299]}
+  },
+  "reproduction": {
+    "archive_rows_audited": 100057,
+    "archive_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+    "zip_integrity": "passed",
+    "script_logic": "same thresholds and input fields as Backend/ml/rule_engine.py; R004 disabled due undocumented KYC mapping",
+    "test_negative_labels": 19330,
+    "rule_alert_count": 243
+  },
+  "limitations": [
+    "Synthetic dataset; not evidence of performance on real bank transactions.",
+    "KYC rule R004 is excluded; this is not the full deployed rule set.",
+    "The chronological split is a single descriptive holdout.",
+    "The derived tx_count_7d distribution differs from the original model-training generator's independently random feature.",
+    "Source timestamp timezone is unspecified; timestamp hours are used as supplied, not represented as UTC.",
+    "This is a deterministic-rule benchmark, not frozen IFCB model transfer or external-only XGBoost evaluation."
+  ]
+}

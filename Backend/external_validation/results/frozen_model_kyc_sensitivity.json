@@ -1,0 +1,59 @@
+{
+  "status": "completed_exploratory_frozen_model_sensitivity",
+  "dataset": {
+    "doi": "10.17632/wsc4tkgk26.1",
+    "version": 1,
+    "archive_sha256": "6527383aa49985da8ce3453ad2214d80f3af79fb0fa43c026f201e9a4a4ab33b",
+    "synthetic": true,
+    "test_rows": 20012,
+    "test_positive_labels": 682,
+    "timezone": "unspecified; hour derived as stored"
+  },
+  "frozen_model": {
+    "path": "ml/model.pkl",
+    "sha256": "86f34989a7cb12efec507da9a1363e68644d8b3943787cd2e2b3e9dcfde62891",
+    "feature_order": ["amount", "hour_of_day", "tx_count_7d", "kyc_verified"],
+    "class_order": [0, 1],
+    "threshold": 0.4,
+    "model_was_not_retrained_or_serialized": true
+  },
+  "feature_caveats": {
+    "hour_of_day": "Extracted from timezone-unspecified timestamps.",
+    "tx_count_7d": "Strictly prior sender-account events in [t-7d,t); differs from independently sampled IFCB feature.",
+    "kyc": "Full-only subset and exploratory proxy are sensitivity analyses, not source-confirmed semantic equivalence."
+  },
+  "results": [
+    {
+      "slice": "full_kyc_only_test_subset",
+      "kyc_mapping": "Full=1; Partial/Minimal excluded (conditional subset, not population transfer)",
+      "n": 15992,
+      "positives": 541,
+      "threshold": 0.4,
+      "confusion_matrix": {"tn": 15325, "fp": 126, "fn": 365, "tp": 176},
+      "precision": 0.5827814569536424,
+      "recall": 0.32532347504621073,
+      "f1": 0.41755634638196915,
+      "false_positive_rate": 0.008154811986279206,
+      "roc_auc": 0.6947727901609178,
+      "pr_auc": 0.2720435697506878,
+      "score_mean": 0.019906293600797653,
+      "score_std": 0.1353568285703659
+    },
+    {
+      "slice": "all_test_rows_exploratory_proxy",
+      "kyc_mapping": "Exploratory assumption: Full=1; Partial=0; Minimal=0",
+      "n": 20012,
+      "positives": 682,
+      "threshold": 0.4,
+      "confusion_matrix": {"tn": 18792, "fp": 538, "fn": 437, "tp": 245},
+      "precision": 0.3128991060025543,
+      "recall": 0.3592375366568915,
+      "f1": 0.33447098976109213,
+      "false_positive_rate": 0.027832384893947234,
+      "roc_auc": 0.6888244459177155,
+      "pr_auc": 0.2396773437376602,
+      "score_mean": 0.03907105699181557,
+      "score_std": 0.18573179841041565
+    }
+  ]
+}
