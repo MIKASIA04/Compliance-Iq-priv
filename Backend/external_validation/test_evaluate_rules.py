@@ -47,18 +47,27 @@ class TestChronologicalRuleEvaluation(unittest.TestCase):
         self.assertEqual(mocked.call_count, 2)
         self.assertEqual(result["test_positive_labels"], 0)
 
-    @patch("external_validation.evaluate_rules.check_rules", return_value=[])
-    def test_scenario_recall_uses_positive_label_denominator(self, mocked):
+    @patch("external_validation.evaluate_rules.check_rules")
+    def test_scenario_recall_counts_true_positives_not_all_alerts(self, mocked):
+        from types import SimpleNamespace
+        # The negative scenario row triggers a rule; it must count as an FP,
+        # not as a detected fraud when calculating scenario recall.
+        mocked.side_effect = lambda tx: (
+            [SimpleNamespace(rule_id="R001")] if tx["amount"] > 1000 else []
+        )
         rows = [
             self.make_row(f"2024-01-{day:02d} 00:00:00", 0)
             for day in range(1, 9)
         ] + [
-            self.make_row("2024-01-09 00:00:00", 1, "ACCOUNT_TAKEOVER"),
-            self.make_row("2024-01-10 00:00:00", 0, "ACCOUNT_TAKEOVER"),
+            self.make_row("2024-01-09 00:00:00", 1, "ACCOUNT_TAKEOVER", amount="100"),
+            self.make_row("2024-01-10 00:00:00", 0, "ACCOUNT_TAKEOVER", amount="2000"),
         ]
         result = calculate(rows)
-        self.assertEqual(result["per_scenario"]["ACCOUNT_TAKEOVER"]["positive_labels"], 1)
-        self.assertEqual(result["per_scenario"]["ACCOUNT_TAKEOVER"]["recall"], 0.0)
+        scenario = result["per_scenario"]["ACCOUNT_TAKEOVER"]
+        self.assertEqual(scenario["positive_labels"], 1)
+        self.assertEqual(scenario["true_positives"], 0)
+        self.assertEqual(scenario["false_positives"], 1)
+        self.assertEqual(scenario["recall"], 0.0)
 
     def test_rejects_non_binary_label(self):
         rows = [
