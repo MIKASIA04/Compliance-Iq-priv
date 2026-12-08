@@ -103,6 +103,18 @@ def validate_answer_support(answer, evidence_text, min_overlap=0.12, evidence_by
 
     unsupported = [item for item in checks if not item["supported_lexically"]]
     missing_citations = [item for item in checks if not item["has_citation"]]
+    # Mapping is an all-citations condition, not an any-citation condition.
+    # A sentence with one mapped and one unknown citation must still be
+    # surfaced for review.
+    unmapped_citation_items = [
+        {
+            "claim": item["claim"],
+            "citation": citation_check["citation"],
+        }
+        for item in checks
+        for citation_check in item["citation_checks"]
+        if not citation_check["mapped"]
+    ]
     unmapped_citations = [
         item for item in checks if item["has_citation"] and not item["citation_mapped"]
     ]
@@ -110,11 +122,12 @@ def validate_answer_support(answer, evidence_text, min_overlap=0.12, evidence_by
         "method": "claim_level_lexical_and_citation_screen",
         "is_lexically_supported": bool(checks) and not unsupported,
         "citation_complete": bool(checks) and not missing_citations,
-        "all_citations_mapped": not unmapped_citations,
+        "all_citations_mapped": not unmapped_citation_items,
         "checked_claims": len(checks),
         "unsupported_claims": unsupported,
         "claims_missing_citations": missing_citations,
         "claims_with_unmapped_citations": unmapped_citations,
+        "unmapped_citation_items": unmapped_citation_items,
         "claim_checks": checks,
         "limitation": (
             "Lexical overlap and citation mapping are screening signals only; "
