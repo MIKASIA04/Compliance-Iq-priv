@@ -55,7 +55,33 @@ def get_cors_origins(env) -> list[str]:
         raise RuntimeError("At least one CORS origin must be configured.")
     if production:
         for origin in origins:
-            parsed = urlsplit(origin)
-            if origin == "*" or parsed.scheme != "https" or not parsed.netloc or parsed.path or parsed.query or parsed.fragment or parsed.username or parsed.password:
-                raise RuntimeError("Production CORS_ORIGINS must contain exact HTTPS origins without paths or wildcards.")
+            try:
+                parsed = urlsplit(origin)
+                # Accessing .port validates that any supplied port is numeric
+                # and within the legal TCP port range.
+                port = parsed.port
+            except ValueError as exc:
+                raise RuntimeError(
+                    "Production CORS_ORIGINS must contain valid exact HTTPS origins."
+                ) from exc
+
+            hostname = parsed.hostname or ""
+            if (
+                parsed.scheme != "https"
+                or not parsed.netloc
+                or not hostname
+                or "*" in hostname
+                or any(character.isspace() for character in hostname)
+                or parsed.path
+                or parsed.query
+                or parsed.fragment
+                or parsed.username
+                or parsed.password
+                or (port is not None and not 1 <= port <= 65535)
+            ):
+                raise RuntimeError(
+                    "Production CORS_ORIGINS must contain exact HTTPS origins "
+                    "with valid hosts and ports, without paths, credentials, "
+                    "queries, fragments, or wildcards."
+                )
     return origins
