@@ -996,7 +996,11 @@ def chatbot_ask(
     db: Session = Depends(get_db),
 ):
     from ml.chatbot import answer_question
-    result = answer_question(body.question)
+
+    # Keep the API's default retrieval path offline from Neo4j. Graph-backed
+    # retrieval is not enabled by this route until its integration and
+    # source/version semantics have been independently validated.
+    result = answer_question(body.question, use_graph=False)
     return result
 
 
