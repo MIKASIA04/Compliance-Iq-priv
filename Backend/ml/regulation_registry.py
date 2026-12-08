@@ -203,33 +203,57 @@ def validate_registry():
     """Return structural errors; empty list means all static schema checks pass."""
     errors = []
     for key, record in INSTRUMENTS.items():
-        if key != record["document_id"]:
+        if key != record.get("document_id"):
             errors.append(f"{key}: key/document_id mismatch")
-        if not record["official_title"] or not record["source_url"]:
-            errors.append(f"{key}: missing title/source")
-        if not record["entity_scope"]:
+        if not record.get("official_title") or not record.get("source_url", "").startswith("https://"):
+            errors.append(f"{key}: missing title or HTTPS source")
+        scope = set(record.get("entity_scope", ()))
+        excluded = set(record.get("excluded_entities", ()))
+        if not scope:
             errors.append(f"{key}: empty entity scope")
-        for entity in (*record["entity_scope"], *record["excluded_entities"]):
+        if scope & excluded:
+            errors.append(f"{key}: entity is both included and excluded")
+        for entity in scope | excluded:
             if entity not in ENTITY_TYPES:
                 errors.append(f"{key}: unknown entity {entity}")
+        parsed_dates = {}
         for field in ("publication_date", "effective_from", "updated_as_of"):
             if record.get(field) is not None:
                 try:
-                    _date(record[field])
+                    parsed_dates[field] = _date(record[field])
                 except (TypeError, ValueError):
                     errors.append(f"{key}: invalid {field}")
-        for provision in record["provision_effectivity"]:
+        if (parsed_dates.get("effective_from") and parsed_dates.get("publication_date")
+                and parsed_dates["effective_from"] < parsed_dates["publication_date"]):
+            errors.append(f"{key}: commencement precedes publication")
+        for provision in record.get("provision_effectivity", ()):
             try:
-                _date(provision["default_effective_from"])
+                default_date = _date(provision["default_effective_from"])
+                publication = parsed_dates.get("publication_date")
+                if publication and default_date < publication:
+                    errors.append(f"{key}: provision commencement precedes publication")
+                if not provision.get("provision"):
+                    errors.append(f"{key}: provision missing identifier")
             except (KeyError, TypeError, ValueError):
                 errors.append(f"{key}: invalid provision commencement")
+
     for rel in SUCCESSION_RELATIONSHIPS:
-        if rel["successor_document_id"] not in INSTRUMENTS or rel["predecessor_document_id"] not in INSTRUMENTS:
+        successor = INSTRUMENTS.get(rel.get("successor_document_id"))
+        predecessor = INSTRUMENTS.get(rel.get("predecessor_document_id"))
+        if not successor or not predecessor:
             errors.append("succession relationship references unknown document")
-        if not rel["entity_scope"]:
+            continue
+        rel_scope = set(rel.get("entity_scope", ()))
+        if not rel_scope:
             errors.append("succession relationship has empty entity scope")
+        if not rel_scope.issubset(set(successor["entity_scope"]) & set(predecessor["entity_scope"])):
+            errors.append("succession relationship exceeds predecessor/successor scope")
+        if successor["family"] != predecessor["family"]:
+            errors.append("succession relationship crosses instrument families")
         try:
-            _date(rel["effective_from"])
-        except (TypeError, ValueError):
+            effective = _date(rel["effective_from"])
+            if effective < _date(successor["publication_date"]):
+                errors.append("succession date precedes successor publication")
+        except (KeyError, TypeError, ValueError):
             errors.append("succession relationship has invalid date")
     return errors
