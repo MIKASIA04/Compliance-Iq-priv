@@ -164,3 +164,45 @@ Official RBI source: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=131
 - Do not delete historical instruments or their source text: historical as-of retrieval and the RBI saving clause require retention of legacy content, with current-status metadata distinguished from historical validity and saved proceedings.
 
 No application code, registry, source PDFs, vector store, graph database, IFCB-10K, frozen model artifacts or frontend source was modified.
+
+
+## Addendum — transition-scope precision and status semantics (8 December 2026)
+
+### Do not conflate three different regulatory events
+
+The source review supports keeping these events distinct in the data model:
+
+1. **Withdrawal/repeal of listed circulars:** RBI/2025-26/100 withdraws the 9,445 circulars actually listed in its annex, effective 28 November 2025. Its saving clause preserves actions taken or initiated under those repealed materials.
+2. **Issue of an institution-specific consolidated KYC direction:** each 2025 KYC direction says that existing KYC directions/instructions/guidelines applicable to that institution class stand repealed, referring to RBI/2025-26/100. The wording is class-scoped; it does not identify one predecessor ID per entity in the clause.
+3. **Amendment of a current direction or cross-reference in another regulatory instrument:** these may update a paragraph or redirect references without being a wholesale supersession of the KYC direction itself.
+
+Suggested relationship vocabulary for a future schema (not yet implemented): `WITHDRAWN_BY` for a circular explicitly listed in the umbrella annex; `CLASS_SCOPE_REPEAL_NOTICE` for the entity-specific repeal clause; `AMENDS` for an amendment instrument; and `CROSS_REFERENCE_REDIRECTS_TO` for a separate instrument that changes a reference. Retain `SUPERSEDES` only where the source establishes a direct successor relationship for the same instrument/scope.
+
+### Explicit cross-reference for payment-system instructions
+
+RBI/2025-26/101 (CO.DPSS.POLC.No.S-955/02-30-010/2025-26), dated 28 November 2025, expressly repeals the 2016 KYC Master Direction and directs that references to it in instructions to Payment System Providers and Payment System Participants be read as references to the **Commercial Banks – KYC Directions, 2025**. Its annex updates cross-references in PPI and Payment Aggregator instructions, among others.
+
+This is a genuine, explicit cross-reference redirection for the stated payment-system instructions. It must not be misread as saying that every PPI issuer or every payment-system participant is itself a “Commercial Bank” for all purposes. The legal mechanism is a reference substitution within the specified instructions.
+
+Official RBI source: https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13171
+
+### Revised registry modelling recommendation
+
+For each canonical instrument, keep at least these independent fields:
+
+- `issued_on`: date the instrument was issued;
+- `effective_from`: verified commencement date (do not infer solely from the page's latest-update label);
+- `consolidated_as_of`: date of the version being represented;
+- `applicability_scope`: institution class and any express exclusions;
+- `amendments[]`: amendment instrument ID, issue/commencement date and affected paragraphs;
+- `withdrawal_event_id`: umbrella circular and annex entry, where applicable;
+- `saving_clause_ref`: exact paragraph and preserved matters;
+- `source_url` and `source_checksum`: exact source artifact provenance.
+
+Historical validity and current status must be resolved separately. A repealed instrument may remain relevant to actions, liabilities, investigations or proceedings preserved by a saving clause. The current-status resolver should not delete historical passages or label them universally irrelevant.
+
+### Remaining source gap
+
+The current public RBI withdrawal-annex HTML index can be searched for exact listed circular titles and identifiers, but a complete institution-by-institution predecessor mapping still requires a systematic export/review of all relevant KYC annex rows and comparison against each 2025 direction's repeal clause. This addendum records the exact evidence found so far; it does not claim that the predecessor map is complete.
+
+No production registry, extraction mapping, PDF corpus, ChromaDB, Neo4j, IFCB-10K, frozen model artifact or frontend source was modified.
