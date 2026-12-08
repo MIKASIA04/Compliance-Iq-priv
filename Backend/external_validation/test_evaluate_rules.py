@@ -135,3 +135,33 @@ class TestChronologicalRuleEvaluation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestExternalKycRuleExclusion(unittest.TestCase):
+    def test_external_evaluation_never_fires_undefined_kyc_rule(self):
+        """The evaluator must disable R004 rather than invent a KYC mapping."""
+        from unittest.mock import patch
+        from ml.rule_engine import check_rules as real_check_rules
+
+        rows = [
+            {
+                "transaction_id": f"tx-{day}",
+                "timestamp": f"2024-01-{day:02d} 00:00:00",
+                "sender_account": "A",
+                "amount": "100",
+                "fraud_label": "0",
+                "fraud_scenario": "NORMAL",
+            }
+            for day in range(1, 11)
+        ]
+        with patch(
+            "external_validation.evaluate_rules.check_rules",
+            wraps=real_check_rules,
+        ) as checked:
+            result = calculate(rows)
+
+        self.assertEqual(result["rules_included"], ["R001", "R002", "R003", "R005", "R006"])
+        self.assertEqual(result["excluded_rule"].split()[0], "R004")
+        self.assertEqual(checked.call_count, 2)
+        for call in checked.call_args_list:
+            self.assertIs(call.args[0]["kyc_verified"], True)
+            self.assertNotIn("R004", [finding.rule_id for finding in call.return_value])
