@@ -51,7 +51,11 @@ python -m external_validation.evaluate_rules --archive /path/to/mendeley_dataset
 
 The rule evaluator uses the final chronological 20% as the test partition, derives sender velocity using only strictly earlier transactions, excludes KYC rule R004 because the source mapping is undefined, and reports subgroup denominators and Wilson intervals. It does not load model/SHAP artifacts or connect to Neo4j/ChromaDB.
 
-The external-only model runners (`run_external_benchmark.py` and `run_network_benchmark.py`) are maintained in the separate external benchmark package referenced by the working paper. They use the same Mendeley ZIP and train only on the external chronological training partition. Record the exact runner version, dependency versions, dataset hash, seed, and output files when reproducing them.
+The working-paper results below refer to two external-only model runners (`run_external_benchmark.py` and `run_network_benchmark.py`). **Those runner source files are not present in this repository branch's tracked file tree at this revision.** The paper's saved metrics and the earlier experiment notes are not a substitute for executable source code. Therefore, the XGBoost/network results are documented historical experiment outputs, but they are not yet independently reproducible from this repository alone.
+
+Before describing those model results as fully reproducible, add the exact runner source (without changing IFCB artifacts), a pinned experiment requirements file, deterministic seed/configuration, dataset SHA-256 check, prediction-level test output, and a machine-readable metrics report. Preserve the chronological split, the exact 18 feature definitions and update order, and the threshold policy. Do not rewrite a new implementation and claim it reproduces the old numbers unless the outputs match on the same archive.
+
+The rules-only evaluator in this repository is separate and is reproducible using the commands above. It does not regenerate the XGBoost/network metrics.
 
 ## Existing external-only results (working-paper run)
 
