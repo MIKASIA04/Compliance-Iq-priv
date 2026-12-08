@@ -997,7 +997,7 @@ def escalate_alert(
         current_status = db.query(Alert.status).filter(Alert.id == alert_id).scalar()
         if current_status is None:
             raise HTTPException(status_code=404, detail="Alert not found.")
-        raise HTTPException(status_code=409, detail="Only open alerts can be escalated. Refresh the alert state.")
+        raise HTTPException(status_code=400, detail="Only open alerts can be escalated.")
 
     write_audit_log(db, "alert_escalated", f"Alert {alert_id} escalated", user_id=current_user.id)
     try:
