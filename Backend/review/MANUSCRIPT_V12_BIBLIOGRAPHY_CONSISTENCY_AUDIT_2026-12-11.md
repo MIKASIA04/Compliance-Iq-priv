@@ -33,3 +33,20 @@ Earlier status text in this repository refers to a 26-entry, 12-page manuscript.
 ## Evidence boundary
 
 The document was read from the generated DOCX and its rendered PDF in the working session. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifact, or frontend asset was accessed or changed. No live Flat-vs-Graph evaluation was run. The author-supplied 51-question results remain reported with their provenance and limitations; they were not independently reproduced by this audit.
+
+
+## Publisher/institutional metadata spot-check — 11 December 2026
+
+A source-level check was started against publisher/institutional records for the numbered scholarly references. The following entries have direct corroboration in this pass:
+
+| Ref. | Checked fields | Finding |
+|---|---|---|
+| 1 | Title, author list, journal, volume, pages, DOI | Matches institutional repository and PubMed metadata: *Information Systems*, vol. 54, pp. 209–234 (2015), DOI 10.1016/j.is.2015.02.007. PubMed spells the first author's full name Linh Thao Ly; the manuscript's initials L.T. are consistent. |
+| 2 | Title, journal, volume, pages, DOI, year | Matches available bibliographic metadata: *Future Generation Computer Systems*, vol. 159, pp. 161–171 (2024), DOI 10.1016/j.future.2024.05.027. |
+
+Sources for this spot-check:
+- Institutional record for ref. 1: https://bia.unibz.it/esploro/outputs/journalArticle/Compliance-monitoring-in-business-processes-Functionalities/991005964844801241
+- PubMed record for ref. 1: https://pubmed.ncbi.nlm.nih.gov/26635430/
+- Bibliographic record for ref. 2: https://app.cochat.ai/papers/10.1016/j.future.2024.05.027
+
+**Scope limitation:** this pass verifies only refs. 1–2. It does not close the source-by-source audit for refs. 3–32. Ref. 2's cited record is an aggregated bibliographic source rather than the publisher landing page, so the final publisher-level check is still recommended. Keep R2-10/E3 partly open until the remaining entries are checked against publisher or official records.
