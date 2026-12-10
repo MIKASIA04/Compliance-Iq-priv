@@ -1,7 +1,13 @@
 """Generate anchor questions and a non-blocking phrase-presence diagnostic report.
 A zero exit status means the diagnostic ran; it does not mean all anchors matched or were
 semantically/legal validated. See README_ANCHOR_AUDIT.md. Run from Backend."""
-import json, re, sys
+import argparse, json, re, sys
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Generate the offline retrieval question set.")
+parser.add_argument("--questions-only", action="store_true", help="Write the question JSON and exit without reading data/chunks.json.")
+parser.add_argument("--output", default="data/eval/questions.json", help="Output JSON path (default: data/eval/questions.json).")
+args = parser.parse_args()
 
 def norm(s):
     # Remove OCR/PDF footnote markers inserted immediately before bracketed text (e.g. 1[proceeds).
@@ -45,9 +51,9 @@ P = "pmla_2002"
 add("P01","pmla","direct","What is the offence of money-laundering under PMLA?",anchors=["process or activity connected with the proceeds of crime including its concealment, possession, acquisition or use and projecting or claiming it as untainted property"],cur=P)
 add("P02","pmla","direct","What transaction records must a reporting entity maintain under PMLA?",anchors=["maintain a record of all transactions, including information relating to transactions covered under clause (b), in such manner as to enable it to reconstruct individual transactions"],cur=P)
 add("P03","pmla","direct","For how long must transaction records be maintained under Section 12 of PMLA?",anchors=["maintained for a period of five years from the date of transaction between a client and the reporting entity"],cur=P)
-add("P04","pmla","direct","What presumption applies to proceeds of crime in proceedings under Section 24 of PMLA?",anchors=["the Authority or Court shall, unless the contrary is proved, presume that such proceeds of crime are involved in money-laundering"],cur=P)
+add("P04","pmla","direct","What presumption applies to proceeds of crime in proceedings under Section 24 of PMLA?",anchors=["in the case of a person charged with the offence of money-laundering under section 3, the Authority or Court shall, unless the contrary is proved, presume that such proceeds of crime are involved in money-laundering"],cur=P)
 add("P05","pmla","direct","How is an Adjudicating Authority appointed under PMLA?",anchors=["the Central Government shall, by notification, appoint an Adjudicating Authority"],cur=P)
-add("P06","pmla","direct","When may an authority exercise the power of survey under PMLA?",anchors=["at which any act constituting the commission of such offence is carried on"],cur=P)
+add("P06","pmla","direct","When may an authority exercise the power of survey under PMLA?",anchors=["where an authority, on the basis of material in his possession, has reason to believe (the reasons for such belief to be recorded in writing) that an offence under section 3 has been committed, he may enter any place"],cur=P)
 add("P07","pmla","direct","What may an authorised officer do during a search under PMLA?",anchors=["enter and search any building, place, vessel, vehicle or aircraft where he has reason to suspect that such records or proceeds of crime are kept"],cur=P)
 add("P08","pmla","direct","What recorded belief is required before an authorised officer may arrest a person under PMLA?",anchors=["reason to believe (the reason for such belief to be recorded in writing) that any person has been guilty"],cur=P)
 add("P09","pmla","direct","What bail restriction applies to a person accused of an offence under PMLA?",anchors=["no person accused of an offence under this Act shall be released on bail or on his own bond unless"],cur=P)
@@ -95,8 +101,15 @@ add("F04","fraud","temporal","What is a Red Flagged Account?",anchors_cur=["Red 
 add("F05","fraud","temporal","How often must the Board review the Fraud Risk Management Policy?",anchors_cur=["at least once in three years"],cur=F,enabled=False)
 add("F06","fraud","temporal","What is the date of detection to be reported in the Fraud Monitoring Return?",anchors_cur=["to be reported in FMR, is the actual date when the fraud"],cur=F,enabled=False)
 
-json.dump(Q, open("data/eval/questions.json","w",encoding="utf-8"), indent=2, ensure_ascii=False)
+output_path = Path(args.output)
+output_path.parent.mkdir(parents=True, exist_ok=True)
+with output_path.open("w", encoding="utf-8") as output_file:
+    json.dump(Q, output_file, indent=2, ensure_ascii=False)
 print(len(Q), "questions;", sum(q["enabled"] for q in Q), "enabled")
+print(sum(q["family"] != "none" for q in Q), "in-scope questions;", sum(q["family"] == "none" for q in Q), "out-of-corpus questions")
+if args.questions_only:
+    print("Question-only mode: regulatory corpus was not read.")
+    sys.exit(0)
 
 # ---- schema-aware source-presence verification (repository chunks use source/section/status) ----
 try:
@@ -114,7 +127,15 @@ for c in chunks:
 source_aliases = {
     "pmla_2002": ["pmla2002"],
     "dpdp_2023": ["dpdp2023"],
-    "rbi_kyc_2025": ["rbikycmasterdirection"],
+    # The legacy checked-in KYC chunks use a generic "Rbi Kyc Master Direction"
+    # label and contain the 2016 Master Direction. They must NEVER satisfy a
+    # current-version 2025 lookup. Only a separately identified 2025 source
+    # label may satisfy this alias list.
+    "rbi_kyc_2025": [
+        "rbicommercialbankskyc2025",
+        "rbicommercialbanksknowyourcustomerdirections2025",
+        "rbikycdirections2025commercialbanks",
+    ],
     "rbi_kyc_2016": ["rbikycmasterdirection"],
 }
 bad = 0
@@ -135,4 +156,4 @@ for q in Q:
         check(q["id"], "current", q["anchors_current"], "rbi_kyc_2025")
 print("anchor presence diagnostic:", "all phrases found" if bad == 0 else f"{bad} unmatched phrase(s)")
 print("NOTE: this is report-only; a successful run means execution completed, not that anchors passed validation.")
-print("NOTE: KYC source label is not version-specific; phrase presence cannot establish 2016/2025 provenance.")
+print("NOTE: 2025 KYC anchors are checked only against explicitly versioned Commercial Banks 2025 source labels; generic legacy KYC labels cannot satisfy current-version checks.")
