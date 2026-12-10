@@ -281,3 +281,14 @@ Official sources:
 - 18 September 2026 amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
 - 27 November 2026 Second Amendment: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx?Id=13763
 - RBI press release listing the 27 November 2026 KYC amendment family: https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64062
+
+
+## Manuscript v12 audit update — 11 December 2026
+
+The generated anonymous manuscript v12 was inspected directly (DOCX plus LibreOffice PDF render). It contains 32 numbered bibliography entries, not 26; all 32 have at least one in-text numeric citation. The in-text citation scan found no citation numbers outside the 1–32 bibliography range. The rendered PDF is 13 A4 pages. A separate audit note is committed at `Backend/review/MANUSCRIPT_V12_BIBLIOGRAPHY_CONSISTENCY_AUDIT_2026-12-11.md`.
+
+This closes the structural citation-coverage portion of R2-8 for v12. It does **not** close R2-10 or E3: every publisher DOI/URL, author/title, venue, volume, issue, page/article number and regulatory instrument/amendment detail still requires source-by-source verification. R2-7/E7 also remain subject to the actual publisher template and page limit; the 13-page A4 render is a layout observation, not template certification.
+
+The manuscript's 51-question Flat-vs-Graph figures are present as author-supplied results. No raw per-question run or live 63-question evaluation was performed in this audit. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifact or frontend asset was accessed or modified.
+
+The older statements above describing a 26-entry, 12-page manuscript refer to an earlier copy and are superseded by this v12 audit. Do not use those older counts for the current manuscript.
