@@ -265,3 +265,17 @@ Official source links:
 - 27 November 2026 Second Amendment: https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13763&Mode=0
 
 These checks are recorded as source-text verification by the authors. They are not legal sign-off.
+
+
+## Primary-source paragraph evidence ledger update — 11 December 2026
+
+The 20 Commercial Banks KYC anchor rows now include mapped paragraph references and concise supporting context excerpts from the RBI HTML page view, with page-line locator notes. The mapping separates definitions from operative requirements where needed (for example V-CIP definition vs process; Designated Director definition vs paragraph 14; shell-bank definition vs correspondent restrictions; CKYCR definition vs paragraph 65; UCIC paragraphs 70–71). This is source-location evidence, not legal/semantic adjudication.
+
+**Version caveat:** the RBI HTML page view retrieved in this pass still labels itself updated 29 December 2025. The official RBI source record/search result identifies a later consolidated page updated 27 November 2026, and official notices separately record the 18 September 2026 and 27 November 2026 amendments. The latest amendment texts have not yet been fully overlaid against every anchor row. Therefore the ledger status is explicitly BASE_OFFICIAL_RBI_TEXT_PARAGRAPH_LOCATED; LATEST_AMENDMENT_OVERLAY_RECONCILIATION_PENDING. Do not report 20/20 as fully verified against the latest consolidated 27 November 2026 text.
+
+Corrections made during this pass:
+- K07 Designated Director: definition is C.5(1)(vii); paragraph 14(1)–(3) contains nomination, notification and no-Principal-Officer restrictions.
+- K19 third-party CDD: paragraph 22(5) is the ultimate-responsibility clause within the paragraph 22 third-party reliance conditions.
+- K18 CKYCR: the 29 December 2025 amendment inserts an explanation after paragraph 65(10) concerning uploader identity/address verification and the relying bank's continuing CDD responsibility.
+
+All 20 current anchors are scoped only to the Commercial Banks Direction under paragraph 3. The 180-pair concept/entity matrix remains not scored / future work. The checked-in retrieval corpus remains 69 KYC chunks from the 2016 Master Direction; no 2025 source ingestion or live evaluation was performed. No Neo4j, ChromaDB, IFCB-10K, frozen model or SHAP artifact was accessed or changed.
