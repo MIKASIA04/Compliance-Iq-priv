@@ -185,3 +185,8 @@ The latest PR validation for commit `8a2ee818c2469b860929b5cd838cb6718684906e` c
 - Automated regulatory anchor audit: workflow run `48581928902`, job `anchor-audit`, conclusion `success`.
 
 This confirms the repository's configured CI jobs passed for that commit. It does not constitute human legal/semantic validation of the golden anchors or prove full regulatory coverage.
+
+
+## KYC source verification correction — 10 December 2026
+
+Correction to the earlier R1h wording: the official RBI **Commercial Banks – Know Your Customer Directions, 2025** does exist (RBI/DOR/2025-26/169; dated 28 November 2025; updated 29 December 2025), at https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141. All 20 current KYC anchors in the committed source-verification ledger were located in this official instrument and mapped to paragraph references in the CSV. This verifies the Commercial Banks wording only; paragraph 3 limits the instrument to Commercial Banks and excludes SFBs, Payment Banks and LABs. The repository's 69 indexed KYC chunks still represent the 2016 Master Direction, so retrieval-corpus ingestion remains outstanding. The desk review is not qualified human legal sign-off, and the 180 entity-specific candidate pairs remain unscored for the other institution classes.
