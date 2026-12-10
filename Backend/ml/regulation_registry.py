@@ -1,6 +1,6 @@
 """Offline, entity-scoped regulatory metadata resolver. No graph or vector-store I/O."""
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime
 
 ENTITY_TYPES = frozenset({
     "commercial_bank", "small_finance_bank", "payments_bank",
@@ -114,6 +114,8 @@ SUCCESSION_RELATIONSHIPS = (
 
 
 def _date(value):
+    if isinstance(value, datetime):
+        return value.date()
     if isinstance(value, date):
         return value
     if not isinstance(value, str):
