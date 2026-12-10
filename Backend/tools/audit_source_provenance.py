@@ -1,8 +1,10 @@
 """Read-only source-provenance audit for ComplianceIQ.
 
-This utility does not rewrite chunks.json, PDFs, ChromaDB, Neo4j, or model files.
 Run from Backend/: python tools/audit_source_provenance.py
 Optional: --chunks data/chunks.json --pdf-dir data/regulations --out results/source_provenance
+
+The audit inventories evidence and fails closed. It never edits source files or
+connects to ChromaDB/Neo4j.
 """
 from __future__ import annotations
 
@@ -10,12 +12,11 @@ import argparse
 import csv
 import hashlib
 import json
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-# Only exact, edition-specific labels are mapped. Generic labels fail closed.
 EXACT_SOURCE_IDS = {
     "pmla 2002": "pmla_2002",
     "prevention of money laundering act 2002": "pmla_2002",
@@ -24,13 +25,12 @@ EXACT_SOURCE_IDS = {
     "rbi kyc master direction 2016": "rbi_kyc_2016",
     "rbi kyc master direction 2023": "rbi_kyc_2023_legacy",
     "commercial banks kyc directions 2025": "rbi_commercial_banks_kyc_2025",
+    "commercial banks kyc 2025": "rbi_commercial_banks_kyc_2025",
     "reserve bank of india commercial banks know your customer directions 2025": "rbi_commercial_banks_kyc_2025",
 }
 AMBIGUOUS_SOURCE_LABELS = {
-    "rbi kyc master direction",
-    "rbi kyc master directions",
-    "rbi kyc direction",
-    "rbi kyc",
+    "rbi kyc master direction", "rbi kyc master directions",
+    "rbi kyc direction", "rbi kyc",
 }
 
 
@@ -51,101 +51,151 @@ def classify_source(label: Any) -> tuple[str, str]:
     return "", "UNMAPPED_SOURCE_LABEL"
 
 
-def load_chunks(path: Path) -> list[dict]:
+def _read_json(path: Path, default: Any) -> Any:
     if not path.exists():
-        return []
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, list):
-        raise ValueError(f"{path} must contain a JSON array")
-    return [item for item in payload if isinstance(item, dict)]
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def audit(pdf_dir: Path, chunks_path: Path, manifest_path: Path) -> dict:
+    """Return a deterministic, read-only audit summary for tests and callers."""
+    chunks = _read_json(chunks_path, [])
+    manifest = _read_json(manifest_path, [])
+    if not isinstance(chunks, list) or not isinstance(manifest, list):
+        raise ValueError("chunks and source manifest must both be JSON arrays")
+
+    pdf_hashes = {}
+    if pdf_dir.exists():
+        for pdf in pdf_dir.rglob("*.pdf"):
+            pdf_hashes[pdf.name] = sha256_file(pdf)
+
+    manifest_by_id = {
+        str(row.get("document_id", "")): row
+        for row in manifest if isinstance(row, dict) and row.get("document_id")
+    }
+    file_hash_mismatches = []
+    for row in manifest:
+        if not isinstance(row, dict):
+            continue
+        filename = str(row.get("source_file", ""))
+        expected = str(row.get("source_file_sha256", "")).lower()
+        actual = pdf_hashes.get(Path(filename).name)
+        if filename and expected and actual and expected != actual:
+            file_hash_mismatches.append({
+                "source_file": filename, "expected_sha256": expected,
+                "actual_sha256": actual, "document_id": row.get("document_id", ""),
+            })
+        elif filename and expected and not actual:
+            file_hash_mismatches.append({
+                "source_file": filename, "expected_sha256": expected,
+                "actual_sha256": None, "document_id": row.get("document_id", ""),
+                "issue": "manifest source file not found",
+            })
+
+    ambiguous_kyc_labels = []
+    chunk_metadata_issues = []
+    unmapped_labels = []
+    for index, chunk in enumerate(chunks):
+        if not isinstance(chunk, dict):
+            chunk_metadata_issues.append(f"chunk {index}: not an object")
+            continue
+        label = chunk.get("source", chunk.get("regulation_id", ""))
+        _, classification = classify_source(label)
+        if classification == "AMBIGUOUS_EDITION_FAIL_CLOSED":
+            ambiguous_kyc_labels.append({"index": index, "source_label": str(label)})
+        elif classification == "UNMAPPED_SOURCE_LABEL":
+            unmapped_labels.append({"index": index, "source_label": str(label)})
+
+        immutable_id = (chunk.get("document_id") or chunk.get("source_id")
+                        or chunk.get("regulation_id"))
+        if not immutable_id:
+            chunk_metadata_issues.append(f"chunk {index}: no immutable document/source ID")
+        locator_fields = ("page", "page_number", "paragraph", "paragraph_label",
+                          "paragraph_index", "source_locator")
+        if not any(chunk.get(key) not in (None, "") for key in locator_fields):
+            chunk_metadata_issues.append(f"chunk {index}: no page/paragraph locator")
+
+    issues = bool(file_hash_mismatches or ambiguous_kyc_labels or
+                  chunk_metadata_issues or unmapped_labels or not pdf_hashes or
+                  not manifest_by_id)
+    return {
+        "status": "NEEDS_SOURCE_REMEDIATION" if issues else "STRUCTURAL_PASS_ONLY",
+        "pdf_count": len(pdf_hashes),
+        "chunk_count": len(chunks),
+        "manifest_document_count": len(manifest_by_id),
+        "ambiguous_kyc_labels": ambiguous_kyc_labels,
+        "unmapped_source_labels": unmapped_labels,
+        "file_hash_mismatches": file_hash_mismatches,
+        "chunk_metadata_issues": chunk_metadata_issues,
+        "mutates_chunks": False,
+        "connects_to_chroma": False,
+        "connects_to_neo4j": False,
+        "limitations": [
+            "A source label is not proof of document identity.",
+            "A matching local hash does not independently prove official-source authenticity.",
+            "The audit checks metadata presence, not legal applicability or semantic correctness.",
+        ],
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chunks", type=Path, default=Path("data/chunks.json"))
     parser.add_argument("--pdf-dir", type=Path, default=Path("data/regulations"))
+    parser.add_argument("--manifest", type=Path, default=Path("data/regulations/source_manifest.json"))
     parser.add_argument("--out", type=Path, default=Path("results/source_provenance"))
     args = parser.parse_args()
 
-    now = datetime.now(timezone.utc).isoformat()
+    chunks = _read_json(args.chunks, [])
+    manifest = _read_json(args.manifest, [])
+    report = audit(args.pdf_dir, args.chunks, args.manifest)
     args.out.mkdir(parents=True, exist_ok=True)
 
-    chunks = load_chunks(args.chunks)
-    by_label: dict[str, list[dict]] = defaultdict(list)
-    for index, chunk in enumerate(chunks):
-        label = str(chunk.get("source", chunk.get("regulation_id", ""))).strip()
-        by_label[label].append({"index": index, "chunk": chunk})
-
+    label_counts = Counter(
+        str(row.get("source", row.get("regulation_id", "")))
+        for row in chunks if isinstance(row, dict)
+    )
     label_rows = []
-    for label, entries in sorted(by_label.items(), key=lambda pair: pair[0].lower()):
-        document_id, status = classify_source(label)
-        sections = sorted({str(e["chunk"].get("section", "")) for e in entries})
+    for label, count in sorted(label_counts.items(), key=lambda item: item[0].lower()):
+        document_id, classification = classify_source(label)
         label_rows.append({
-            "source_label": label,
-            "chunk_count": len(entries),
+            "source_label": label, "chunk_count": count,
             "candidate_document_id": document_id,
-            "classification": status,
-            "sections_sample": sections[:20],
-            "edition_verified": False,
-            "source_sha256_bound": False,
+            "classification": classification,
+            "edition_verified": False, "source_sha256_bound": False,
         })
 
     pdf_rows = []
     if args.pdf_dir.exists():
         for pdf in sorted(args.pdf_dir.rglob("*.pdf")):
-            row = {
+            pdf_rows.append({
                 "filename": str(pdf.relative_to(args.pdf_dir)),
-                "size_bytes": pdf.stat().st_size,
-                "sha256": sha256_file(pdf),
-                "document_id": "",
-                "official_source_url": "",
-                "publication_date": "",
-                "edition_verified": False,
-                "note": "Hash inventory only; manually bind to an official RBI/Gazette source record.",
-            }
-            try:
-                from pypdf import PdfReader
-                reader = PdfReader(str(pdf))
-                meta = reader.metadata or {}
-                row["pdf_title_metadata"] = str(meta.get("/Title", "") or "")
-                row["page_count"] = len(reader.pages)
-            except ImportError:
-                row["pdf_title_metadata"] = "pypdf unavailable; metadata not read"
-            except Exception as exc:
-                row["pdf_title_metadata"] = f"metadata_read_error: {type(exc).__name__}"
-            pdf_rows.append(row)
+                "size_bytes": pdf.stat().st_size, "sha256": sha256_file(pdf),
+                "document_id": "", "official_source_url": "",
+                "publication_date": "", "edition_verified": False,
+                "note": "Hash inventory only; bind manually to an official source manifest record.",
+            })
 
     summary = {
         "audit_type": "READ_ONLY_SOURCE_PROVENANCE_INVENTORY",
-        "generated_at_utc": now,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        **report,
         "chunks_path": str(args.chunks),
-        "chunks_found": args.chunks.exists(),
-        "chunk_count": len(chunks),
+        "manifest_path": str(args.manifest),
         "pdf_directory": str(args.pdf_dir),
-        "pdf_count": len(pdf_rows),
         "source_label_count": len(label_rows),
         "source_label_status_counts": dict(Counter(row["classification"] for row in label_rows)),
-        "limitations": [
-            "A source label is not proof of document identity.",
-            "Exact label matches are candidates only until bound to an official source file hash.",
-            "Generic KYC labels are deliberately classified as edition-ambiguous.",
-            "PDF hashes do not prove RBI/Gazette authenticity; official URL and document metadata require manual verification.",
-            "No chunk, PDF, vector-store, graph, model, or dataset was modified.",
-        ],
+        "source_corpus_modified": False,
     }
-
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     (args.out / "source_labels.json").write_text(json.dumps(label_rows, indent=2), encoding="utf-8")
     (args.out / "pdf_hash_inventory.json").write_text(json.dumps(pdf_rows, indent=2), encoding="utf-8")
-
     with (args.out / "source_labels.csv").open("w", newline="", encoding="utf-8") as stream:
         fields = ["source_label", "chunk_count", "candidate_document_id", "classification",
                   "edition_verified", "source_sha256_bound"]
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
-        for row in label_rows:
-            writer.writerow({key: row[key] for key in fields})
-
+        writer.writerows(label_rows)
     print(json.dumps(summary, indent=2))
     print(f"Reports written to {args.out}; source corpus was not modified.")
     return 0
