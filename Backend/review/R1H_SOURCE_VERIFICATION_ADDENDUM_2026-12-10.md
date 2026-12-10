@@ -215,3 +215,32 @@ The amendment chain must be included in source validation:
 The earlier ledger update overstated the maturity of the 20-row desk review. The current consolidated page and amendments are now identified, but each exact anchor-to-paragraph mapping still needs a full-text recheck against the consolidated current instrument and relevant amendments. Accordingly, all 20 current KYC rows have been downgraded to `OFFICIAL_SOURCE_CANDIDATE_MATCH_PENDING_FULL_PARAGRAPH_AUDIT`; their paragraph mappings are preliminary, not legal validation. The earlier assertion that all 20 were fully source/paragraph verified should not be relied on.
 
 The consolidated instrument's paragraph 3 limits its applicability to Commercial Banks and excludes Small Finance Banks, Payment Banks and Local Area Banks. The other entity-specific instruments need their own version/amendment checks. The 69 KYC chunks in the checked-in corpus still represent the 2016 Master Direction; the 2025 source has not been ingested into the retrieval corpus. No Neo4j, ChromaDB, IFCB-10K, frozen model or SHAP artifact was accessed or changed.
+
+
+## Author decision and current KYC/R1e disposition — 10 December 2026 (authoritative correction)
+
+Adwita has confirmed the intended source scope and evaluation treatment:
+
+- Validate the 20 current KYC anchors **only against the Commercial Banks – Know Your Customer Directions, 2025**. This is a Commercial Banks-only source check, not an all-entity claim.
+- Keep the 180 concept × entity pairs **not scored / future work**. No scores or validation claims are assigned to those pairs.
+- Describe the work as **source-text verification by the authors**. Do not call it legal sign-off, legal certification, or qualified legal review.
+- P04, P06 and the DPDP source checks are described as source-text checks by the authors, not legal sign-off.
+
+### Current source and amendment chain
+
+The official RBI consolidated page identifies RBI/DOR/2025-26/169, dated 28 November 2025, updated as on **27 November 2026**: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141
+
+The relevant amendment chain is:
+1. 29 December 2025, RBI/2025-26/166, DOR.AML.REC.370/14.01.002/2025-26 — immediate effect; adds the paragraph 65 CKYCR explanation on the last uploading/updating RE's identity/address verification responsibility and the relying bank's continuing CDD responsibility. Official notice: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13242
+2. 18 September 2026, RBI/2026-27/257, DOR.AML.REC.226/14.01.002/2026-27 — immediate effect; extends the certified-copy alternative to Foreign Portfolio Investors. Official notice: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
+3. 27 November 2026, RBI/2026-27/311, DoR.AML.REC.No.263/14-01-001/2026-27 — inserts debit-hold, highly suspicious account and money-mule definitions and a time-bound SOP; effective 1 July 2027 or earlier date chosen by a bank. Official notice: https://www.rbi.org.in/scripts/notificationuser.aspx/upload/notification/upload/NotificationUser.aspx?Id=13763&Mode=0
+
+Paragraph 3 of the consolidated Directions defines the scope as Commercial Banks and expressly excludes Small Finance Banks, Payment Banks and Local Area Banks. The 20-anchor check must therefore not be generalized to the other eight entity classes.
+
+### Evidence and completion boundary
+
+The official current instrument and all three amendments are now identified. However, the complete consolidated text could not be reliably extracted in this run for a line-by-line recheck of every one of the 20 candidate paragraph mappings. The CSV's paragraph references remain **candidate mappings pending full paragraph/context recheck**, not a completed 20/20 source-text verification. Do not claim 20/20 verified until that exact text comparison is recorded.
+
+The checked-in `Backend/data/chunks.json` still contains the 2016 Master Direction KYC material, not the 2025 Commercial Banks Directions. The existing R1e Flat-vs-Graph table is author-supplied and its "current version" comparison cannot be represented as current Commercial Banks 2025 KYC retrieval evidence. No safe, reproducible 51-question raw KYC slice was available in the branch to rerun against a separately prepared 2025 corpus; no live Neo4j or ChromaDB access is permitted. Accordingly, report the KYC current-version retrieval comparison as **not rerun against the 2025 Commercial Banks Directions** and state this explicitly as a limitation in manuscript Section 5.3. Do not silently reuse the old 2016-index result.
+
+No 2025 source was inserted into the live corpus, and no Neo4j, ChromaDB, IFCB-10K, frozen model or SHAP artifact was accessed or changed. The 180-pair matrix remains **not scored / future work**.
