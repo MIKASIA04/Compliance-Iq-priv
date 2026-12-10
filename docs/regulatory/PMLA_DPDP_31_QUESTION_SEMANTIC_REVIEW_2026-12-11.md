@@ -1,0 +1,98 @@
+# PMLA and DPDP question/anchor semantic review
+
+**Date:** 11 December 2026  
+**Scope:** P01–P15 (Prevention of Money-Laundering Act, 2002) and D01–D16 (Digital Personal Data Protection Act, 2023) in `Backend/data/eval/make_questions.py`.  
+**Purpose:** review question/anchor alignment, legal-context completeness and date-sensitive applicability before these items are used as retrieval gold labels.
+
+## Status and limits
+
+This is an offline technical question-design review, not legal advice or human compliance sign-off. It inspects the benchmark strings and flags where a short phrase is insufficient to establish a complete answer. It does not establish that the indexed source chunks are complete, current, correctly versioned or retrievable.
+
+**Critical DPDP commencement qualification:** the Act's commencement notification G.S.R. 843(E), dated 13 November 2025, phases commencement. Sections 2 and 18–26, 35, 38–43 and parts of section 44 commenced on publication; section 6(9) and section 27(1)(d) commenced one year later; sections 3–17 and the remaining listed provisions commence eighteen months after publication (13 May 2027). Accordingly, as at this review date (11 December 2026), the DPDP definitions in section 2 are in force, but the substantive duties in sections 3–17 represented by many D04–D15 questions are not yet in force. Do not describe these as currently operative compliance duties before their notified commencement. The benchmark must store provision-level commencement metadata and an as-of date. Official Gazette: https://egazette.gov.in/WriteReadData/2025/267647.pdf
+
+The Digital Personal Data Protection Rules, 2025 also have phased commencement under Rule 1(2)–(4); Rules 3, 5–16, 22 and 23 commence eighteen months after publication. Official Gazette: https://egazette.gov.in/WriteReadData/2025/267650.pdf
+
+## PMLA P01–P15 review
+
+| ID | Existing focus | Review finding / required context | Evaluation treatment |
+|---|---|---|---|
+| P01 | Offence of money-laundering | The anchor captures the amended section 3 proceeds-of-crime phrase, but omits the opening conduct elements (attempts, knowingly assists, is a party or is actually involved) and the 2019 Explanation's continuing-activity clarification. | Require the full section 3 test; do not score the excerpt alone as a complete answer. |
+| P02 | Transaction records to be maintained | Question and section 12 anchor align broadly. The answer must distinguish transaction records from client identity/account-file records and include prescribed information sufficient to reconstruct individual transactions. | Keep; gold evidence should identify the record categories and prescribed particulars, not just repeat “all transactions”. |
+| P03 | Transaction record retention period | The five-year phrase is aligned to transaction records, but must not be generalized to every record type. The client identity/account-file retention rule is separately measured from the end of the business relationship or account closure, whichever is later, under the applicable Rules. | Keep narrowly scoped to transaction records; explicitly contrast other record classes in answer rubric. |
+| P04 | Presumption under section 24 | Anchor is directionally correct but needs the statutory trigger: where proceeds of crime or property are found in possession/control of a person in proceedings relating to proceeds of crime, the Authority/Court shall presume involvement unless contrary is proved. | Keep; require trigger and rebuttable nature, not an unqualified presumption. |
+| P05 | Appointment of Adjudicating Authority | The anchor is too short to capture the statutory composition/qualification and appointment framework. | Keep only as a narrow appointment question; gold answer should cite section 6 and any applicable notification/appointment details separately. |
+| P06 | Power of survey | Low-overlap flag is justified: the current anchor fragment (“at which any act constituting…”) is not the operative survey threshold by itself. | Expand gold evidence to Section 16(1): material in the authorised officer's possession, reasons to believe recorded in writing that an offence under Section 3 has been committed, the officer's assigned area (or authorisation by the officer assigned that area), and the statutory place/activity conditions. Include the related survey powers and limits. |
+| P07 | Search power | The anchor captures a location/search phrase but omits the preconditions and safeguards for search under section 17, including recorded reasons to believe, authorisation, and statutory handling/retention requirements. | Keep; score full section 17 conditions, not mere power to enter/search. |
+| P08 | Arrest | “Reason to believe” and written recording are necessary but not the whole section 19 procedure. The answer should include communication of grounds and production before the appropriate court within the statutory period, alongside the applicable authorisation requirement. | Keep; gold rubric must include procedural safeguards and avoid presenting the threshold alone as sufficient. |
+| P09 | Bail restriction | Anchor identifies section 45's twin conditions but not their full operation, including the Public Prosecutor opportunity and the court's satisfaction tests, and the statutory exceptions/provisos and constitutional interpretation context. | Keep; answer rubric must capture both conditions and applicable exceptions; avoid simplistic “non-bailable” only. |
+| P10 | Company officers' liability | Anchor captures the “in charge of and responsible to” test, but section 70 also has the company-liability rule and due-diligence / lack-of-knowledge defence; directors/managers/secretaries/other officers can be covered where consent, connivance or neglect is proved. | Keep; require statutory defences and officer-specific limb. |
+| P11 | Provisional attachment duration | 180 days is a maximum period, not an automatic attachment period. Under the third proviso to Section 5(1), exclude any period during which the High Court stays the proceedings and allow a further period not exceeding 30 days from vacation of the stay. Also include the reason-to-believe/recorded-material threshold and adjudication/confirmation mechanics. | Keep; gold answer should state maximum and distinguish provisional attachment from subsequent adjudication/confirmation. |
+| P12 | Adjudicating Authority civil-court powers | Anchor is generic and omits the enumerated procedural powers under section 11 (summons, attendance, discovery/production, evidence on affidavit, commissions and prescribed matters). | Keep; require examples of powers and the limited statutory purpose. |
+| P13 | Reporting entity identity verification | Map this identity-verification duty to Section 11A(1)(a), not Section 12. The answer must include both clients and beneficial owners, prescribed manner and applicable PML Rules/KYC framework. | Keep; do not treat this bare sentence as a full operational CDD standard. |
+| P14 | Imprisonment range | “3 to 7 years” is only the general range. Section 4 provides a possible extension to 10 years where proceeds relate to an offence specified in paragraph 2 of Part A of the Schedule; a fine is also prescribed. | Retain “general” in the question and require the NDPS-related statutory exception and fine in the answer. |
+| P15 | Special Courts | Anchor captures designation of Courts of Session but omits the Central Government's consultation with the Chief Justice of the High Court and the statutory trial/jurisdiction framework in section 43–44. | Keep; answer should distinguish designation from jurisdiction and trial powers. |
+
+### PMLA anchor-audit flags
+
+The checked-in 71-record triage report flags P01 and P06 for low question-overlap. The review confirms P06's phrase is too fragmentary to serve as a complete evidence span. P01's lexical overlap flag is not a reason to weaken the anchor; it needs full section 3 coverage. No PMLA phrase is listed among the 13 not-found records in that report. Phrase presence is not semantic validation.
+
+## DPDP D01–D16 review
+
+| ID | Existing focus | Review finding / required context | Evaluation treatment |
+|---|---|---|---|
+| D01 | Data Fiduciary definition | Section 2 definition is appropriately targeted; “alone or in conjunction” and purpose/means determination are essential. | Keep; section 2 is in force as at review date. |
+| D02 | Data Principal definition | Correctly targets the individual to whom personal data relates. | Keep; section 2 is in force. |
+| D03 | Personal data definition | Correctly targets identifiable individual-related data; avoid narrowing to directly identifying data only. | Keep; section 2 is in force. |
+| D04 | Personal data breach | Definition anchor is appropriate but should preserve both unauthorised processing and accidental disclosure/acquisition/sharing/use/alteration/destruction/loss of access. The related section 8 breach-notice duties have a later commencement date. | Keep as a definition question; distinguish definition (section 2) from not-yet-commenced operational duties (section 8). |
+| D05 | Notice contents | Anchor is incomplete: section 5 requires an itemised description of personal data and specified purpose, manner to exercise rights and make complaint, and prescribed information/links. | Expand expected evidence; section 5 is not in force until 13 May 2027. |
+| D06 | Legitimate use under section 7(a) | Anchor omits that the Data Principal voluntarily provided personal data for the specified purpose and has not indicated refusal to such use. | Expand answer rubric; section 7 is not in force until 13 May 2027. |
+| D07 | Child tracking/targeted advertising | Prohibition is not absolute: section 9 contains prescribed exceptions and the Act enables exemptions for specified classes/conditions. | Require the general prohibition plus applicable statutory/rule exceptions; section 9 is not in force until 13 May 2027. |
+| D08 | Verifiable parental consent | Anchor captures parental/lawful guardian consent but omits the age definition, verifiability, and any notified exemptions/conditions. | Keep; include exception/verification context; section 9 is not in force until 13 May 2027. |
+| D09 | Consent Manager functions | The question's stated functions (“give, manage, review and withdraw”) map to the Consent Manager definition in Section 2(g), which commenced on 13 November 2025. Do not map this definition question to Section 6(7) alone. Separately record that operational Consent Manager duties/standards under Section 6(7)–(8) have the later 13 May 2027 commencement. | Expand evidence; section 6(7)–(8) and related operational provisions are not in force until 13 May 2027 (section 6(9) has its own one-year commencement). |
+| D10 | Significant Data Fiduciary | Definition alone is insufficient to explain designation factors and enhanced obligations. | Keep as a definition question; distinguish section 10 duties from definition; section 10 is not in force until 13 May 2027. |
+| D11 | Data Protection Officer | The anchor maps to the Data Protection Officer definition in Section 2(l), which commenced on 13 November 2025. Separately, the Significant Data Fiduciary appointment duty in Section 10(2)(a) requires an India-based DPO responsible to the Board/governing body and commences on 13 May 2027. Do not conflate the in-force definition with the future operative appointment duty. | Expand answer rubric; section 10 is not in force until 13 May 2027. |
+| D12 | Nominee after death/incapacity | Anchor omits that nomination is exercised in the manner prescribed and relates to the Data Principal's rights under the Act. | Keep; section 14 is not in force until 13 May 2027. |
+| D13 | Correction and erasure rights | Anchor is a heading-like fragment; section 12 includes correction, completion, updating and erasure, subject to retention requirements and other applicable law. | Expand evidence; section 12 is not in force until 13 May 2027. |
+| D14 | Security safeguards | Anchor identifies the duty but omits reasonable safeguards, including those to prevent personal data breach, and the related processor/contract context. | Expand answer rubric; section 8 is not in force until 13 May 2027. |
+| D15 | Extra-territorial application | Anchor captures the goods/services limb but omits that the processing must be in connection with offering goods or services to Data Principals within India; section 3 exclusions also matter. | Keep; section 3 is not in force until 13 May 2027. |
+| D16 | Maximum penalty for security-safeguard failure | ₹250 crore is the Schedule's maximum for breach of section 8(5), but section 33 penalty imposition, the Schedule and the underlying section 8 duty have phased commencement. The triage report also flags low question-overlap. | Keep only with the precise failure (section 8(5)) and as-of date; do not describe the penalty as presently applicable before the relevant provisions commence. |
+
+### DPDP commencement table (as at 11 December 2026)
+
+| Provision group | Commencement under G.S.R. 843(E) | Benchmark implication |
+|---|---|---|
+| Section 2 definitions and sections 18–26 etc. | 13 Nov 2025 | Definitions D01–D04, D09 (Section 2(g)) and D10–D11 (Sections 2(z), 2(l)) can be evaluated as in-force statutory definitions. |
+| Section 6(9) and section 27(1)(d) | 13 Nov 2026 | Treat these separately; do not infer all consent-manager/Board provisions commenced. |
+| Sections 3–17 and most operative duties in D05–D16 | 13 May 2027 | These are future-commencement requirements on the review date; label as prospective/as-of 2027, not current duties. |
+
+The notification's 18-month commencement date is calculated from its Gazette publication date of 13 November 2025. Store the actual commencement date in each provision-level gold record rather than deriving it at query time.
+
+## Recommended benchmark metadata
+
+For each PMLA/DPDP gold record, add:
+- exact Act/instrument ID and official title;
+- section/subsection and Schedule/Rule references;
+- source edition, official URL, retrieval timestamp and SHA-256;
+- publication/amendment date and provision-specific commencement date;
+- benchmark `as_of_date`;
+- required answer elements and exclusions;
+- whether the question tests a definition, duty, power, procedure, defence, exception or penalty;
+- legal-review status separate from automated phrase-audit status.
+
+## Required benchmark corrections (versioned only)
+
+1. **P01:** retain, but replace the single phrase-only gold span with the full section 3 elements and Explanation.
+2. **P06:** replace the fragmentary anchor with a full section 16 evidence span and threshold.
+3. **P14:** add the section 4 proviso (up to 10 years for the specified Schedule Part A offence) and fine to the expected answer.
+4. **D05–D16:** attach explicit provision commencement dates; most substantive duties/penalties are future-commencement as at 11 Dec 2026.
+5. **D16:** state section 8(5) precisely and distinguish maximum scheduled penalty from present enforceability.
+6. Do not silently change the frozen 51-question benchmark. Publish any revised questions/gold evidence as a new benchmark version with an ID mapping.
+
+## Disposition
+
+- 15 PMLA and 16 DPDP question/anchor pairs inspected.
+- P01, P06, P14 and D05–D16 need richer evidence/temporal metadata or narrower expected-answer criteria.
+- DPDP section 2 definitions are in force, but most operational provisions represented by this benchmark do not commence until 13 May 2027.
+- The phrase-audit report's P01, P06 and D16 low-overlap flags are recorded as diagnostic warnings, not accuracy findings.
+- No question JSON, benchmark anchor, source corpus, extraction allow-list, regulation registry, Neo4j graph, ChromaDB collection, IFCB-10K, external dataset, model/SHAP artifact or frontend asset was modified.
+- Human legal/semantic validation remains pending.
