@@ -5,14 +5,14 @@
 **Base identifier:** RBI/DOR/2025-26/169; DOR.AML.REC.No.88/14.01.002/2025-26  
 **Issued:** 2025-11-28  
 **Official consolidated page:** https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141  
-**RBI consolidation marker:** Updated as on 2026-11-27  
+**RBI page-version metadata:** The live page rendered during this audit displayed a header marked “Updated as on December 29, 2025”; RBI's Previous Versions page separately exposes a version marked “Updated as on September 18, 2026”. The live page body contains footnotes identifying 18 September and 27 November 2026 amendment insertions. Because the rendered header and body/version history are not fully aligned, this audit does not assert a single unambiguous consolidated-page update marker.  
 **Scope:** K01–K20 only, from the current KYC set in `Backend/data/eval/make_questions.py`.
 
 ## Audit status
 
 <badge>Not a legal opinion</badge>
 
-The RBI source identity, issue date, Commercial Banks applicability and consolidated-version marker have been checked. The RBI consolidated page identifies the instrument as updated on 27 November 2026. The 20 current anchor topics have now been mapped to their provision locations in the RBI consolidated text.
+The RBI source identity, issue date, Commercial Banks applicability and amendment instruments have been checked. The RBI page's displayed header/version metadata is inconsistent with its amendment footnotes and Previous Versions record; this discrepancy is recorded rather than hidden. The 20 current anchor topics have been mapped to their provision locations in the available RBI consolidated text.
 
 **What this establishes:** source identity, institution scope, and provision-location support for each current K01–K20 anchor.
 
@@ -82,10 +82,12 @@ The November amendment inserts alphanumeric clauses (e.g. (via), (viia)) rather 
 
 ## Reproducibility and preservation
 
-- Official RBI consolidated page: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141
+- Official RBI consolidated page: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141
+- RBI Previous Versions record (18 September 2026 edition): https://www.rbi.org.in/scripts/NotificationPreVersion.aspx?Histid=319&id=13141
 - Official 18 September 2026 amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
 - Official 27 November 2026 second amendment: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx/Scripts/BS_CircularIndexDisplay.aspx?Id=13763
-- The RBI web page and amendment text were inspected; a downloaded source PDF, SHA-256 digest and archived retrieval timestamp have not been recorded in this change.
+- The RBI web page, Previous Versions record, and amendment texts were inspected. The live page header displayed “Updated as on December 29, 2025”, while the Previous Versions record exposes a September 18, 2026 edition and the live page body contains later amendment footnotes. Treat this as a source-metadata inconsistency requiring archival resolution.
+- A downloaded source PDF, SHA-256 digest and archived retrieval timestamp have not been recorded in this change.
 - No Neo4j connection, graph query, graph write or migration was performed.
 - No ChromaDB connection, query, rebuild or collection mutation was performed.
 - No IFCB-10K, external dataset, frozen model/SHAP artifact, original training data or frontend file was modified.
