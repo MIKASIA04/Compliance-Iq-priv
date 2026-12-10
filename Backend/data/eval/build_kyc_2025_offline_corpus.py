@@ -16,7 +16,7 @@ from pathlib import Path
 SOURCE_URL = "https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141"
 REQUIRED_TITLE = "commercial banks"
 REQUIRED_INSTRUMENT = "directions, 2025"
-REQUIRED_UPDATE = "updated as on november 27, 2026"
+REQUIRED_UPDATE = "updated as on december 29, 2025"
 
 
 def split_paragraphs(text: str) -> list[str]:
@@ -55,7 +55,7 @@ def build_records(text: str) -> list[dict]:
             "chunk_id": f"rbi_kyc_cb_2025_20261127_{index:04d}",
             "source_id": "rbi_kyc_commercial_banks_2025",
             "source_title": "Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025",
-            "source_version": "consolidated_updated_2026-11-27",
+            "source_version": "base_consolidated_updated_2025-12-29_with_separate_amendment_overlays_through_2026-11-27",
             "source_url": SOURCE_URL,
             "source_scope": "Commercial Banks only; paragraph 3 exclusions apply",
             "paragraph_label": label,
@@ -85,7 +85,7 @@ def main() -> int:
         "source_file": source_path.name,
         "source_file_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
         "source_url": SOURCE_URL,
-        "source_version": "consolidated_updated_2026-11-27",
+        "source_version": "base_consolidated_updated_2025-12-29_with_separate_amendment_overlays_through_2026-11-27",
         "amendments_to_overlay": [
             {"date": "2025-12-29", "reference": "RBI/2025-26/166", "topic": "CKYCR paragraph 65 explanation"},
             {"date": "2026-09-18", "reference": "RBI/2026-27/257", "topic": "certified-copy provision and FPIs"},
