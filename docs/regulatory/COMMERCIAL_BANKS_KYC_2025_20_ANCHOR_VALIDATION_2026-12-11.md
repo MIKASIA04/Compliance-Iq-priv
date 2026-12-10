@@ -12,7 +12,7 @@
 
 <badge>Not a legal opinion</badge>
 
-The RBI source identity, issue date, Commercial Banks applicability and amendment instruments have been checked. The accessible RBI master-direction HTML snapshot labels itself updated on December 29, 2025. Separate 2026 amendments have been identified, but an archived fully consolidated post-amendment PDF/text and checksum are not yet retained in this repository. The 20 current anchor topics have been mapped to their provision locations in the available RBI consolidated text.
+The RBI source identity, issue date, Commercial Banks applicability and amendment instruments have been checked. RBI's current master-direction page and previous-version metadata identify a November 27, 2026 consolidation, with a September 18, 2026 prior snapshot. The source artifact actually downloaded and hashed for the evaluation corpus is not yet retained in this repository; therefore this note records the official page/version metadata and amendment overlays, not a reproducible archived source snapshot. The 20 current anchor topics have been mapped to provision locations.
 
 **What this establishes:** source identity, institution scope, and provision-location support for each current K01–K20 anchor.
 
@@ -101,3 +101,44 @@ The November amendment inserts alphanumeric clauses (e.g. (via), (viia)) rather 
 - No IFCB-10K, external dataset, frozen model/SHAP artifact, original training data or frontend file was modified.
 - The 180-entry matrix was not altered.
 - Human legal/semantic validation and live retrieval evaluation remain pending.
+
+
+## Anchor implementation cross-check — phrase-audit findings (11 December 2026)
+
+The repository's checked-in automated report `Backend/results/ANCHOR_AUDIT_TRIAGE_REPORT.md` records 71 phrase-audit records: 28 heuristic passes, 21 version-ambiguous KYC matches, 13 not-found phrases, 6 version-ambiguous reviews and 3 low-overlap reviews. These are lexical triage outcomes, not accuracy or legal-validation scores.
+
+### KYC current-anchor phrases requiring repair or source-text inspection
+
+The report lists the following current KYC anchor strings as not found in the mapped chunks:
+
+| ID | Phrase-audit outcome | Safe next action |
+|---|---|---|
+| K01 | Current phrase not found | Re-extract the V-CIP definition and replace the paraphrased facial-recognition phrase with a faithful source excerpt. |
+| K06 | Current phrase not found | Recheck the Principal Officer definition against the source; do not use a paraphrase as an exact phrase anchor. |
+| K07 | Current phrase not found | Recheck the Designated Director definition and its Board-authorisation wording. |
+| K09 | Current phrase not found | Inspect the current periodic-updation clause; keep the low-risk interval question distinct from medium-risk and temporary accommodation text. |
+| K10 | Current phrase not found | Inspect the marketing-firm/MLM monitoring clause and preserve its surrounding risk-monitoring context. |
+| K11 | Current phrase not found | Re-extract the non-face-to-face customer definition; verify the exact branch/offices wording. |
+| K12 | Current phrase not found | Re-extract the walk-in customer definition and preserve both elements: no account-based relationship and a transaction. |
+| K13 | Current phrase not found | Re-extract the UCIC clause; check the precise customer classes and the following walk-in/occasional-customer qualification. |
+| K15 | Current phrase not found | Re-extract paragraph 57(8), keeping the CNO order condition distinct from the bank's own prevention duty in 57(7). |
+| K16 | Current phrase not found | Reconcile the small-account definition's cross-reference with the operational paragraph; do not silently change the question's target. |
+| K19 | Current phrase not found | Recheck paragraph 22(5); the exact text and defined regulated-entity terminology must be retained. |
+
+K08's current phrase is also reported not found; its provision-location is paragraph 73(7). Re-extract the clause and its adjacent paragraph 73(8), which separately prohibits respondent-bank accounts from being used by shell banks.
+
+The current K09 and K20 anchor strings in `make_questions.py` should be reviewed together: K09 asks only for the low-risk interval, while K20 asks the high-risk interval but its stored phrase also includes medium-risk wording. This is acceptable only if the gold evidence explicitly expects the full paragraph and the evaluator scores the relevant passage rather than exact phrase alone.
+
+### Question wording / gold-evidence cautions
+
+- K05's PEP question should be scored against the complete conditional controls in paragraph 45, not merely the shared phrase “option of establishing a relationship”; that phrase is version-ambiguous in the historical comparator audit.
+- K13 should not imply UCIC must be issued to every occasional/walk-in customer without paragraph 71's qualification.
+- K15 must distinguish an order from the CNO under paragraph 57(8) from the separate bank-initiated preventive action in paragraph 57(7).
+- K16 should require both the definition/cross-reference and paragraph 28 operational constraints.
+- K19 must include the conditions governing third-party reliance in paragraphs 22(1)–(4), not just ultimate responsibility under 22(5).
+
+### Provenance blocker
+
+The existing phrase-audit report says all KYC chunks use the generic source label `Rbi Kyc Master Direction`, making 2016 and 2025 source-edition matches indistinguishable. Consequently, even a phrase hit cannot be treated as evidence that the correct edition was retrieved. Do not alter extraction allow-lists, rebuild ChromaDB, or overwrite indexed corpora as part of this offline correction. First preserve the exact RBI source artifacts, assign immutable edition-specific source IDs, and test the metadata mapping on a separate snapshot.
+
+**Status after this cross-check:** the 20 provision locations are mapped; the KYC anchor phrase set is not fully validated. The report's 13 not-found records include 12 current KYC phrase entries (K01, K06, K07, K08, K09, K10, K11, K12, K13, K15, K16 and K19); this count is a phrase-level failure count, not 12 absent legal provisions.
