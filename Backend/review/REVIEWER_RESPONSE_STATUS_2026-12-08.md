@@ -219,3 +219,18 @@ The latest anonymous manuscript source available in the Library was `ComplianceI
 - states that no live Neo4j/ChromaDB evaluation was performed.
 
 The DOCX was converted to PDF for layout inspection: 13 A4 pages. This is a working manuscript revision, not a final publisher-template or author-approved submission copy.
+
+
+### Manuscript v10 correction — 11 December 2026
+
+A further evidence-alignment pass was made after inspecting the actual checked-in `Backend/data/chunks.json` on this branch. It contains 140 chunks in total: 22 DPDP, 49 PMLA and 69 KYC chunks labelled `Rbi Kyc Master Direction`; the KYC text is the 2016 Master Direction. It does **not** contain 2025 Commercial Banks KYC chunks. Manuscript v10 corrects the retrieval-method description so it no longer implies that the 2025 KYC Direction is part of the checked-in retrieval corpus. The 20-anchor discussion now distinguishes 20 candidate paragraph mappings from five targeted official-page text checks (K01, K07, K08, K17, K19); the remaining 15 mappings still need full paragraph and surrounding-context verification. The 180-pair matrix remains not scored / future work.
+
+The updated anonymous manuscript is `ComplianceIQ_Implementation_Paper_Anonymous_Dec10_2026_v10.docx`; a fresh LibreOffice render is 13 A4 pages. This supersedes v9 because it aligns the method description with the actual repository corpus inventory.
+
+### CI confirmation for documentation commit — 10 December 2026
+
+For commit `98f00c11654cee841bbebddd9c18032616291f8f`, both configured PR workflows completed successfully:
+- API request validation: run `48617011826`, job `request-validation`, success.
+- Automated regulatory anchor audit: run `48616431801`, job `anchor-audit`, success.
+
+This confirms the two configured workflows for that commit only. It does not validate the remaining 15 KYC paragraph mappings or establish retrieval quality.
