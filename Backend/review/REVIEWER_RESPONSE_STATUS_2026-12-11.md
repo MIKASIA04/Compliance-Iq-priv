@@ -42,7 +42,7 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 | E4 | Partly addressed | No unnecessary author self-citation identified; source validity still needs final verification. |
 | E5 | Partly addressed | Technical editing completed; final author proofreading remains. |
 | E6 | Addressed | Equations and tables are editable Word content. |
-| E7 | Addressed | Current review copy is single-column and 12 pages. |
+| E7 | Addressed — layout observed | Current v12/v13 review copy is single-column and renders to 13 A4 pages in LibreOffice; publisher-specific template/page-limit compliance remains to be checked. |
 | E8 | Not completed | Licensed similarity and AI-text reports are not accessible here; authors must run the institution-approved checker. |
 
 ## Important evidence boundaries
@@ -311,3 +311,10 @@ The older statements above describing a 26-entry, 12-page manuscript refer to an
 The reproducibility/artifact paragraphs were updated to identify PR #48 as the current open, draft, unmerged consolidation instead of referring to superseded PR #46 as the active revision. The text records the two successful configured workflows on the current PR #48 head and explicitly limits what those workflows prove. It does not claim live graph evaluation or legal sign-off.
 
 The anonymous v13 manuscript renders to 13 A4 pages. This is a working review copy, not author-approved final submission material. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifacts, or frontend files were accessed or modified in this pass.
+
+
+### Current reviewer-item tally after v13 — 11 December 2026
+
+Across the 28 reviewer/editor checklist items (R1a–R1j, R2-1–R2-10, E1–E8), the refreshed status is **15 addressed, 12 partly addressed, and 1 not completed**. On a strict fully-closed basis, 13/28 (46.4%) remain not fully closed. This is a count of checklist items, not a measure of total project effort. Partly addressed items include work that is technically complete but still needs independent evidence, human review, publisher verification, or a live evaluation. E8 requires an institution-licensed similarity/AI-text service and cannot be closed from this environment.
+
+The latest PR #48 code-bearing commit `f4f22527667c2e6a2e59d23f16585d5e089dc74c` had both configured Actions jobs pass (automated regulatory anchor audit and API request validation). Subsequent PR #48 commits in this pass changed reviewer documentation only; no new workflow run was triggered for the latest docs-only head. Do not state that CI reran on the documentation-only head.
