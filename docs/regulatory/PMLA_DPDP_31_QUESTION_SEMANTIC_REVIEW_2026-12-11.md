@@ -96,3 +96,52 @@ For each PMLA/DPDP gold record, add:
 - The phrase-audit report's P01, P06 and D16 low-overlap flags are recorded as diagnostic warnings, not accuracy findings.
 - No question JSON, benchmark anchor, source corpus, extraction allow-list, regulation registry, Neo4j graph, ChromaDB collection, IFCB-10K, external dataset, model/SHAP artifact or frontend asset was modified.
 - Human legal/semantic validation remains pending.
+
+
+## Official-source cross-check addendum — PMLA and DPDP — 11 December 2026
+
+This addendum records a targeted source pass against the official Gazette/MeitY material and current section-level consolidated PMLA text. IndiaCode/eCourts section pages are useful section-level transcription and amendment-history aids, but the Gazette/official Act remains the controlling primary source. The existing 31-question review remains an offline technical review, not legal advice.
+
+### PMLA provisions cross-checked
+
+| Question | Provision | Source finding | Gold-answer control |
+|---|---|---|---|
+| P01 | Section 3 | The operative wording includes attempts, knowingly assists, knowingly is a party, or actual involvement in a process/activity connected with proceeds of crime. The Explanation enumerates concealment, possession, acquisition, use, projecting or claiming as untainted property and treats the process/activity as continuing while the person is enjoying proceeds in the specified ways. | Require the statutory conduct element and the proceeds-of-crime connection; a phrase-only “projecting as untainted” hit is insufficient. |
+| P04 | Section 24 | The operative 2013-substituted text distinguishes a person charged with the Section 3 offence (Authority/Court **shall**, unless contrary proved, presume proceeds are involved) from **any other person** (Authority/Court **may** presume). | Preserve the shall/may distinction and the Section 3 charge trigger. Do not describe both limbs as mandatory presumptions. |
+| P06 | Section 16(1) | Survey power depends on material in the authorised officer's possession, recorded reasons to believe that a Section 3 offence has been committed, the assigned area or valid authorisation, and the specified place/activity connection. | The phrase fragment alone cannot be scored as a complete answer. |
+| P11 | Section 5(1), third proviso | 180 days is the outer provisional-attachment period, with the High Court stay period excluded and a further period not exceeding 30 days after vacation of stay. | State maximum duration and exclusions; distinguish provisional attachment from adjudication/confirmation. |
+| P13 | Section 11A(1)(a) | The identity-verification duty is located in Section 11A, not Section 12. It concerns identity of clients and beneficial owners in the prescribed manner. | Correct the question's source mapping; do not attribute identity verification to the general record-maintenance section. |
+
+Sources:
+- PMLA section 3 text and amendment history: https://indiacode.ecourtsindia.com/pmla/section/3/
+- PMLA section 24 operative shall/may distinction and 2013 substitution: https://indiacode.ecourtsindia.com/pmla/section/24/
+- Official India Code PMLA Act PDF (primary statutory publication): https://www.indiacode.nic.in/bitstream/123456789/15402/1/moneylaunderingact2002.pdf
+
+The section 3 and section 24 cross-checks corroborate the previously recorded P01/P04 corrections. The other PMLA questions (P02, P03, P05, P07–P10, P12, P14, P15) still need their own full source-section pass before the entire PMLA set can be called source-checked. Existing desk-review notes identify their missing elements, but that is not equivalent to individual official-text verification.
+
+### DPDP commencement cross-check
+
+The official Gazette notification G.S.R. 843(E), dated 13 November 2025, appoints different commencement dates:
+- **13 November 2025:** Section 2 definitions and the provisions specifically listed in clause (a) of the notification.
+- **13 November 2026:** Section 6(9) and Section 27(1)(d), one year after Gazette publication.
+- **13 May 2027:** Sections 3–5, Sections 6(1)–(8) and 6(10), Sections 7–17, most of Section 27, and the other provisions listed in clause (c), eighteen months after publication.
+
+As at 11 December 2026, the Act's definitions are in force, while most substantive duties represented by D05–D08 and D12–D16 are not yet in force. D09 and D11 require careful separation:
+- D09's Consent Manager **definition** is Section 2(g), in force from 13 November 2025; operational duties in Section 6(7)–(8) commence 13 May 2027, while Section 6(9) commenced 13 November 2026.
+- D11's Data Protection Officer **definition** is Section 2(l), in force from 13 November 2025; the SDF appointment duty in Section 10(2)(a) commences 13 May 2027.
+
+Official sources:
+- Gazette G.S.R. 843(E): https://egazette.gov.in/WriteReadData/2025/267647.pdf
+- MeitY official DPDP Rules and notification document listing: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa
+- India Code commencement-notification transcription (secondary aid): https://indiacode.ecourtsindia.com/rules/enforcement-timeline-for-the-dpdp-act-e1be0965/
+
+The commencement schedule above is verified against the Gazette text. The DPDP substantive question set is still a prospective-law retrieval set for the 13 May 2027 commencement, not a test of duties already enforceable on 11 December 2026. Store the as-of date and provision commencement date in the gold metadata.
+
+### Status after this pass
+
+- 31 question/anchor pairs have been inspected at the question-design level.
+- Targeted source-text cross-checks now recorded for P01, P04, P06, P11, P13 and the DPDP commencement instrument.
+- This does not mean all 15 PMLA provisions have individually passed a full source check; P02, P03, P05, P07–P10, P12, P14 and P15 remain.
+- DPDP's phased commencement is verified at the notification level; individual substantive provision answer-completeness and rules/corrigendum interactions still need full review.
+- No benchmark question or gold answer was modified; no source corpus, Neo4j graph, ChromaDB collection, IFCB-10K, external dataset, model/SHAP artifact or frontend asset was modified.
+- Human legal/semantic validation remains pending.
