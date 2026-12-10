@@ -73,6 +73,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-text", required=True, help="UTF-8 plain-text extraction of the official RBI consolidated page/document.")
     parser.add_argument("--output", default="data/eval/kyc_2025_commercial_banks_offline/chunks.json")
+    parser.add_argument("--source-pdf", help="Optional exact official source PDF; hash is recorded but authenticity is not independently adjudicated.")
     args = parser.parse_args()
     source_path = Path(args.source_text)
     text = source_path.read_text(encoding="utf-8")
@@ -83,7 +84,7 @@ def main() -> int:
         "corpus_type": "isolated_offline_evaluation_only",
         "live_corpus_modified": False,
         "source_file": source_path.name,
-        "source_file_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+        "source_file_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),\n        "source_pdf_file": source_pdf.name if source_pdf else None,\n        "source_pdf_sha256": hashlib.sha256(source_pdf.read_bytes()).hexdigest() if source_pdf else None,\n        "source_pdf_hash_status": "local_hash_recorded_official_authenticity_not_independently_verified" if source_pdf else "source_pdf_not_supplied",
         "source_url": SOURCE_URL,
         "source_version": "base_consolidated_updated_2025-12-29_with_separate_amendment_overlays_through_2026-11-27",
         "amendments_to_overlay": [
