@@ -174,3 +174,18 @@ The latest PR head at `6aefb7f3b336a7f4a505e0680e6d450ee62cffb0` has now been ch
 - API request validation tests — run `48582603961`.
 
 This supersedes the earlier CI note naming `8a2ee818c2469b860929b5cd838cb6718684906e` as the latest verified commit. These workflow successes confirm the configured automated checks and artifact generation only; they do not constitute human legal/semantic sign-off, live retrieval evaluation, or validation of all source paragraphs.
+
+
+## Adwita follow-up: 71-row verification ledger and corpus entity scope — 10 December 2026
+
+The original source-verification ledger supplied by Adwita is now committed at `Backend/review/R1H_71_ROW_SOURCE_VERIFICATION.csv` (71 records, 23 data columns; the synthetic display index column was omitted). It is distinct from the original 16-column automated workflow audit. The ledger retains the source-verification fields and records P06 with a corrected Section 16(1) trigger anchor. For P06, stale automated match fields and the unrelated prior chunk excerpt were cleared; the corrected anchor is marked `NOT_RECOMPUTED_AFTER_ANCHOR_CORRECTION`. It is not represented as a successful corpus match or as human-validated.
+
+### KYC corpus finding
+
+A direct inspection of the checked-in `Backend/data/chunks.json` shows 69 chunks under the single source label `Rbi Kyc Master Direction`. The first chunk identifies that source as the **Master Direction – Know Your Customer (KYC) Direction, 2016**, RBI/DBR/2015-16/18, updated as on 14 August 2025. This is the 2016 consolidated Master Direction and is not an identifiable 2025 entity-specific KYC Direction. No separate 2025 KYC source ID for Commercial Banks, SFBs, Payments Banks, LABs, RRBs, AIFIs, UCBs, RCBs or NBFCs appears in the checked-in chunks.
+
+Therefore, the evidence does **not** support saying that any entity's 2025 Direction is currently in the corpus. Although the current KYC anchors use wording associated with Commercial Banks and the source may be a generic/broad RBI KYC direction, the current corpus cannot establish that it contains the 2025 Commercial Banks instrument. The nine entity-specific 2025 directions remain candidate source mappings only until the actual PDF/text is indexed and source provenance is verified.
+
+The ledger has 12 of 20 current KYC anchors classified as `ANCHOR_NOT_FOUND` in the original audit. That count is a phrase-audit result against the currently indexed corpus; it does not prove the provisions are absent from all entity-specific 2025 instruments. The other eight current anchors are not thereby validated: several are version-ambiguous and the KYC source label is generic. All 20 current KYC anchors still need explicit institution scope and exact paragraph/source verification. The 180-pair, nine-entity applicability matrix remains an unscored worklist.
+
+No Neo4j, ChromaDB, IFCB-10K, frozen model or SHAP artifact was accessed or changed for this correction.
