@@ -13,7 +13,7 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 | R1e | Partly addressed — author-reported 51-question comparison supplied | The author supplied a 51-question Flat-vs-Graph retrieval table in PR #46 comment #7590106034: expected family rank-1 43/51 (84.3%) flat vs 45/51 (88.2%) graph; expected current version rank-1 35/51 (68.6%) vs 45/51 (88.2%); current-version gold passage top-5 19/51 (37.3%) in both; superseded passage top-5 27/51 (52.9%) flat vs 0 graph. Superseded-citation and applicable-text-withheld metrics were not run/measured; answer generation and significance were not evaluated. These are author-supplied results, not independently reproduced in this branch. The separate 63-question set (57 in-scope + 6 out-of-corpus) remains structurally tested but not live-run. Human semantic/legal anchor review remains outstanding. |
 | R1f | Addressed | Formal risk-combination equation and algorithm included. |
 | R1g | Partly addressed | Per-category counts, repeated seeds, fresh synthetic draws and external chronological PSI/KS results are included. No IFCB-10K cross-dataset comparison was made because IFCB-10K was explicitly excluded. |
-| R1h | Partly addressed — expanded offline coverage | Offline registry represents nine entity-specific 2025 KYC candidate editions and all nine entity-specific 2026 fraud directions, with NBFC scope constrained. The KYC audit has a 20-concept × 9-entity applicability worklist (180 candidate pairs, none scored). Adwita's 71-row verification ledger is committed separately from the original 16-column automated audit. The checked-in corpus has 69 KYC chunks from the 2016 Master Direction updated 14 Aug 2025, not a separately identifiable 2025 entity-specific KYC Direction; 12/20 current anchors are ANCHOR_NOT_FOUND and the remaining eight are not legally validated. No entity-specific 2025 KYC direction can currently be claimed as indexed. PMLA P04 source conflict resolved to the operative 2013 substitution; P06 anchor strengthened. Six new fraud records are covered by offline resolver tests; no cross-entity 2024 succession edges were invented. Source hashes/retrieval timestamps, exact KYC paragraph applicability, complete legacy circular mapping, live retrieval and qualified human legal/semantic validation remain outstanding. No Neo4j/ChromaDB changes were made. |
+| R1h | Partly addressed — offline source mapping completed; provenance/evaluation still blocked | Offline registry represents nine entity-specific 2025 KYC candidate editions and all nine entity-specific 2026 fraud directions, with NBFC scope constrained. The KYC audit now documents official RBI source locations/context checks for all 20/20 Commercial Banks anchors; PMLA 15/15 and DPDP 16/16 question provisions have offline source mappings and answer-element/commencement notes. The 20-concept × 9-entity applicability worklist (180 candidate pairs) remains unscored. Adwita's 71-row verification ledger remains committed. The checked-in live corpus still has 69 KYC chunks from the historical 2016 Master Direction (updated 14 Aug 2025) under a generic KYC label, not a separately identifiable 2025 Commercial Banks KYC corpus; current-version retrieval therefore cannot be established. PMLA source/version corrections and DPDP phased commencement are documented. Six fraud records are covered by offline resolver tests; no cross-entity succession edges invented. Remaining: retain official source PDFs and hashes/timestamps; reconcile amendment and legacy circular applicability; resolve edition-specific corpus provenance; execute authorized live retrieval; complete full answer-level semantic review and obtain qualified human legal/compliance sign-off. No Neo4j/ChromaDB changes were made.
 | R1i | Addressed | Six implemented rules are distinguished from five synthetic violation categories. |
 | R1j | Partly addressed | Terminology and technical prose revised; final human copyedit remains. |
 
@@ -370,3 +370,23 @@ Material corrections/qualifications:
 - DPDP: definitions and selected institutional provisions commenced 13 November 2025; section 6(9) and section 27(1)(d) commenced 13 November 2026; most substantive duties in sections 3–17 commence 13 May 2027. The Rules have a separate staged commencement schedule and a corrigendum; claim-specific rule text still needs checking.
 
 See `docs/regulatory/PMLA_DPDP_31_QUESTION_SEMANTIC_REVIEW_2026-12-11.md` for the complete 31-row disposition and official source links. No question JSON or gold answer was changed. The 51-question Flat-vs-Graph comparison remains author-supplied; the 63-question live evaluation remains unrun. No Neo4j, ChromaDB, live corpus, IFCB-10K, external dataset, frozen model/SHAP artifact or frontend asset was changed.
+
+
+### Consolidated reviewer work remaining — execution boundary
+
+The offline work that can be completed without the protected runtime is now documented:
+- Bibliography identity/source audit: 32/32 references, with source-type caveats.
+- KYC source-location/context mapping: 20/20 Commercial Banks anchors.
+- PMLA provision/source mapping: 15/15.
+- DPDP provision mapping and commencement classification: 16/16.
+- Proposed answer-completeness rubric: `Backend/review/PROPOSED_REGULATORY_GOLD_ANSWER_RUBRIC_V1_2026-12-11.md` (draft only; not wired into the benchmark).
+
+The remaining work is no longer simply “find the section number”. It requires:
+1. Author/legal reviewer approval of the proposed gold-answer rubric and all material exceptions.
+2. Source artifact preservation: official PDF bytes, retrieval timestamp, SHA-256, page/paragraph locators and amendment provenance.
+3. Edition-specific live corpus provenance for 2016 versus 2025 KYC, including a reproducible mapping from document ID to chunk and source file.
+4. Authorized execution of the 51-question Flat-vs-Graph reproduction (the raw per-question evidence package is not attached to the repository) and the separate 63-question live evaluation.
+5. If live retrieval is unavailable or protected stores remain off-limits, explicitly report those evaluations as blocked/not run; do not infer results from offline tests.
+6. Final manuscript v16 PDF render, publisher template/page-limit check, author proofreading and institutional similarity/AI reports.
+
+This ledger intentionally does not close R1h, R1e, R1b, R1g, R2-6, R2-10/E3/E4, R1j/R2-4/E5, E2 or E8 based only on offline documentation.
