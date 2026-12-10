@@ -347,3 +347,10 @@ R2-8 remains closed for citation coverage (32/32 bibliography entries cited). R2
 ### Bibliography audit closure update — v16 — 11 December 2026
 
 The audit now contains source-check records for all 32 references in manuscript v16. Reference 2's prior exception was resolved using the direct Elsevier ScienceDirect landing page and a Bournemouth University repository record. Ref. 16's exact publisher title was corrected in manuscript v15; the DPDP corrigendum notification/publication-date distinction was clarified in v16. The bibliography source audit is therefore complete at the identity/metadata level with source-type qualifications. R2-10 and E3 remain marked partly addressed only because final style conformance, author acceptance, and claim-level legal correctness are not established by a metadata audit. This update does not alter the overall reviewer checklist tally.
+
+
+### KYC provision-location audit completion — 11 December 2026
+
+The separate Commercial Banks KYC source audit now records targeted official-source text checks for **all 20/20 KYC provision locations**. The final seven checked were K01, K06, K07, K11, K16, K18 and K19; the preceding pass documented K08, K09, K10, K12, K13, K15, K17 and K20, in addition to the five initial targeted checks. K07's definition (Chapter I, paragraph 5(1)(vii)) is distinguished from Chapter X paragraph 14's designation requirements.
+
+This advances source-location verification but does **not** close R1h: full answer-level semantic review, amendment-specific applicability, source-PDF/hash retention, edition-specific corpus provenance, and human legal sign-off remain outstanding. The live KYC corpus still has a generic source label shared by historical 2016 and current 2025 KYC text; no live corpus or retrieval store was changed. The 180 entity-by-concept matrix remains unscored.
