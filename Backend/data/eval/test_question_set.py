@@ -81,3 +81,21 @@ def test_out_of_corpus_questions_are_explicit_and_enabled(tmp_path):
     assert all(item["type"] == "out_of_corpus" for item in out_of_corpus)
     assert all(item["expected_current_id"] is None for item in out_of_corpus)
     assert all(item["enabled"] is True for item in out_of_corpus)
+
+
+def test_kyc_entity_matrix_is_explicit_and_unscored():
+    matrix_path = BACKEND / "data" / "eval" / "kyc_entity_applicability_matrix.json"
+    matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
+    assert matrix["baseline_unique_question_count"] == 20
+    assert matrix["candidate_entity_count"] == 9
+    assert matrix["candidate_entity_question_pairs"] == 180
+    assert matrix["scored_pairs"] == 0
+    assert len(matrix["rows"]) == 180
+    assert len({row["entity_type"] for row in matrix["rows"]}) == 9
+    assert len({row["question_id"] for row in matrix["rows"]}) == 20
+    assert all(
+        row["evaluation_status"] == "not_scored_pending_entity_source_paragraph_validation"
+        and row["source_paragraph_verified"] is False
+        and row["legal_semantic_review"] == "pending"
+        for row in matrix["rows"]
+    )
