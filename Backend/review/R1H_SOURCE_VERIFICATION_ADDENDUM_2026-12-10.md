@@ -231,8 +231,8 @@ Adwita has confirmed the intended source scope and evaluation treatment:
 The official RBI consolidated page identifies RBI/DOR/2025-26/169, dated 28 November 2025, updated as on **27 November 2026**: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141
 
 The relevant amendment chain is:
-1. 29 December 2025, RBI/2025-26/166, DOR.AML.REC.370/14.01.002/2025-26 — immediate effect; adds the paragraph 65 CKYCR explanation on the last uploading/updating RE's identity/address verification responsibility and the relying bank's continuing CDD responsibility. Official notice: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13242
-2. 18 September 2026, RBI/2026-27/257, DOR.AML.REC.226/14.01.002/2026-27 — immediate effect; extends the certified-copy alternative to Foreign Portfolio Investors. Official notice: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
+1. 29 December 2025, RBI/2025-26/166, DOR.AML.REC.370/14.01.002/2025-26 — immediate effect; adds the paragraph 65 CKYCR explanation on the last uploading/updating RE's identity/address verification responsibility and the relying bank's continuing CDD responsibility. Official consolidated source and amendment footnotes: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141
+2. 18 September 2026, RBI/2026-27/257, DOR.AML.REC.226/14.01.002/2026-27 — immediate effect; extends the certified-copy alternative to Foreign Portfolio Investors. Official consolidated source and amendment footnotes: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141
 3. 27 November 2026, RBI/2026-27/311, DoR.AML.REC.No.263/14-01-001/2026-27 — inserts debit-hold, highly suspicious account and money-mule definitions and a time-bound SOP; effective 1 July 2027 or earlier date chosen by a bank. Official notice: https://www.rbi.org.in/scripts/notificationuser.aspx/upload/notification/upload/NotificationUser.aspx?Id=13763&Mode=0
 
 Paragraph 3 of the consolidated Directions defines the scope as Commercial Banks and expressly excludes Small Finance Banks, Payment Banks and Local Area Banks. The 20-anchor check must therefore not be generalized to the other eight entity classes.
