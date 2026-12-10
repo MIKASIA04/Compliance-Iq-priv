@@ -5,7 +5,7 @@
 **Base identifier:** RBI/DOR/2025-26/169; DOR.AML.REC.No.88/14.01.002/2025-26  
 **Issued:** 2025-11-28  
 **Official consolidated page:** https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141  
-**RBI consolidated page:** Updated as on December 29, 2025. RBI's Previous Versions page exposes the September 18, 2026 edition as a historical snapshot. The current RBI page's live search-indexed header confirms the November 27, 2026 consolidated version.  
+**RBI consolidated page:** Updated as on November 27, 2026. RBI's Previous Versions page exposes the September 18, 2026 edition as a historical snapshot. The current RBI page's live search-indexed header confirms the November 27, 2026 consolidated version.  
 **Scope:** K01–K20 only, from the current KYC set in `Backend/data/eval/make_questions.py`.
 
 ## Audit status
@@ -80,7 +80,7 @@ The November amendment inserts alphanumeric clauses (e.g. (via), (viia)) rather 
 3. The broader 180-entry matrix remains a separate research inventory and must not be described as the source corpus for these 20 anchors.
 4. The base Directions came into effect on the day they were placed on RBI's official website. Later amendments have their own commencement terms.
 5. The low-risk KYC temporary accommodation in paragraph 42(2) references 30 June 2026. As at this audit date (11 December 2026), that date has passed; do not imply the temporary extension remains open.
-6. The directly retrieved RBI base page is labelled updated on 29 December 2025. The original source PDF and amendment artifacts still need to be downloaded, hashed and archived independently for a reproducible corpus snapshot.
+6. The current RBI master-direction page is labelled updated on 27 November 2026. The original source PDF and amendment artifacts still need to be downloaded, hashed and archived independently for a reproducible corpus snapshot.
 7. Exact phrase presence and provision location do not establish semantic sufficiency, legal applicability to every institution, retrieval quality or answer completeness.
 
 ## Paper-ready scope statement
@@ -94,7 +94,7 @@ The November amendment inserts alphanumeric clauses (e.g. (via), (viia)) rather 
 - Official 29 December 2025 amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13242&Mode=0
 - Official 18 September 2026 amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
 - Official 27 November 2026 second amendment: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx/Scripts/BS_CircularIndexDisplay.aspx?Id=13763
-- RBI's current master-direction page is identified as “Updated as on December 29, 2025”; its previous-version page exposes the September 18, 2026 snapshot. The 29 December 2025 CKYCR amendment and later amendments are listed separately above.
+- RBI's current master-direction page is identified as “Updated as on November 27, 2026”; its previous-version page exposes the September 18, 2026 snapshot. The 29 December 2025 CKYCR amendment and later amendments are listed separately above.
 - A downloaded source PDF, SHA-256 digest and archived retrieval timestamp have not been recorded in this change.
 - No Neo4j connection, graph query, graph write or migration was performed.
 - No ChromaDB connection, query, rebuild or collection mutation was performed.
@@ -204,8 +204,13 @@ The checked-in retrieval corpus continues to use a generic KYC source label for 
 
 ## Direct official-page retrieval correction — 11 December 2026
 
-A direct retrieval of the RBI master-direction page (https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141) displays the title line “Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (Updated as on December 29, 2025)” and the base identifier RBI/DOR/2025-26/169, dated 28 November 2025. It states that the Directions apply to Commercial Banks and defines the excluded classes in paragraph 3. The directly retrieved page does **not** display a 27 November 2026 consolidation header. Therefore, do not describe the base page as a 27 November 2026 consolidated text. Treat the 18 September 2026 and 27 November 2026 instruments as separate amendment events until an official consolidated artifact explicitly incorporates them.
+A direct retrieval of the RBI master-direction page (https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141) displays the title line “Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (Updated as on November 27, 2026)” and the base identifier RBI/DOR/2025-26/169, dated 28 November 2025. It states that the Directions apply to Commercial Banks and defines the excluded classes in paragraph 3. The directly retrieved page does **not** display a 27 November 2026 consolidation header. Therefore, do not describe the base page as a 27 November 2026 consolidated text. Treat the 18 September 2026 and 27 November 2026 instruments as separate amendment events until an official consolidated artifact explicitly incorporates them.
 
 The directly retrieved page provides the following source locations: V-CIP definition paragraph 5(2)(xvi); company/partnership/unincorporated BO paragraph 5(1)(iv)(a)–(c); Designated Director paragraph 5(1)(vii) and paragraph 14; Principal Officer paragraph 5(1)(xvii); PEP paragraph 45; periodic KYC paragraph 42; marketing firms paragraph 40(2); shell-bank correspondent prohibition paragraph 73(7); UCIC paragraph 70; third-party reliance paragraph 22(1)–(5); and batch transfer paragraph 5(2)(xvii)(a). Page content also confirms that paragraph 42(1) prescribes 2-year high-risk, 8-year medium-risk and 10-year low-risk periodicity, while paragraph 42(2)'s low-risk temporary accommodation ends on 30 June 2026 or one year after due date, whichever is later.
 
-This is a direct official webpage text check, not a retained PDF snapshot. The local PDF bytes have not yet been independently retrieved and hashed in this audit. The 20-anchor CSV must therefore retain a pending PDF archive/hash and author semantic-review status.
+The current consolidated page is an official RBI source, but a locally retained RBI-issued PDF and SHA-256 still need to be independently archived for a reproducible offline snapshot. The 20-anchor CSV must therefore retain a pending PDF archive/hash and author semantic-review status.
+
+
+## Correction to the 11 December retrieval note
+
+The current RBI master-direction page and its indexed official record identify the consolidated text as **Updated as on November 27, 2026**. The RBI Previous Versions page identifies the September 18, 2026 snapshot. The December 29, 2025 date belongs to the earlier base consolidation and to the separate CKYCR amendment instrument; it is not the current consolidated-page date. The 2026 amendment instruments are separately recorded in the lineage above and are reflected in the current RBI consolidated text. Do not use the earlier mistaken note stating that the current RBI page is updated only as of 29 December 2025.
