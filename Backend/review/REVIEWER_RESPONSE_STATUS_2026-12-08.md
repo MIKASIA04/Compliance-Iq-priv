@@ -241,3 +241,28 @@ This confirms the two configured workflows for that commit only. It does not val
 The 20 Commercial Banks KYC anchor rows now include candidate paragraph mappings and supporting context excerpts from the RBI HTML page view. Definitions and operative controls are separated where needed. This is source-location evidence only; it is not legal/semantic adjudication. The page view retrieved in this pass labels itself updated 29 December 2025. Although later RBI source records identify a consolidated page updated 27 November 2026, the 18 September and 27 November 2026 amendment texts have not yet been fully reconciled against every row. The ledger therefore marks all 20 rows BASE_OFFICIAL_RBI_TEXT_PARAGRAPH_LOCATED; LATEST_AMENDMENT_OVERLAY_RECONCILIATION_PENDING. Do not call this a completed 20/20 current-version verification.
 
 K07 is corrected to C.5(1)(vii) for the Designated Director definition plus paragraph 14(1)–(3) for designation controls. K19 is mapped to paragraph 22(1)–(5), with ultimate responsibility specifically in 22(5). K18 includes the Dec 2025 amendment explanation after paragraph 65(10). The scope remains Commercial Banks only; 180 cross-entity pairs remain not scored / future work. The checked-in corpus remains 2016 KYC and no live retrieval run was performed.
+
+
+## Consolidated 11 December regulatory audit and provenance tooling
+
+The current KYC/PMLA/DPDP source-review documents and the read-only provenance audit utility have been copied onto this registry branch so the source evidence and offline resolver can be reviewed together:
+- `docs/regulatory/COMMERCIAL_BANKS_KYC_2025_20_ANCHOR_VALIDATION_2026-12-11.md`
+- `docs/regulatory/KYC_20_QUESTION_SEMANTIC_REVIEW_2026-12-11.md`
+- `docs/regulatory/PMLA_DPDP_31_QUESTION_SEMANTIC_REVIEW_2026-12-11.md`
+- `Backend/tools/audit_source_provenance.py`
+- `Backend/tests/test_source_provenance_audit.py`
+- `Backend/README_SOURCE_PROVENANCE_AUDIT.md`
+
+The provenance audit now treats immutable source/document IDs and page/paragraph locators as required chunk metadata. It computes local PDF hashes, checks a source manifest, and fails closed on generic KYC labels, missing locators/IDs, hash mismatches or unregistered regulation IDs. It remains read-only with respect to PDFs/chunks and has no ChromaDB/Neo4j calls.
+
+The prior KYC source-verification addendum and 71-row ledger on the registry branch provide more mature row-level provenance than the standalone 20-anchor note. They must be read together: the 71-row ledger explicitly says current KYC paragraph mappings are candidate/source-text evidence, not human legal sign-off; the 180 entity-question pairs remain not scored. The accessible base source and amendment lineage must be archived before asserting a fully reproducible November 2026 corpus snapshot.
+
+Corrections incorporated in the consolidated docs:
+- K07 Designated Director: paragraph 14(1)–(3), not the definition-code locator previously stated.
+- P04 PMLA Section 24: preserve the charged-under-Section-3 “shall presume” vs other-person “may presume” distinction under the 2013 substituted text.
+- P06 PMLA Section 16(1): include the recorded-reasons, assigned-area/authorisation and place/activity conditions.
+- P11 Section 5: include the High Court stay-period exclusion and up-to-30-day period after vacation.
+- P13 identity verification: map to Section 11A(1)(a), not Section 12.
+- DPDP D09 Consent Manager and D11 Data Protection Officer: distinguish the in-force Section 2 definitions from later commencement of operational duties.
+
+No tests have been executed here. The audit code/tests are committed for local/CI execution; no passing result is claimed. No Neo4j, ChromaDB, live corpus, IFCB-10K, external dataset, frozen model/SHAP artifacts or frontend assets were modified.
