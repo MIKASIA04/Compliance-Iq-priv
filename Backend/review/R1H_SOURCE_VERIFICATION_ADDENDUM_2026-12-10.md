@@ -244,3 +244,24 @@ The official current instrument and all three amendments are now identified. How
 The checked-in `Backend/data/chunks.json` still contains the 2016 Master Direction KYC material, not the 2025 Commercial Banks Directions. The existing R1e Flat-vs-Graph table is author-supplied and its "current version" comparison cannot be represented as current Commercial Banks 2025 KYC retrieval evidence. No safe, reproducible 51-question raw KYC slice was available in the branch to rerun against a separately prepared 2025 corpus; no live Neo4j or ChromaDB access is permitted. Accordingly, report the KYC current-version retrieval comparison as **not rerun against the 2025 Commercial Banks Directions** and state this explicitly as a limitation in manuscript Section 5.3. Do not silently reuse the old 2016-index result.
 
 No 2025 source was inserted into the live corpus, and no Neo4j, ChromaDB, IFCB-10K, frozen model or SHAP artifact was accessed or changed. The 180-pair matrix remains **not scored / future work**.
+
+
+## Targeted paragraph checks against RBI's official page text — 10 December 2026
+
+The official RBI page was opened and its visible text was checked for the following specific anchors. This is a targeted text check, not a complete 20-row validation:
+
+- **K01 V-CIP:** Chapter I, C.5(2)(xvi), not C.5(1)(xvi). The current page defines V-CIP under the second definitions group and includes the process description immediately after the definition.
+- **K07 Designated Director:** paragraph 14, not C.5(1)(vii). Paragraph 14(1) defines the Board-nominated person and 14(3) states the Principal Officer must not be nominated as Designated Director.
+- **K08 shell-bank correspondent prohibition:** paragraph 73(7) states that the bank shall not enter into or continue a correspondent relationship with a shell bank; paragraph 73(8) separately addresses respondent banks' accounts not being used by shell banks. Preserve this narrow correspondent-relationship context.
+- **K17 batch transfer:** Chapter I, C.5(2)(xvii)(a), where batch transfer is defined in the wire-transfer definitions.
+- **K19 third-party CDD:** paragraph 22(5) states that the bank retains ultimate responsibility for CDD and applicable enhanced due diligence.
+
+The official RBI page text retrieved during this check displayed a December 29, 2025 version header in one cached page view, while RBI search results and the official current page record identify the consolidated version as updated November 27, 2026. The latter current-version designation and amendment history are used for the version boundary; the exact paragraph checks above should be repeated against the full downloadable consolidated November 27, 2026 text before closing all 20 rows. The current 2026 amendments do not justify silently changing the anchor mappings above; the September 18, 2026 amendment does change paragraph 5(1)(v) to include FPIs, and the November 27, 2026 amendment adds the money-mule/debit-hold SOP with commencement July 1, 2027 or earlier bank implementation.
+
+Official source links:
+- Consolidated Commercial Banks Directions: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141
+- 29 December 2025 amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13242&Mode=0
+- 18 September 2026 amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
+- 27 November 2026 Second Amendment: https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13763&Mode=0
+
+These checks are recorded as source-text verification by the authors. They are not legal sign-off.
