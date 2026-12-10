@@ -63,3 +63,8 @@ The latest completed automated audit generated a machine-readable artifact and r
 | Low question-overlap review | 3 |
 
 The workflow completed successfully because the audit is report-only; it does **not** mean the anchors passed. Human semantic/legal validation was explicitly not performed. The KYC corpus uses a generic source label that cannot prove 2016-versus-2025 provenance. The 13 unmatched phrases and all ambiguous/low-overlap records remain unresolved; do not convert heuristic statuses into legal validation or retrieval-quality scores. The audit artifact is retained by GitHub Actions for the run associated with the question-set update.
+
+
+## Additional offline validation hardening — 10 December 2026
+
+The registry validator now flags duplicate entity-scope entries, duplicate excluded-entity entries, duplicate succession-scope entries, and consolidated update dates earlier than publication. Date-only resolver inputs also normalize Python datetime values to their calendar date. The citation evaluator rejects malformed citation shapes and non-string status fields, and normalizes whitespace/case for current-status labels. Offline regression tests cover these conditions and verify that evaluation errors are displayed separately from successful-response denominators. No live retrieval evaluation or benchmark metric was generated.
