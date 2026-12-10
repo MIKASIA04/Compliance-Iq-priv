@@ -228,3 +228,23 @@ def test_validator_rejects_invalid_provision_evidence_url(monkeypatch):
         (provision,),
     )
     assert "rbi_kyc_sop_rrb_2026: provision missing HTTPS evidence URL" in registry.validate_registry()
+
+
+def test_validator_rejects_update_date_before_publication(monkeypatch):
+    import ml.regulation_registry as registry
+    monkeypatch.setitem(
+        registry.INSTRUMENTS["rbi_kyc_rrb_2025"],
+        "updated_as_of",
+        "2025-11-27",
+    )
+    assert "rbi_kyc_rrb_2025: update date precedes publication" in registry.validate_registry()
+
+
+def test_validator_rejects_duplicate_entity_scope_entry(monkeypatch):
+    import ml.regulation_registry as registry
+    monkeypatch.setitem(
+        registry.INSTRUMENTS["rbi_kyc_rrb_2025"],
+        "entity_scope",
+        ("regional_rural_bank", "regional_rural_bank"),
+    )
+    assert "rbi_kyc_rrb_2025: duplicate entity scope entry" in registry.validate_registry()
