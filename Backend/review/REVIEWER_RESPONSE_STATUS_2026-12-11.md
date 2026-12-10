@@ -330,3 +330,15 @@ A source check of the current official RBI consolidated page result shows RBI/DO
 The source-by-source bibliography check has begun. References 1–2 have been checked against institutional/bibliographic records for title, authors, venue, volume, pages and DOI. Ref. 1 is corroborated by both the University of Bolzano repository and PubMed. Ref. 2 is corroborated by an aggregated bibliographic record, but a final publisher landing-page check remains advisable. See `MANUSCRIPT_V12_BIBLIOGRAPHY_CONSISTENCY_AUDIT_2026-12-11.md`.
 
 Do not mark R2-10/E3 complete on this basis: references 3–32 still require individual source-level verification. The 32/32 citation-coverage result remains a separate structural check.
+
+
+### Bibliography audit completion — manuscript v16 — 11 December 2026
+
+A source-level audit record has now been added for all 32 numbered references in the current manuscript. References 1–32 have been checked against publisher, official government/regulator, institutional repository, proceedings or vendor primary pages as appropriate. The audit identifies explicit exceptions rather than treating every check as equivalent:
+- Ref. 2 still needs direct publisher landing-page confirmation; the current corroboration includes an aggregated bibliographic record.
+- Refs. 27–29 are vendor-authored product descriptions and support only bounded qualitative capability descriptions, not independent comparative performance.
+- Regulatory Acts/Directions are checked for instrument identity, scope and selected commencement details; this does not validate every legal interpretation or claim in the paper.
+- Ref. 16's title was corrected to the full publisher title in v15.
+- Ref. 25's corrigendum is clarified in v16 as notification dated 10 December 2025 and Gazette publication dated 11 December 2025.
+
+R2-8 remains closed for citation coverage (32/32 bibliography entries cited). R2-10/E3 can be described as **bibliography source-check completed with explicit exceptions**, but should remain partly addressed until the ref. 2 direct publisher check is complete and the author confirms final formatting/style. This audit is not legal sign-off. The v16 DOCX is the current working copy; it has not yet been rendered to a fresh PDF or approved by the authors/publisher.
