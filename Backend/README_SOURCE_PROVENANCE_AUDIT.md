@@ -33,7 +33,7 @@ Add edition-specific amendment records separately, with their own document IDs, 
 
 ## Current known limitation
 
-The checked-in extraction script currently chunks PDF text into approximately 500-word blocks and retains only a derived filename label, chunk number and generic status. It does not preserve page numbers, paragraph locators, document IDs, source hashes, entity scope or provision commencement. Its demo fallback can also create synthetic placeholder chunks when no PDFs are found. The vector-store builder deletes and recreates the collection, so **do not run it as part of this audit**.
+The checked-in extraction script currently chunks PDF text into approximately 500-word blocks and retains only a derived filename label, chunk number and generic status. It does not preserve page numbers, paragraph locators, immutable document IDs, source hashes, entity scope or provision commencement. The audit explicitly fails any chunk that lacks an immutable document/source ID or a page/paragraph locator. Its demo fallback can also create synthetic placeholder chunks when no PDFs are found. The vector-store builder deletes and recreates the collection, so **do not run it as part of this audit**.
 
 The current KYC label `Rbi Kyc Master Direction` is ambiguous between historical and newer editions. The report fails closed rather than guessing. A correct repair requires authentic official PDFs, a reviewed manifest, page-aware extraction and a separate snapshot evaluation. This utility does not perform those changes.
 
