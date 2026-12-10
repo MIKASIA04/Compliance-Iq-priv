@@ -80,11 +80,20 @@ def main() -> int:
     records = build_records(text)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
+    source_pdf = Path(args.source_pdf) if args.source_pdf else None
+    if source_pdf is not None and not source_pdf.is_file():
+        raise FileNotFoundError(f"Source PDF does not exist: {source_pdf}")
     payload = {
         "corpus_type": "isolated_offline_evaluation_only",
         "live_corpus_modified": False,
         "source_file": source_path.name,
-        "source_file_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),\n        "source_pdf_file": source_pdf.name if source_pdf else None,\n        "source_pdf_sha256": hashlib.sha256(source_pdf.read_bytes()).hexdigest() if source_pdf else None,\n        "source_pdf_hash_status": "local_hash_recorded_official_authenticity_not_independently_verified" if source_pdf else "source_pdf_not_supplied",
+        "source_file_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+        "source_pdf_file": source_pdf.name if source_pdf else None,
+        "source_pdf_sha256": hashlib.sha256(source_pdf.read_bytes()).hexdigest() if source_pdf else None,
+        "source_pdf_hash_status": (
+            "local_hash_recorded_official_authenticity_not_independently_verified"
+            if source_pdf else "source_pdf_not_supplied"
+        ),
         "source_url": SOURCE_URL,
         "source_version": "base_consolidated_updated_2025-12-29_with_separate_amendment_overlays_through_2026-11-27",
         "amendments_to_overlay": [
