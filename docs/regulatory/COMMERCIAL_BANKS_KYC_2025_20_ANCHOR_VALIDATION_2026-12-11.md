@@ -214,3 +214,23 @@ The current consolidated page is an official RBI source, but a locally retained 
 ## Correction to the 11 December retrieval note
 
 The current RBI master-direction page and its indexed official record identify the consolidated text as **Updated as on November 27, 2026**. The RBI Previous Versions page identifies the September 18, 2026 snapshot. The December 29, 2025 date belongs to the earlier base consolidation and to the separate CKYCR amendment instrument; it is not the current consolidated-page date. The 2026 amendment instruments are separately recorded in the lineage above and are reflected in the current RBI consolidated text. Do not use the earlier mistaken note stating that the current RBI page is updated only as of 29 December 2025.
+
+
+## Direct RBI page re-check and correction of consolidation date — 11 December 2026
+
+The official RBI page at https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141 was opened directly during this review. Its visible title line reads **“Updated as on December 29, 2025”**, followed by RBI/DOR/2025-26/169 and the issue date 28 November 2025. Therefore, this page retrieval does not support describing that page itself as a 27 November 2026 consolidated text. Earlier statements in this document that called the page a 27 November 2026 consolidation are withdrawn unless a separate official RBI page/version record explicitly demonstrates that exact consolidation. The 27 November 2026 Second Amendment remains a separate amendment instrument with its own commencement provision (1 July 2027 or earlier bank implementation); do not assume it is reflected in the December 2025 page text.
+
+The direct page text was checked for the following key locations:
+- Paragraph 5(1)(iv)(a)–(d): company, partnership, unincorporated association/body of individuals and trust beneficial-owner tests; the senior-managing-official fallback is in the following text.
+- Paragraph 5(1)(vii): Designated Director definition; paragraph 14(1)–(3) separately provides Board nomination, notification and the prohibition on nominating the Principal Officer.
+- Paragraph 5(1)(xvii): Principal Officer definition.
+- Paragraph 5(1)(xix) and paragraph 28: small-account definition and operational limits.
+- Paragraph 5(2)(ii), (iv), (x), (xvi), and (xvii)(a): correspondent banking, walk-in customer, non-face-to-face customer, V-CIP and batch transfer.
+- Paragraph 22(1)–(5): conditions for third-party reliance and bank's ultimate CDD/EDD responsibility.
+- Paragraph 41(2): monitoring of marketing-firm and especially MLM-company accounts.
+- Paragraph 42(1)–(3): high/medium/low periodicity, low-risk temporary accommodation and updation procedures.
+- Paragraph 57(7)–(8), 70–71 and 73(7)–(8): CNO order vs bank prevention; UCIC with walk-in/occasional-customer qualification; shell-bank correspondent prohibitions.
+
+**Temporal caution:** the December 2025 page text shows paragraph 42(2)'s low-risk accommodation ending on 30 June 2026 or one year after the KYC due date, whichever is later. The November 2026 Second Amendment is a separate event and its SOP commencement must be handled separately. The 18 September 2026 amendment concerns certified-copy scope. A reproducible offline corpus must preserve each official artifact and amendment event rather than silently treating the December 2025 page as the fully amended text.
+
+The direct webpage check supports the listed provision locations and caveats, but is not a retained PDF, cryptographic source archive or legal sign-off.
