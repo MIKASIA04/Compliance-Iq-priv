@@ -108,6 +108,8 @@ def test_kyc_scope_and_periodicity_questions_are_narrowly_worded(tmp_path):
     assert "regulated entity" not in questions["K08"]["question"].lower()
     assert "Commercial Bank" in questions["K15"]["question"]
     assert "CNO order" in questions["K15"]["question"]
+    assert "Commercial Bank" in questions["K20"]["question"]
+    assert "Which account holders" not in questions["K20"]["question"]
     assert "10 years for low-risk customers" in questions["K09"]["anchors_current"][0]
     assert "eight years" not in questions["K09"]["anchors_current"][0].lower()
     assert "two years for high-risk customers" in questions["K20"]["anchors_current"][0]
