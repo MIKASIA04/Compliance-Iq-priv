@@ -5,14 +5,14 @@
 **Base identifier:** RBI/DOR/2025-26/169; DOR.AML.REC.No.88/14.01.002/2025-26  
 **Issued:** 2025-11-28  
 **Official consolidated page:** https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141  
-**RBI consolidation marker:** Updated as on November 27, 2026. RBI's Previous Versions page separately exposes the September 18, 2026 edition. The current master-direction page expressly identifies the 27 November 2026 second amendment in its footnotes.  
+**RBI page snapshot observed by this audit:** the accessible live HTML currently labels the page “Updated as on December 29, 2025”. A Previous Versions link exists, and separate RBI amendment notifications dated 18 September and 27 November 2026 have been identified. The accessible HTML snapshot therefore cannot, by itself, be represented as a fully consolidated November 2026 text.  
 **Scope:** K01–K20 only, from the current KYC set in `Backend/data/eval/make_questions.py`.
 
 ## Audit status
 
 <badge>Not a legal opinion</badge>
 
-The RBI source identity, issue date, Commercial Banks applicability and amendment instruments have been checked. The live RBI master-direction page identifies the consolidated text as updated on November 27, 2026; the September 18, 2026 previous version is retained as a distinct historical snapshot. The 20 current anchor topics have been mapped to their provision locations in the available RBI consolidated text.
+The RBI source identity, issue date, Commercial Banks applicability and amendment instruments have been checked. The accessible RBI master-direction HTML snapshot labels itself updated on December 29, 2025. Separate 2026 amendments have been identified, but an archived fully consolidated post-amendment PDF/text and checksum are not yet retained in this repository. The 20 current anchor topics have been mapped to their provision locations in the available RBI consolidated text.
 
 **What this establishes:** source identity, institution scope, and provision-location support for each current K01–K20 anchor.
 
@@ -74,7 +74,8 @@ The November amendment inserts alphanumeric clauses (e.g. (via), (viia)) rather 
 3. The broader 180-entry matrix remains a separate research inventory and must not be described as the source corpus for these 20 anchors.
 4. The base Directions came into effect on the day they were placed on RBI's official website. Later amendments have their own commencement terms.
 5. The low-risk KYC temporary accommodation in paragraph 42(2) references 30 June 2026. As at this audit date (11 December 2026), that date has passed; do not imply the temporary extension remains open.
-6. Exact phrase presence and provision location do not establish semantic sufficiency, legal applicability to every institution, retrieval quality or answer completeness.
+6. The accessible HTML snapshot is labelled 29 December 2025. Until a post-amendment consolidated artifact is downloaded and hashed, the 2026 amendment events must be maintained as overlays rather than assumed to be embedded in that snapshot.
+7. Exact phrase presence and provision location do not establish semantic sufficiency, legal applicability to every institution, retrieval quality or answer completeness.
 
 ## Paper-ready scope statement
 
@@ -86,7 +87,7 @@ The November amendment inserts alphanumeric clauses (e.g. (via), (viia)) rather 
 - RBI Previous Versions record (18 September 2026 edition): https://www.rbi.org.in/scripts/NotificationPreVersion.aspx?Histid=319&id=13141
 - Official 18 September 2026 amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
 - Official 27 November 2026 second amendment: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx/Scripts/BS_CircularIndexDisplay.aspx?Id=13763
-- The RBI live master-direction page explicitly displays “Updated as on November 27, 2026”; the Previous Versions page exposes the September 18, 2026 historical edition. The live page's footnotes identify the September 18 and November 27 amendment events.
+- The accessible RBI live master-direction page explicitly displays “Updated as on December 29, 2025”. Separate 18 September and 27 November 2026 amendment notifications are linked above; a full post-amendment consolidated source artifact has not yet been archived.
 - A downloaded source PDF, SHA-256 digest and archived retrieval timestamp have not been recorded in this change.
 - No Neo4j connection, graph query, graph write or migration was performed.
 - No ChromaDB connection, query, rebuild or collection mutation was performed.
