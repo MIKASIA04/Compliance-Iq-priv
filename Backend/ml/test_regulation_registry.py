@@ -187,3 +187,44 @@ def test_validator_rejects_invalid_succession_type(monkeypatch):
     bad = dict(original[0], relationship_type="REPEALS_EVERYTHING")
     monkeypatch.setattr(registry, "SUCCESSION_RELATIONSHIPS", (bad,) + original[1:])
     assert "succession relationship has unsupported type" in registry.validate_registry()
+
+
+def test_datetime_inputs_are_normalized_to_calendar_date():
+    from datetime import datetime
+    result = resolve_instruments(
+        "fraud_risk_management", "commercial_bank",
+        datetime(2026, 8, 1, 23, 59),
+    )
+    assert result["as_of"] == "2026-08-01"
+
+
+def test_validator_rejects_entity_scope_overlap(monkeypatch):
+    import ml.regulation_registry as registry
+    monkeypatch.setitem(
+        registry.INSTRUMENTS["rbi_kyc_rrb_2025"],
+        "excluded_entities",
+        ("regional_rural_bank",),
+    )
+    assert "rbi_kyc_rrb_2025: entity is both included and excluded" in registry.validate_registry()
+
+
+def test_validator_rejects_unknown_excluded_entity(monkeypatch):
+    import ml.regulation_registry as registry
+    monkeypatch.setitem(
+        registry.INSTRUMENTS["rbi_kyc_rrb_2025"],
+        "excluded_entities",
+        ("not_a_supported_entity",),
+    )
+    assert "rbi_kyc_rrb_2025: unknown entity not_a_supported_entity" in registry.validate_registry()
+
+
+def test_validator_rejects_invalid_provision_evidence_url(monkeypatch):
+    import ml.regulation_registry as registry
+    provision = dict(registry.INSTRUMENTS["rbi_kyc_sop_rrb_2026"]["provision_effectivity"][0])
+    provision["evidence_url"] = "http://example.invalid"
+    monkeypatch.setitem(
+        registry.INSTRUMENTS["rbi_kyc_sop_rrb_2026"],
+        "provision_effectivity",
+        (provision,),
+    )
+    assert "rbi_kyc_sop_rrb_2026: provision missing HTTPS evidence URL" in registry.validate_registry()
