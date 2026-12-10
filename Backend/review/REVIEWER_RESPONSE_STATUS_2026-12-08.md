@@ -175,3 +175,13 @@ The offline registry now contains nine institution-specific KYC 2025 entries: Co
 - Added six 2026 fraud-direction records to the offline registry and updated resolver tests so each non-commercial category resolves only to its own instrument. No new 2024-to-2026 supersession edges were added for entities outside the predecessor instrument's proven scope.
 - The first CI attempt exposed three stale test expectations for SFB, Payments Banks and LAB. The tests were updated to cover all six additional entity categories. A fresh CI result for the updated test commit must be checked before claiming green.
 - The 71-row audit ledger is retained as an artifact for the R1h evidence package; automated statuses remain separate from source review and human legal/semantic sign-off.
+
+
+#### CI confirmation — 10 December 2026
+
+The latest PR validation for commit `8a2ee818c2469b860929b5cd838cb6718684906e` completed successfully:
+
+- API request validation: workflow run `48581929038`, job `request-validation`, conclusion `success`.
+- Automated regulatory anchor audit: workflow run `48581928902`, job `anchor-audit`, conclusion `success`.
+
+This confirms the repository's configured CI jobs passed for that commit. It does not constitute human legal/semantic validation of the golden anchors or prove full regulatory coverage.
