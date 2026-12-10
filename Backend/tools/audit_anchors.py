@@ -19,7 +19,19 @@ def overlap(q,a):
  return round(len(x&y)/max(1,len(x)),3)
 by={}
 for c in C: by.setdefault(norm(c.get("source",c.get("regulation_id",""))),[]).append(c)
-alias={"pmla_2002":["pmla2002"],"dpdp_2023":["dpdp2023"],"rbi_kyc_2016":["rbikycmasterdirection"],"rbi_kyc_2025":["rbikycmasterdirection"]}
+# Never let the generic historical label satisfy a current-edition KYC lookup.
+# The 2016 and 2025 KYC directions are separate instruments. Current KYC is
+# eligible only when a chunk carries an explicit 2025 Commercial Banks label.
+alias={
+ "pmla_2002":["pmla2002"],
+ "dpdp_2023":["dpdp2023"],
+ "rbi_kyc_2016":["rbikycmasterdirection"],
+ "rbi_kyc_2025":[
+  "rbicommercialbanksknowyourcustomerdirections2025",
+  "rbikycdirections2025commercialbanks",
+  "rbikycc2025",
+ ]
+}
 rows=[]
 def check(q,role,a,rid):
  if not a:return
@@ -43,6 +55,6 @@ for q in Q:
 fields=list(rows[0]) if rows else []
 with (OUT/"anchor_audit.csv").open("w",newline="",encoding="utf-8-sig") as f:
  w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
-summary={"total_anchor_records":len(rows),"primary_questions":sum(q.get("family") in ("kyc","pmla","dpdp") for q in Q),"status_counts":dict(Counter(r["automated_status"] for r in rows)),"exact_match_records":sum(r["normalized_exact_match"] for r in rows),"human_semantic_validation":"NOT PERFORMED","interpretation":"Phrase presence/overlap only. KYC version provenance cannot be determined from the repository's generic source label."}
+summary={"total_anchor_records":len(rows),"primary_questions":sum(q.get("family") in ("kyc","pmla","dpdp") for q in Q),"status_counts":dict(Counter(r["automated_status"] for r in rows)),"exact_match_records":sum(r["normalized_exact_match"] for r in rows),"human_semantic_validation":"NOT PERFORMED","interpretation":"Phrase presence/overlap only. Current-edition KYC anchors require an explicit 2025 Commercial Banks source label; generic historical KYC labels are excluded and reported as missing source corpus."}
 (OUT/"anchor_audit.json").write_text(json.dumps({"summary":summary,"records":rows},indent=2,ensure_ascii=False),encoding="utf-8")
 print(json.dumps(summary,indent=2))
