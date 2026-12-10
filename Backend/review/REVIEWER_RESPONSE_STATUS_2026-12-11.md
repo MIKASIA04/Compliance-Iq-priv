@@ -271,3 +271,13 @@ No tests have been executed here. The audit code/tests are committed for local/C
 ## Clean-main consolidation note — 11 December 2026
 
 The clean-main consolidation is proposed in PR #48. The 51-question Flat-versus-Graph comparison is author-supplied and not independently reproduced. The 63-question evaluation remains unrun. The checked-in KYC retrieval chunks remain the 2016 Master Direction; no 2025 current-KYC retrieval result is claimed. The offline entity-scoped registry and 180-pair candidate matrix are not connected to Neo4j or ChromaDB; the 180 pairs remain unscored. The source-provenance audit is inventory-only and must not be described as passing legal/source verification. Human semantic review, complete amendment-overlay reconciliation, authentic PDF/hash binding, reference publisher-page checks, licensed similarity/AI reports, and final author/publisher review remain open. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP, or frontend files were changed in this consolidation.
+
+## Official RBI KYC page-header and amendment reconciliation — 11 December 2026
+
+A direct read of the official RBI Master Directions page for RBI/DOR/2025-26/169 shows the page header as “Updated as on December 29, 2025”, not 27 November 2026. The current page text nevertheless contains amendment footnotes identifying provisions inserted with effect from 18 September 2026 and 27 November 2026. The 18 September 2026 amendment is RBI/2026-27/257 (FPI certified-copy facility); the 27 November 2026 Second Amendment is RBI/2026-27/311 (money-mule/highly suspicious-account SOP, effective 1 July 2027 or earlier bank adoption). The page-header date and later amendment overlays must be described separately. Do not call the page itself “updated as on 27 November 2026”. The 20 KYC anchor mapping status remains five targeted text checks plus 15 candidate/context-pending mappings; full amendment-overlay reconciliation and human legal/semantic sign-off remain open.
+
+Official sources:
+- RBI consolidated page: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141
+- 18 September 2026 amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
+- 27 November 2026 Second Amendment: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx?Id=13763
+- RBI press release listing the 27 November 2026 KYC amendment family: https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64062
