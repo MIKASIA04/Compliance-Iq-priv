@@ -114,3 +114,17 @@ The PR #33–#37 changes were merged after their relevant CI checks passed. The 
 - No Neo4j, ChromaDB, IFCB-10K, external dataset source files, frozen model/SHAP artifacts, or persistent research assets were accessed or changed during PR #33–#37.
 - The independent banking dataset remains synthetic; the external-only benchmark does not demonstrate frozen IFCB model transfer or real-bank generalization.
 - Similarity and AI-text reports still require the institution's licensed service.
+
+
+## R1h KYC source-scope update — 11 December 2026
+
+A separate evidence note was added in PR #47:
+`docs/regulatory/COMMERCIAL_BANKS_KYC_2025_20_ANCHOR_VALIDATION_2026-12-11.md`.
+
+- Scope is restricted to K01–K20 and the Commercial Banks KYC Directions 2025 (RBI/DOR/2025-26/169). The 180-entry matrix remains a separate research inventory.
+- The note maps each of the 20 anchor topics to a clause location in the accessible RBI master-direction text and records answer-context caveats (e.g. beneficial-owner thresholds, PEP controls, periodic updation, small accounts and shell-bank provisions).
+- It records the 18 September 2026 and 27 November 2026 amendment instruments separately, including the future/optional commencement of the money-mule SOP from 1 July 2027 or earlier bank adoption.
+- The accessible master-direction HTML snapshot is labelled 29 December 2025; a fully archived post-amendment consolidated source artifact and SHA-256 are not yet retained. Amendment overlays are identified, not represented as a completed archival consolidation.
+- This source-location work does not close the human legal/semantic review, 53-anchor review, or live 57-question retrieval evaluation. No live Neo4j/Chroma/Groq evaluation is claimed.
+
+**R1h remains partly addressed.** Entity-specific regulatory registry completeness and graph implementation remain outside this change. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifact, or frontend asset was modified.
