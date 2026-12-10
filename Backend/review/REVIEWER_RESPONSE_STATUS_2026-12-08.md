@@ -204,3 +204,18 @@ The author-supplied 51-question Flat-vs-Graph table remains reportable only with
 ### R1h — author-confirmed KYC scope and remaining work — 10 December 2026
 
 Adwita confirmed that the 20 current KYC anchors are to be checked only against the Commercial Banks – Know Your Customer Directions, 2025. Paragraph 3 limits that instrument to Commercial Banks and excludes Small Finance Banks, Payment Banks and Local Area Banks. The consolidated official page is updated as on 27 November 2026 and includes amendments dated 29 December 2025, 18 September 2026 and 27 November 2026. The 20 candidate paragraph mappings remain pending exact full-text/context recheck; describe any completed work as **source-text verification by the authors**, never legal sign-off. The 180 concept × nine-entity pairs remain **not scored / future work**. The 2016 KYC chunks remain in the checked-in corpus; the 2025 source has not been ingested or evaluated. See `R1H_SOURCE_VERIFICATION_ADDENDUM_2026-12-10.md` for the official source URLs and precise boundary.
+
+
+## Manuscript Section 5.3 revision — 10 December 2026
+
+The latest anonymous manuscript source available in the Library was `ComplianceIQ_Implementation_Paper_Anonymous_Dec08_2026_v8.docx`. A revised working copy has been prepared as `ComplianceIQ_Implementation_Paper_Anonymous_Dec10_2026_v9.docx` (13-page A4 render). Section 5.3 now:
+
+- distinguishes the planned 63-question live evaluation (not run) from the author-supplied 51-question comparison;
+- reports the supplied 51-question figures with explicit provenance and limits, without treating them as independently reproduced or as current-2025-KYC retrieval results;
+- scopes the 20 KYC anchors to Commercial Banks only and identifies the consolidated 2025 Directions (updated 27 November 2026);
+- records that the 2016 KYC chunks remain in the corpus, so no current-version KYC retrieval result can be inferred;
+- keeps the 180 entity-by-concept pairs not scored / future work;
+- uses “source-text verification by the authors”, not legal sign-off; and
+- states that no live Neo4j/ChromaDB evaluation was performed.
+
+The DOCX was converted to PDF for layout inspection: 13 A4 pages. This is a working manuscript revision, not a final publisher-template or author-approved submission copy.
