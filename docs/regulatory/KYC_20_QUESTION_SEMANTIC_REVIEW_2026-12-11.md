@@ -62,3 +62,31 @@ Do not change the original questions or gold answers in place without versioning
 - Multiple anchors need richer gold-answer criteria even where the question itself is acceptable.
 - No benchmark question, source corpus, registry, graph, vector collection, dataset or model was changed.
 - Human legal/semantic review remains pending.
+
+
+## Follow-up source-text verification addendum — 11 December 2026
+
+The separate Commercial Banks KYC source audit now records targeted current-RBI-text checks for K08, K09, K10, K12, K13, K15, K17 and K20, in addition to the five earlier targeted checks. See `COMMERCIAL_BANKS_KYC_2025_20_ANCHOR_VALIDATION_2026-12-11.md` for the provision-specific text and caveats.
+
+### Confirmed source-context requirements
+
+- **K08:** Paragraph 73(7) is the bank's prohibition on entering/continuing a correspondent relationship with a shell bank. Paragraph 73(8) is a separate respondent-bank account-use prohibition. Keep them distinct.
+- **K09:** Paragraph 42(1) gives the low-risk 10-year baseline. Paragraph 42(2)'s temporary accommodation is conditional and depends on the due date; do not describe it as universally expiring on 30 June 2026.
+- **K10:** Paragraph 41(2) specifically highlights marketing-firm accounts, particularly MLM companies, and the explanation adds risk indicators. The question should not be generalized to every marketing business.
+- **K12:** A walk-in customer has no account-based relationship but undertakes a transaction with the bank. Both elements are required.
+- **K13:** Paragraph 70 UCIC requirements must be read with paragraph 71's option concerning walk-in/occasional customers and frequent-customer identification.
+- **K15:** Paragraph 57(8) is the bank's response to a Section 12A order received from the CNO; paragraph 57(7) is a separate bank-initiated preventive action.
+- **K17:** Paragraph 74(1)(ii) uses the single-originator/batch-file formulation for multiple cross-border wire transfers. The short anchor must not replace the full definition.
+- **K20:** Paragraph 42(1) distinguishes high-risk (two years), medium-risk (eight years) and low-risk (ten years). The gold answer must state only the interval asked, with the relevant baseline context.
+
+### K07 correction
+
+The Designated Director **definition** is in Chapter I, paragraph 5(1)(vii). Chapter X, paragraph 14(1)–(3) concerns designation, Board nomination, FIU-IND notification and restrictions. The source audit has been corrected to separate the definition from the operative designation requirements.
+
+### Current status
+
+- 13/20 anchors have targeted source-text/context checks recorded (five earlier checks plus the eight listed above).
+- Seven anchors still need targeted full-text/context work.
+- The full 20-question semantic review remains preliminary desk review. Human legal/semantic sign-off is still pending.
+- The generic KYC source label in the live corpus still prevents reliable 2016-vs-2025 version attribution. No corpus repair or rebuild was performed.
+- No benchmark questions or gold answers were edited in place; suggested wording changes remain proposals for a separately versioned evaluation set.
