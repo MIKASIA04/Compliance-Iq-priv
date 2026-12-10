@@ -200,3 +200,18 @@ A source/paragraph desk review was completed for all 20 current KYC anchors agai
 **Scope limitation:** paragraph 3 applies the instrument to Commercial Banks, defining the class to exclude Small Finance Banks, Payment Banks and Local Area Banks. These 20 matches therefore validate the Commercial Banks source only; they do not validate the 180 candidate concept/entity pairs across all nine institution classes. Paragraph 1(2) says the instrument takes effect on the day it is placed on RBI's official website; the instrument is dated 28 November 2025. A publication timestamp should be checked before encoding a more granular effective date.
 
 **Corpus limitation:** the checked-in Backend/data/chunks.json still contains 69 KYC chunks labelled Rbi Kyc Master Direction, identifying the 2016 direction updated through 14 August 2025. The 2025 Commercial Banks instrument has not yet been ingested into the retrieval corpus. Therefore the ledger's earlier ANCHOR_NOT_FOUND statuses describe absence from the old indexed corpus, not absence from the official 2025 source. The CSV now records official-source matches and paragraph references while keeping qualified human legal sign-off pending. No Neo4j, ChromaDB, IFCB-10K, frozen model or SHAP artifact was accessed or changed.
+
+
+## Current-version correction and re-review boundary — 10 December 2026
+
+The official RBI Commercial Banks KYC page now identifies the consolidated Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 as **updated as on 27 November 2026**, not 29 December 2025. The 2025 base instrument is RBI/DOR/2025-26/169, dated 28 November 2025. The current page is https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141.
+
+The amendment chain must be included in source validation:
+
+- 29 December 2025: RBI/2025-26/166, DOR.AML.REC.370/14.01.002/2025-26; immediate effect; inserts an explanation in paragraph 65 about the responsibility of the RE that last uploaded/updated CKYCR records and the continuing CDD responsibility of a bank relying on downloaded records.
+- 18 September 2026: RBI/2026-27/257, DOR.AML.REC.226/14.01.002/2026-27; immediate effect; extends the certified-copy provision to Foreign Portfolio Investors.
+- 27 November 2026: RBI/2026-27/311, DoR.AML.REC.No.263/14-01-001/2026-27; inserts money-mule / highly suspicious account definitions and a time-bound SOP. Its commencement is 1 July 2027 or an earlier date chosen by a bank.
+
+The earlier ledger update overstated the maturity of the 20-row desk review. The current consolidated page and amendments are now identified, but each exact anchor-to-paragraph mapping still needs a full-text recheck against the consolidated current instrument and relevant amendments. Accordingly, all 20 current KYC rows have been downgraded to `OFFICIAL_SOURCE_CANDIDATE_MATCH_PENDING_FULL_PARAGRAPH_AUDIT`; their paragraph mappings are preliminary, not legal validation. The earlier assertion that all 20 were fully source/paragraph verified should not be relied on.
+
+The consolidated instrument's paragraph 3 limits its applicability to Commercial Banks and excludes Small Finance Banks, Payment Banks and Local Area Banks. The other entity-specific instruments need their own version/amendment checks. The 69 KYC chunks in the checked-in corpus still represent the 2016 Master Direction; the 2025 source has not been ingested into the retrieval corpus. No Neo4j, ChromaDB, IFCB-10K, frozen model or SHAP artifact was accessed or changed.
