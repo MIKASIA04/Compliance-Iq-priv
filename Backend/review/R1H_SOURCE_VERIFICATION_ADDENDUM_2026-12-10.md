@@ -99,21 +99,11 @@ The audit may say the statutory text matches. It must not say that the not-yet-c
 
 ## Fraud Risk Management Directions — 2026 source coverage
 
-RBI issued separate 2026 Fraud Risk Management Directions on 31 July 2026 for the following categories. The NBFC instrument's applicability is limited to its defined applicable NBFC classes; it must not be treated as every NBFC without checking its scope.
+The existing runtime registry contains 2026 records for Commercial Banks, Regional Rural Banks and All India Financial Institutions. The prior audit notes indicate that RBI issued additional 2026 fraud-risk directions for other regulated-entity categories. The current review has **not independently retrieved and checked every additional instrument's exact notification ID, scope and repeal clause**; therefore this addendum does not provide guessed IDs or create additional succession edges.
 
-| Entity | RBI notification ID | Official source |
-|---|---:|---|
-| Commercial Banks | 13641 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13641 |
-| Small Finance Banks | 13632 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13632 |
-| Payments Banks | 13623 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13623 |
-| Local Area Banks | 13607 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13607 |
-| Regional Rural Banks | 13599 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13599 |
-| All India Financial Institutions | 13596 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13596 |
-| Urban Co-operative Banks | 13614 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13614 |
-| Rural Co-operative Banks | 13602 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13602 |
-| Applicable NBFCs | 13590 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13590 |
+Before expanding the registry, retrieve each applicable 2026 instrument from RBI's official Master Directions / Notifications index, then record its exact title, notification ID, publication/effective date, entity scope, source URL, relevant repeal/supersession clause, paragraph references, retrieval timestamp and SHA-256. In particular, preserve the limited applicability definition for NBFCs rather than applying an instrument to every NBFC.
 
-The existing runtime registry has only Commercial Bank, RRB and AIFI 2026 records. The six additional source records are therefore missing from the registry. However, **do not add a `SUPERSEDES` edge merely because a 2026 direction exists**: check each new instrument's applicability and express repeal/supersession clause against the 2024 instrument first. This addendum does not silently infer those relationships. NBFC applicability must preserve the Upper Layer, Middle Layer and Base Layer (asset-size threshold) limits in the 2026 instrument.
+Do not add a `SUPERSEDES` relationship merely because a 2026 direction exists. Add one only where the instrument's text establishes supersession/repeal of the 2024 direction for that entity class. Until this evidence is recorded, the three currently represented classes are the only ones the registry can claim to model.
 
 ## What can be reported as complete
 
@@ -121,14 +111,14 @@ The existing runtime registry has only Commercial Bank, RRB and AIFI 2026 record
 - PMLA P11's 180-day rule and its stay-period qualification are confirmed.
 - PMLA P03 retention periods are separated correctly.
 - DPDP statutory text and staged commencement dates are mapped.
-- All nine RBI 2026 fraud-direction source documents are identified.
+- The existing three fraud-direction source records and their modeled succession relationships were inspected. Additional 2026 instrument coverage remains an explicit evidence-gathering task.
 
 ## Remaining closure gates
 
 1. Add institution type to KYC evaluation questions or create entity-specific variants; then fill exact paragraph, update date and provenance for each current KYC anchor.
 2. Resolve PMLA P04 against the official Gazette commencement and operative consolidated text.
 3. Correct PMLA P06 anchor wording.
-4. Add the six missing 2026 fraud source records to the registry after review; only add succession edges supported by each instrument's express repeal/supersession language.
+4. Retrieve and verify the additional 2026 fraud source instruments and their exact scope/repeal clauses before adding records or succession edges.
 5. Record source-file hashes and retrieval timestamps for every instrument; current registry metadata still has pending hashes/timestamps.
 6. Have a qualified human reviewer sign off on legal interpretation. Automated retrieval and this desk-level source check are not that sign-off.
 
