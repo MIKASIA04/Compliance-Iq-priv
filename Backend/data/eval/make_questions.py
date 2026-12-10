@@ -127,7 +127,15 @@ for c in chunks:
 source_aliases = {
     "pmla_2002": ["pmla2002"],
     "dpdp_2023": ["dpdp2023"],
-    "rbi_kyc_2025": ["rbikycmasterdirection"],
+    # The legacy checked-in KYC chunks use a generic "Rbi Kyc Master Direction"
+    # label and contain the 2016 Master Direction. They must NEVER satisfy a
+    # current-version 2025 lookup. Only a separately identified 2025 source
+    # label may satisfy this alias list.
+    "rbi_kyc_2025": [
+        "rbicommercialbankskyc2025",
+        "rbicommercialbanksknowyourcustomerdirections2025",
+        "rbikycdirections2025commercialbanks",
+    ],
     "rbi_kyc_2016": ["rbikycmasterdirection"],
 }
 bad = 0
@@ -148,4 +156,4 @@ for q in Q:
         check(q["id"], "current", q["anchors_current"], "rbi_kyc_2025")
 print("anchor presence diagnostic:", "all phrases found" if bad == 0 else f"{bad} unmatched phrase(s)")
 print("NOTE: this is report-only; a successful run means execution completed, not that anchors passed validation.")
-print("NOTE: KYC source label is not version-specific; phrase presence cannot establish 2016/2025 provenance.")
+print("NOTE: 2025 KYC anchors are checked only against explicitly versioned Commercial Banks 2025 source labels; generic legacy KYC labels cannot satisfy current-version checks.")
