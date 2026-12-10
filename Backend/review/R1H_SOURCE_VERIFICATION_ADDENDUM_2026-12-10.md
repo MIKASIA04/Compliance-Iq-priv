@@ -166,3 +166,11 @@ The updated 71-row CSV was inspected locally and contains 71 records with all or
 | Non-Banking Financial Companies | RBI/DOR/2025-26/361 | 12943 | 29 Dec 2025 | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12943 |
 
 RBI's 29 December 2025 CKYCR clarification amendments are separate instruments, and the November 2026 amendments for specific categories are separately reflected in current page update history. The matrix therefore stores the master-direction ID and current consolidated update date, not a single universal update date for all entities. Exact paragraph-by-paragraph KYC anchor equivalence is still pending; do not score the 180 candidate pairs as validated.
+
+## CI refresh — latest PR head, 10 December 2026
+
+The latest PR head at `6aefb7f3b336a7f4a505e0680e6d450ee62cffb0` has now been checked directly. Both configured pull-request workflows completed successfully:
+- Automated regulatory anchor audit — run `48582604082`.
+- API request validation tests — run `48582603961`.
+
+This supersedes the earlier CI note naming `8a2ee818c2469b860929b5cd838cb6718684906e` as the latest verified commit. These workflow successes confirm the configured automated checks and artifact generation only; they do not constitute human legal/semantic sign-off, live retrieval evaluation, or validation of all source paragraphs.
