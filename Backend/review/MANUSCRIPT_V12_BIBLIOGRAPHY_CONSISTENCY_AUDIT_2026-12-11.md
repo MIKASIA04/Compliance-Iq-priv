@@ -50,3 +50,27 @@ Sources for this spot-check:
 - Bibliographic record for ref. 2: https://app.cochat.ai/papers/10.1016/j.future.2024.05.027
 
 **Scope limitation:** this pass verifies only refs. 1–2. It does not close the source-by-source audit for refs. 3–32. Ref. 2's cited record is an aggregated bibliographic source rather than the publisher landing page, so the final publisher-level check is still recommended. Keep R2-10/E3 partly open until the remaining entries are checked against publisher or official records.
+
+
+## Publisher metadata audit — additional verified entries — 11 December 2026
+
+The following bibliography entries were checked against publisher or institutional repository records in addition to refs. 1–2:
+
+| Ref. | Verified metadata | Result |
+|---|---|---|
+| 3 | Jullum et al.; *Journal of Money Laundering Control*, vol. 23, issue 1, 15 Jan 2020, pp. 173–186; DOI 10.1108/JMLC-07-2019-0055 | Matches publisher-hosted article record. |
+| 6 | Cheng, Zou, Xiang and Jiang; *Frontiers of Computer Science*, vol. 19, issue 9, article 199609 (2025); DOI 10.1007/s11704-024-40474-y | Matches journal/publisher page. |
+| 9 | Černevičienė and Kabašinskas; *Artificial Intelligence Review*, vol. 57, article 216 (2024); DOI 10.1007/s10462-024-10854-8 | Matches Springer publisher page; institutional repository also reports issue 8 and pages 1–45. Article number 216 is the publisher's canonical locator. |
+| 10 | Martins, de Almeida, Cardoso and Nunes; *IEEE Access*, vol. 12, pp. 618–629; DOI 10.1109/ACCESS.2023.3347028; online publication 25 Dec 2023/current version 3 Jan 2024 | Matches IEEE Xplore and ISCTE-IUL institutional repository. The manuscript's 2024 volume citation is appropriate; optionally state online publication date only if needed. |
+
+Sources:
+- Ref. 3 publisher record: https://www.sciencedirect.com/org/science/article/pii/S1368520120000643
+- Ref. 6 journal page: https://journal.hep.com.cn/fcs/EN/10.1007/s11704-024-40474-y
+- Ref. 9 Springer page: https://link.springer.com/article/10.1007/s10462-024-10854-8
+- Ref. 9 institutional metadata: https://epubl.ktu.edu/object/elaba%3A205775352/index.html
+- Ref. 10 IEEE Xplore: https://ieeexplore.ieee.org/document/10373833/
+- Ref. 10 institutional repository: https://repositorio.iscte.pt/entities/publication/b11916b4-1a56-4b31-adba-18c36bb4362d/full
+
+### Tally
+
+Refs. **1, 2, 3, 6, 9 and 10** now have recorded metadata checks (6/32). Ref. 2 still merits a final direct publisher-page check; its record in the first pass was an aggregated bibliographic source. This audit does not close R2-10/E3. References 4–5, 7–8 and 11–32 remain to be individually checked.
