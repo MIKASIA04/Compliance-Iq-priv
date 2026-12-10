@@ -6,7 +6,7 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 
 | ID | Status | Evidence / remaining boundary |
 |---|---|---|
-| R1a | Partly addressed | Expanded RegTech/AML literature and qualitative capability comparison. Further source-level comparison of named systems is still useful; no superiority claim. |
+| R1a | Addressed — bounded descriptive comparison | Added named NICE Actimize, SAS AML and Fenergo comparisons, with public vendor sources and explicit limits: vendor claims are not independent evaluations, there is no common benchmark or head-to-head test, and no superiority claim is made. Current official vendor pages and NICE's AML portfolio material were rechecked on 11 Dec 2026. |
 | R1b | Partly addressed | Added the independent Mendeley synthetic banking dataset, external-only benchmark and frozen-model sensitivity. It is still synthetic and not independently adjudicated; this does not remove label circularity. |
 | R1c | Addressed | Four-feature rationale and drop-one ablation included. |
 | R1d | Addressed | Manuscript explicitly states integration does not establish classification improvement. |
@@ -27,8 +27,8 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 | R2-4 | Partly addressed | Technical edit completed; editorial placeholders removed from the revised copy, but final human proofreading remains. |
 | R2-5 | Addressed | Limitations precede conclusion. |
 | R2-6 | Partly addressed | External-only results, frozen-model sensitivity (not independently reproduced from the current branch), repeated-sampling results and external chronological train/test drift included. The author also supplied the 51-question retrieval comparison in PR #46 comment #7590106034; it is reported as author-supplied evidence and has not been independently reproduced here. The separate 63-question evaluation remains unrun. |
-| R2-7 | Addressed | Revised review copy renders to 12 A4 pages, single-column in LibreOffice; check the publisher template and final authoring environment before submission. |
-| R2-8 | Addressed | References 1–26 are present and all 26 are cited in the current 12-page manuscript copy; reference metadata still needs source-by-source validation. |
+| R2-7 | Addressed — layout observed | Current v12/v13 review copy renders to 13 A4 pages, single-column in LibreOffice. Publisher template and page-limit compliance still need confirmation. |
+| R2-8 | Addressed | Manuscript v12/v13 contains 32 numbered references; all 32 have in-text numeric citations and the citation scan found no out-of-range numeric citation. See the v12 consistency audit. |
 | R2-9 | Addressed | Embedded figures inspected; image dimensions range from 1,030 to 3,269 pixels on the longer dimension. |
 | R2-10 | Partly addressed | Bibliography contains 26 entries; all 26 have in-text citations. Source-by-source DOI/page-range/volume/issue validation remains. |
 
@@ -292,3 +292,22 @@ This closes the structural citation-coverage portion of R2-8 for v12. It does **
 The manuscript's 51-question Flat-vs-Graph figures are present as author-supplied results. No raw per-question run or live 63-question evaluation was performed in this audit. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifact or frontend asset was accessed or modified.
 
 The older statements above describing a 26-entry, 12-page manuscript refer to an earlier copy and are superseded by this v12 audit. Do not use those older counts for the current manuscript.
+
+
+## Reviewer response refresh — manuscript v13 — 11 December 2026
+
+### Items advanced in this pass
+
+- **R1a:** named vendor capability comparison is now supported by current public materials for NICE Actimize, SAS AML and Fenergo. The manuscript correctly limits this to descriptive positioning: vendor pages are not independent evaluations and no head-to-head benchmark or superiority claim is made. The three vendor claims in the manuscript are consistent with the cited product materials. This closes the descriptive-comparison request, not a comparative-performance study.
+- **R2-8:** v12/v13 has 32 numbered references; all 32 are cited in the manuscript body and the numeric citation scan found no out-of-range citation. Structural citation coverage is closed.
+- **R2-7 / E7:** the v12/v13 review copy renders to 13 A4 pages in LibreOffice. This is not publisher-template certification; confirm the target venue's page limit and template before submission.
+- **E3 / R2-10:** remain partly open. Structural citation coverage does not verify every author/title/DOI/venue/volume/issue/page/article-number field against publisher or official records.
+- **R1e / R2-6:** author-supplied 51-question Flat-vs-Graph results remain included with their provenance. They have not been independently reproduced. The 63-question live evaluation remains unrun.
+- **R1h:** automated source/anchor workflows passed, but semantic/legal review and complete amendment-overlay reconciliation remain open. The 180 concept-by-entity pairs remain unscored.
+- **E8:** licensed similarity and AI-text reports remain external to this environment.
+
+### Manuscript v13 correction
+
+The reproducibility/artifact paragraphs were updated to identify PR #48 as the current open, draft, unmerged consolidation instead of referring to superseded PR #46 as the active revision. The text records the two successful configured workflows on the current PR #48 head and explicitly limits what those workflows prove. It does not claim live graph evaluation or legal sign-off.
+
+The anonymous v13 manuscript renders to 13 A4 pages. This is a working review copy, not author-approved final submission material. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifacts, or frontend files were accessed or modified in this pass.
