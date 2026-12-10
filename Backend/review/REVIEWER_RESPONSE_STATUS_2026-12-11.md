@@ -323,3 +323,10 @@ The latest PR #48 code-bearing commit `f4f22527667c2e6a2e59d23f16585d5e089dc74c`
 ### Manuscript v14 — correction to consolidated RBI KYC date — 11 December 2026
 
 A source check of the current official RBI consolidated page result shows RBI/DOR/2025-26/169 as updated on **27 November 2026**. The prior manuscript v13 wording that called 29 December 2025 the current page-header date was incorrect: 29 December 2025 is an earlier amendment event. Manuscript v14 corrects the current consolidated-page date and retains the separate 18 September and 27 November 2026 amendment references. The v14 DOCX was regenerated from v13 and rendered to PDF; the PDF is a 13-page A4 copy. This correction does not close the 15 pending KYC context checks, amendment-level provision reconciliation, or human semantic/legal review.
+
+
+### Reference audit progress — 11 December 2026
+
+The source-by-source bibliography check has begun. References 1–2 have been checked against institutional/bibliographic records for title, authors, venue, volume, pages and DOI. Ref. 1 is corroborated by both the University of Bolzano repository and PubMed. Ref. 2 is corroborated by an aggregated bibliographic record, but a final publisher landing-page check remains advisable. See `MANUSCRIPT_V12_BIBLIOGRAPHY_CONSISTENCY_AUDIT_2026-12-11.md`.
+
+Do not mark R2-10/E3 complete on this basis: references 3–32 still require individual source-level verification. The 32/32 citation-coverage result remains a separate structural check.
