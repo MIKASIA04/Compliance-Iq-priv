@@ -96,3 +96,36 @@ Sources:
 ### Updated tally
 
 References **1, 2, 3, 4, 5, 6, 7, 8, 9 and 10** now have metadata checks recorded (10/32). Ref. 2's check still relies on an aggregated bibliographic record and needs direct publisher confirmation. Refs. 11–32 remain to be individually checked. These checks are evidence of bibliographic consistency, not a blanket guarantee that every field in all references is complete.
+
+
+## Publisher metadata audit — refs. 11–17 — 11 December 2026
+
+The following entries were checked against publisher or official proceedings records:
+
+| Ref. | Verified metadata | Result |
+|---|---|---|
+| 11 | Cynthia Rudin; *Nature Machine Intelligence*, vol. 1, issue 5, pp. 206–215 (2019); DOI 10.1038/s42256-019-0048-x | Matches Nature publisher page and PubMed. |
+| 12 | Patrick Lewis et al.; NeurIPS 2020, *Advances in Neural Information Processing Systems*, vol. 33, pp. 9459–9474; official proceedings landing page | Matches NeurIPS proceedings. The manuscript's abbreviated author list is acceptable if consistently styled; the full record lists 12 authors. |
+| 13 | Abdelrahman Abdallah, Bhawna Piryani and Adam Jatowt; *Journal of Big Data*, vol. 10, article 127 (2023); DOI 10.1186/s40537-023-00802-8 | Matches Springer publisher page and Crossmark. Article number 127 is the canonical locator; no page range should be added. |
+| 14 | Ilias Chalkidis et al.; ACL 2022, *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics*, vol. 1, pp. 4310–4330; DOI 10.18653/v1/2022.acl-long.297 | Matches ACL Anthology official record. |
+| 15 | Neel Guha et al.; NeurIPS 2023 Datasets and Benchmarks Track, *Advances in Neural Information Processing Systems* 36, pp. 44123–44279; DOI 10.52202/075280-1915 | Matches official NeurIPS proceedings and proceedings publisher record. The complete author list is substantially longer than the abbreviated “et al.” form; acceptable if the target style permits. |
+| 16 | Hudson de Martim; JURIX 2025, *Legal Knowledge and Information Systems*, Frontiers in Artificial Intelligence and Applications, vol. 416, pp. 282–287 (2025); DOI 10.3233/FAIA251598 | Matches IOS Press/SAGE publisher record and proceedings front matter. Correct title is “An Ontology-Driven Graph RAG for Legal Norms: A Hierarchical, Temporal, and Deterministic Approach”; the manuscript's title is shortened and should be replaced with the full publisher title for exactness. |
+| 17 | Douglas W. Arner, Jànos Barberis and Ross P. Buckley; *Northwestern Journal of International Law & Business*, vol. 37, issue 3, pp. 371–414 (2017) | Matches Northwestern's official journal issue and article record. The manuscript's author initials and page range are consistent. |
+
+Sources:
+- Ref. 11 Nature: https://www.nature.com/articles/s42256-019-0048-x
+- Ref. 11 PubMed: https://pubmed.ncbi.nlm.nih.gov/35603010/
+- Ref. 12 NeurIPS proceedings: https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
+- Ref. 13 Springer: https://link.springer.com/article/10.1186/s40537-023-00802-8
+- Ref. 13 Crossmark: https://crossmark.crossref.org/dialog/?doi=10.1186%2Fs40537-023-00802-8
+- Ref. 14 ACL Anthology: https://aclanthology.org/2022.acl-long.297/
+- Ref. 15 NeurIPS: https://proceedings.neurips.cc/paper_files/paper/2023/hash/89e44582fd28ddfea1ea4dcb0ebbf4b0-Abstract-Datasets_and_Benchmarks.html
+- Ref. 15 proceedings publisher: https://www.proceedings.com/075280-1915.html
+- Ref. 16 publisher: https://journals.sagepub.com/doi/10.3233/FAIA251598
+- Ref. 16 volume front matter: https://journals.sagepub.com/doi/pdf/10.3233/FAIA416_fm
+- Ref. 17 Northwestern official issue: https://scholarlycommons.law.northwestern.edu/njilb/vol37/iss3/
+- Ref. 17 Northwestern article: https://scholarlycommons.law.northwestern.edu/njilb/vol37/iss3/2/
+
+### Tally and required manuscript correction
+
+Refs. **1–17** now have source checks recorded, except ref. 2 still needs direct publisher confirmation (the earlier check used an aggregated bibliographic source). Ref. 16 should be corrected to the full publisher title in the manuscript. This audit does not close R2-10/E3 until refs. 18–32 are checked and the title correction is incorporated in the manuscript.
