@@ -165,3 +165,17 @@ Added `docs/regulatory/PMLA_DPDP_31_QUESTION_SEMANTIC_REVIEW_2026-12-11.md`, cov
 - No PMLA/DPDP anchor strings were silently rewritten. Any benchmark correction must be versioned separately.
 
 **Reviewer status:** PMLA/DPDP question-design review documented; legal/semantic validation, source artifact hashing and the 57-question passage-level retrieval evaluation remain open.
+
+
+## Source-provenance engineering — read-only audit utility added
+
+Added:
+- `Backend/tools/audit_source_provenance.py`
+- `Backend/tests/test_source_provenance_audit.py`
+- `Backend/README_SOURCE_PROVENANCE_AUDIT.md`
+
+The utility computes SHA-256 hashes for locally present PDFs, inspects the existing chunk metadata and a proposed explicit source manifest, reports generic/ambiguous KYC labels, missing locators and hash/mapping errors, and fails closed when source identity cannot be established. It writes only its own JSON report; it does not modify PDFs/chunks, invoke extraction, connect to ChromaDB or Neo4j, or rebuild indexes.
+
+The README documents the manifest fields and the known extraction limitation: the current extractor derives source labels from filenames, uses chunk numbers rather than page/paragraph locators, omits edition-specific document IDs/hash/entity scope/effective dates, and falls back to demo chunks when PDFs are absent. The vector-store builder deletes/recreates its collection, so it is explicitly excluded from this audit workflow.
+
+**Execution status:** code and unit tests have been added to the PR branch; tests have not been executed in this environment. No result is claimed. Authentic official PDFs and a completed manifest are still required before the audit can establish source hashes and edition-specific provenance.
