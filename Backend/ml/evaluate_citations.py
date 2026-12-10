@@ -38,11 +38,15 @@ def evaluate_citation(citation, expected_id, graph_mode):
     exists = int(bool(citation))
     if not exists:
         return 0, 0, 0, 0
+    if not isinstance(citation, dict):
+        raise TypeError("citation must be a mapping or None")
     original_id = citation.get("original_regulation_id", "")
     current_id = citation.get("current_regulation_id", "")
     status = citation.get("status", "")
+    if not isinstance(status, str):
+        raise TypeError("citation status must be a string")
     relevant = int(original_id == expected_id or current_id == expected_id)
-    current = int(bool(current_id) and status.lower() == "current") if graph_mode else 0
+    current = int(bool(current_id) and status.strip().lower() == "current") if graph_mode else 0
     return exists, current, relevant, int(exists and current and relevant)
 
 def run_evaluation(graph_mode):
