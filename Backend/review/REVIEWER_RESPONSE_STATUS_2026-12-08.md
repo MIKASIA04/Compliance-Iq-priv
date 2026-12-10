@@ -152,3 +152,16 @@ A companion offline review, `docs/regulatory/KYC_20_QUESTION_SEMANTIC_REVIEW_202
 - Defines required answer elements for beneficial-owner thresholds, PEP controls, V-CIP, UCIC exceptions, small-account limits and third-party reliance.
 - Confirms no benchmark question, gold answer, extraction mapping, source corpus, registry, graph, vector collection, dataset or model was changed.
 - Human legal/semantic sign-off remains outstanding; this review is a technical question-design pass only.
+
+
+## PMLA and DPDP question/anchor semantic review — 11 December 2026
+
+Added `docs/regulatory/PMLA_DPDP_31_QUESTION_SEMANTIC_REVIEW_2026-12-11.md`, covering P01–P15 and D01–D16 from the frozen generator.
+
+- PMLA: records full-context requirements for the section 3 offence, section 16 survey threshold, section 17 search safeguards, section 19 arrest procedure, section 45 bail conditions, section 5 attachment process and section 4 sentencing proviso. P01 and P06 had low lexical-overlap flags; this review confirms that phrase presence is not a full-evidence test.
+- DPDP: adds provision-level commencement metadata. Under G.S.R. 843(E) of 13 November 2025, section 2 definitions commenced on publication; section 6(9) and section 27(1)(d) commenced after one year; sections 3–17 and the listed substantive provisions commence after 18 months (13 May 2027). As of this audit date, many D05–D16 questions test future-commencement duties rather than operative duties. D16's scheduled maximum penalty must not be represented as presently enforceable before the relevant provisions commence.
+- DPDP Rules, 2025 also have phased commencement; the note records the commencement boundary and official Gazette links.
+- The review is an offline technical question-design pass, not legal advice or human sign-off. It does not modify benchmark questions, gold anchors, source corpus, extraction allow-list, registry, Neo4j, ChromaDB, IFCB-10K, external dataset, model/SHAP artifacts or frontend.
+- No PMLA/DPDP anchor strings were silently rewritten. Any benchmark correction must be versioned separately.
+
+**Reviewer status:** PMLA/DPDP question-design review documented; legal/semantic validation, source artifact hashing and the 57-question passage-level retrieval evaluation remain open.
