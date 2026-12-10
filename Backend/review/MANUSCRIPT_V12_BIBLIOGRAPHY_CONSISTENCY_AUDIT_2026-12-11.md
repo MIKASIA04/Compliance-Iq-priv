@@ -207,3 +207,36 @@ For references 18, 20 and 24, a citation to the base Act/Direction alone does no
 ### Tally
 
 Refs. **1–24** now have a source check recorded, with ref. 2 still awaiting a direct publisher landing-page check. References 25–32 remain. The checks for 18–24 verify official source identity/scope/status, not every claim in the manuscript that may cite those instruments.
+
+
+## Official-source and vendor-page audit — refs. 25–32 — 11 December 2026
+
+| Ref. | Verified source details | Assessment / caveat |
+|---|---|---|
+| 25 | MeitY/Gazette G.S.R. 846(E), 13 November 2025, Digital Personal Data Protection Rules, 2025. Rules 1, 2 and 17–21 commenced on publication; Rule 4 after one year; Rules 3, 5–16, 22 and 23 after eighteen months. MeitY's official documents page separately lists the corrigendum G.S.R. 892(E). | Base citation is correct. Corrigendum notification is dated 10 December 2025; Gazette publication record is dated 11 December 2025. The bibliography's “10 December 2025” should be understood as the notification date, not Gazette publication date. It is clearer to write “notification dated 10 December 2025 (Gazette published 11 December 2025)” if space permits. |
+| 26 | RBI official notification confirms title, RBI/DoS/2026-27/412, DoS.CO.FMG.6/23.04.001/2026-27, 31 July 2026; Directions apply to Commercial Banks and exclude SFBs, Payments Banks and LABs. | Metadata and scope confirmed. The Directions came into effect immediately upon issuance. |
+| 27 | NICE Actimize official AML overview describes entity-centric AML, AI/machine learning, KYC, suspicious activity monitoring, sanctions screening and reporting. | Vendor product-page title and claims broadly match. Cite as vendor-authored product description, not independent performance evidence. |
+| 28 | SAS official India AML product page describes end-to-end data integration, entity resolution, automated monitoring, AI/ML, investigation management, reporting and decision transparency. | Vendor product-page title and capabilities match. Avoid implying an independent benchmark or guaranteed uplift. |
+| 29 | Fenergo official AML Transaction Monitoring page describes hybrid detection, continuous transaction monitoring, client/KYC context, alert management and investigation/case management. | Vendor product-page title and claims broadly match. Claims are vendor-authored. |
+| 30 | Gazette G.S.R. 843(E), dated 13 November 2025, appoints phased commencement under DPDP Act 2023: specified provisions commence on publication, section 6(9) and section 27(1)(d) after one year, and the listed main operational provisions after eighteen months. | Metadata and phased commencement verified against the Gazette PDF. Use the notification when stating whether a specific DPDP duty was in force at the manuscript's reference date. |
+| 31 | RBI official circular index and press release confirm Commercial Banks KYC Second Amendment Directions, 2026, RBI/2026-27/311, DoR.AML.REC.No.263/14-01-001/2026-27, dated 27 November 2026. RBI press release says the SOP takes effect 1 July 2027 or an earlier date a bank may decide. | Metadata and commencement confirmed. Do not imply universal immediate commencement. |
+| 32 | RBI official notification confirms Commercial Banks KYC Amendment Directions, 2026, RBI/2026-27/257, DOR.AML.REC.226/14.01.002/2026-27, dated 18 September 2026; it extends the alternative certified-copy facility to FPIs and takes effect immediately. | Metadata, substantive subject and commencement confirmed. |
+
+Sources:
+- Ref. 25 Gazette Rules G.S.R. 846(E): https://egazette.gov.in/WriteReadData/2025/267650.pdf
+- Ref. 25 MeitY official Rules/corrigendum listing: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa
+- Ref. 25 corrigendum IndiaCode reproduction of Gazette text: https://indiacode.ecourtsindia.com/rules/corrigendum-to-digital-personal-data-protection-rules-2025-d95eb25b/
+- Ref. 26 RBI notification: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13641
+- Ref. 27 NICE Actimize: https://www.niceactimize.com/anti-money-laundering
+- Ref. 28 SAS India: https://www.sas.com/en_in/software/anti-money-laundering.html
+- Ref. 29 Fenergo: https://www.fenergo.com/transaction-monitoring
+- Ref. 30 Gazette G.S.R. 843(E): https://egazette.gov.in/WriteReadData/2025/267647.pdf
+- Ref. 31 RBI circular index: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx?Id=13763
+- Ref. 31 RBI press release: https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64062
+- Ref. 32 RBI notification: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
+
+### Final bibliography tally for manuscript v15
+
+A source-level audit record now exists for **all 32 references**. However, not all are equally strong: ref. 2 still lacks a direct publisher landing-page confirmation; refs. 27–29 are vendor-authored product descriptions; and official Acts/Directions establish instrument identity and selected commencement/scope facts but do not automatically verify every legal proposition in the manuscript. The audit therefore records source checks, not a blanket legal opinion or independent validation of every in-text claim.
+
+For the formal reviewer response, R2-10/E3 can be upgraded from “not yet source-checked” to **“bibliography source-check completed with explicit exceptions/limitations”** only after the author accepts the above exceptions and the reference 16 title correction is incorporated in the final manuscript. Ref. 2 should be replaced with or supplemented by the actual publisher landing-page record before claiming fully verified DOI metadata.
