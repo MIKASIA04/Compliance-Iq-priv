@@ -19,7 +19,7 @@ The companion `R1H_71_ROW_SOURCE_VERIFICATION.csv` preserves all original audit 
 
 The audit's questions do not identify an institution type, while the expected source label is generic (`rbi_kyc_2016` / `rbi_kyc_2025`). RBI has separate 2025 KYC Directions for each regulated-entity class. The current-version anchors therefore cannot be assigned a unique applicable document until the question/test case supplies an entity type or the test is expanded into entity-specific variants.
 
-The nine candidate instruments are recorded in the companion 71-row CSV with their RBI source URLs. The RBI Master Directions index is the authoritative discovery page: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx. It currently lists entity-specific 2025 KYC directions; for example, Commercial Banks and SFBs are shown as updated on 29 December 2025, not November 2026. Do not carry forward the prior draft's unverified 27 November 2026 update-date claims. Verify the current page and previous-version history separately for each entity.
+The nine candidate instruments are recorded in the companion 71-row CSV with their RBI source URLs. The RBI Master Directions index and each individual current direction are the source of truth. The current RBI pages now show different update dates by entity: Commercial Banks, SFBs, Payments Banks, LABs, RRBs and UCBs are updated as of 27 November 2026; Rural Co-operative Banks are updated as of 18 September 2026; AIFIs and NBFCs are updated as of 29 December 2025. The directions were issued on 28 November 2025 and their commencement clauses state that they take effect from the date of issue. Later amendment directions must still be tracked separately; an updated-as-of date is not itself the commencement date of each amendment. See the individual official sources in the table below.
 
 Row-level guidance:
 - K01: current V-CIP anchor needs exact paragraph extraction from the selected entity's current direction; the audit's current candidate was not found by the chunk matcher.
@@ -149,3 +149,20 @@ P06's anchor was expanded to include the material-in-possession and recorded-rea
 For commit `8a2ee818c2469b860929b5cd838cb6718684906e`, both configured pull-request workflows completed successfully: API request validation (run `48581929038`) and automated regulatory anchor audit (run `48581928902`). This confirms the configured CI checks only; it is not a substitute for human legal/semantic validation.
 
 The updated 71-row CSV was inspected locally and contains 71 records with all original audit fields plus candidate source IDs/URLs, section or paragraph, source verification status, commencement status, required correction and review notes. P04 now records the operative Section 24(1)(a) text; P06 is flagged for complete-context review. The CSV is available as a conversation attachment; it has not yet been committed into this branch.
+
+
+### Current entity-specific KYC instrument metadata
+
+| Entity | RBI reference | Instrument ID | Current page update date | Official source |
+|---|---|---|---|---|
+| Commercial Banks | RBI/DOR/2025-26/169 | 13141 | 27 Nov 2026 | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141 |
+| Small Finance Banks | RBI/DOR/2025-26/200 | 13109 | 27 Nov 2026 | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13109 |
+| Payments Banks | RBI/DOR/2025-26/218 | 13090 | 27 Nov 2026 | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13090 |
+| Local Area Banks | RBI/DOR/2025-26/243 | 13064 | 27 Nov 2026 | https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13064 |
+| Regional Rural Banks | RBI/DOR/2025-26/266 | 13040 | 27 Nov 2026 | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13040 |
+| All India Financial Institutions | RBI/DOR/2025-26/335 | 12969 | 29 Dec 2025 | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12969 |
+| Urban Co-operative Banks | RBI/DOR/2025-26/291 | 13014 | 27 Nov 2026 | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014 |
+| Rural Co-operative Banks | RBI/DOR/2025-26/316 | 12988 | 18 Sep 2026 | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12988 |
+| Non-Banking Financial Companies | RBI/DOR/2025-26/361 | 12943 | 29 Dec 2025 | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12943 |
+
+RBI's 29 December 2025 CKYCR clarification amendments are separate instruments, and the November 2026 amendments for specific categories are separately reflected in current page update history. The matrix therefore stores the master-direction ID and current consolidated update date, not a single universal update date for all entities. Exact paragraph-by-paragraph KYC anchor equivalence is still pending; do not score the 180 candidate pairs as validated.
