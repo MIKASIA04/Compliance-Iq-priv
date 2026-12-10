@@ -55,7 +55,7 @@ Use the current amended Act text as the baseline: https://upload.indiacode.nic.i
 | P14 | 4 and proviso | General 3–7 years plus fine; preserve the statutory exception allowing up to 10 years for specified scheduled offences. |
 | P15 | 43(1) | Central Government, consulting the High Court Chief Justice, designates one or more Courts of Session as Special Courts by notification. |
 
-Important: P04 is the only PMLA row deliberately left unresolved in this ledger pending primary-source commencement reconciliation. P06 requires a corrected anchor. The other entries are source-text checked at section level, with the qualifications above retained.
+Important: P04's statutory wording conflict is resolved at source-text level as described above; human legal sign-off remains pending. P06's question anchor has been strengthened, but its full Section 16(1) conditions still require a complete-context review. Other entries are source-text checked at section level, with the qualifications above retained.
 
 ## DPDP — textual matches are not current operative obligations
 
@@ -110,16 +110,15 @@ The new records' source URLs, titles, publication/effective dates and reference 
 - PMLA P11's 180-day rule and its stay-period qualification are confirmed.
 - PMLA P03 retention periods are separated correctly.
 - DPDP statutory text and staged commencement dates are mapped.
-- The existing three fraud-direction source records and their modeled succession relationships were inspected. Additional 2026 instrument coverage remains an explicit evidence-gathering task.
+- All nine entity-specific 2026 fraud-direction records are represented in the offline registry. The six additional records have been source-checked for title/reference/date/entity scope; full source-file hashes, retrieval timestamps, paragraph-level extraction and predecessor mapping remain pending. Existing succession edges remain limited to the three original entity categories.
 
 ## Remaining closure gates
 
-1. Decide and encode the KYC entity scope in the evaluation questions (or create nine entity-specific variants); then verify exact paragraphs, latest update dates and provenance.
-2. Resolve PMLA P04 against the official Gazette commencement and operative consolidated text.
-3. Correct PMLA P06 anchor wording.
-4. Extract the remaining six 2026 fraud instruments from the RBI index, verify their scope/repeal clauses and add source records; only then add succession edges.
-5. Record source-file hashes and retrieval timestamps for every instrument; current registry metadata still has pending hashes/timestamps.
-6. Have a qualified human reviewer sign off on legal interpretation. Automated retrieval and this desk-level source check are not that sign-off.
+1. Convert the 180 candidate KYC pairs into verified entity-specific evaluations by checking exact paragraphs, scope/exclusions, current dates and source provenance; do not score the pairs before this is done.
+2. Expand P06's anchor/context to capture all Section 16(1) conditions and inspect the complete section in the source chunk; retain human review status.
+3. Complete paragraph-level source extraction and full legacy circular/predecessor mapping for all nine fraud directions before adding any further succession edges.
+4. Record source-file SHA-256 hashes and retrieval timestamps for every instrument; registry metadata still has pending hashes/timestamps.
+5. Have a qualified human reviewer sign off on legal interpretation and gold-anchor semantic validity. Automated retrieval and desk-level source checking are not that sign-off.
 
 ## Safety / reproducibility boundary
 
@@ -143,3 +142,10 @@ The matrix removes the ambiguity about which instrument each entity-question pai
 P04 has been resolved at source-text level: the current India Code section text and amendment history show the operative Section 24 wording as substituted by Act 2 of 2013 with effect from 15 February 2013. The later text that triggered the earlier concern was not a commenced amendment to the Act. The question anchor now includes the charged-under-Section-3 condition and should be reviewed against the complete section, including clause (b) for any other person.
 
 P06's anchor was expanded to include the material-in-possession and recorded-reasons-to-believe trigger under Section 16(1), rather than matching only the location fragment. The full section still needs human semantic/legal review before any gold-anchor sign-off.
+
+
+## Latest CI result — 10 December 2026
+
+For commit `8a2ee818c2469b860929b5cd838cb6718684906e`, both configured pull-request workflows completed successfully: API request validation (run `48581929038`) and automated regulatory anchor audit (run `48581928902`). This confirms the configured CI checks only; it is not a substitute for human legal/semantic validation.
+
+The updated 71-row CSV was inspected locally and contains 71 records with all original audit fields plus candidate source IDs/URLs, section or paragraph, source verification status, commencement status, required correction and review notes. P04 now records the operative Section 24(1)(a) text; P06 is flagged for complete-context review. The CSV is available as a conversation attachment; it has not yet been committed into this branch.
