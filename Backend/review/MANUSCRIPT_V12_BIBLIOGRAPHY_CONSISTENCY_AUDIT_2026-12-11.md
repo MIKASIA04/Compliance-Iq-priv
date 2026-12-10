@@ -176,3 +176,34 @@ All 32 bibliography entries now have a source identity/metadata review recorded,
 ### Required exact-title correction
 
 Ref. 16 in the manuscript v14 shortened the publisher's article title. The full title is “An Ontology-Driven Graph RAG for Legal Norms: A Hierarchical, Temporal, and Deterministic Approach.” The working manuscript v15 corrects this exact title. The v15 DOCX is supplied separately in the conversation; it is not yet publisher-template certified.
+
+
+## Official regulatory-source audit — refs. 18–24 — 11 December 2026
+
+| Ref. | Official-source finding | Bibliographic assessment |
+|---|---|---|
+| 18 | RBI's official 2016 KYC page confirms original issue date 25 February 2016 and consolidation updated 14 August 2025. RBI circular RBI/2025-26/101 dated 28 November 2025 expressly repealed the 2016 Master Direction with immediate effect in the specified payment-system context and directed those references to the 2025 Commercial Banks KYC Directions. | The citation correctly identifies the historical instrument and update date, but its status must be explicit: superseded/repealed; it is not the current Commercial Banks KYC instrument. Retain it only when discussing historical corpus/version drift. |
+| 19 | RBI's official Commercial Banks KYC page confirms RBI/DOR/2025-26/169, dated 28 November 2025, updated as on 27 November 2026. | Current consolidated-page date is correct in v14/v15. The amendment instruments and their distinct effective dates must be separately identified; 27 November 2026 Second Amendment is not universally effective before 1 July 2027 unless a bank adopts it earlier. |
+| 20 | India Code official PMLA PDF is cited by title and Act number. | The bibliographic identity is consistent; the PDF itself should be treated as the base Act, not a fully consolidated amendment text. For operative provisions, cite the specific amendment/updated official text where required. |
+| 21 | RBI's official page for Guidelines on Digital Lending states that the 2022 circular has been repealed and directs readers to the 8 May 2025 Digital Lending Directions. | The entry's “(repealed)” qualifier is essential and correct. It is historical only. |
+| 22 | RBI's official 8 May 2025 notification confirms title, reference number RBI/2025-26/36 and commencement: immediate except paragraph 6 from 1 November 2025 and paragraph 17 from 15 June 2025. | Bibliographic identity and staged commencement are confirmed. |
+| 23 | RBI's official Master Directions page confirms title, RBI/DOS/2024-25/118, DOS.CO.FMG.SEC.No.5/23.04.001/2024-25 and date 15 July 2024; it specifies applicability to commercial banks (including RRBs) and AIFIs. | Bibliographic identity is confirmed. Keep the applicability limitation; do not generalise this instrument to all regulated entities. |
+| 24 | India Code official PDF identifies the Digital Personal Data Protection Act, 2023, Act No. 22 of 2023. | Basic identity is confirmed. The Act's provisions have phased commencement under the 13 November 2025 notification; cite that commencement notification where describing operative duties. |
+
+Official sources:
+- Ref. 18, RBI 2016 KYC page: https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=11566
+- Ref. 18, RBI repeal circular RBI/2025-26/101: https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=13171
+- Ref. 19, RBI Commercial Banks KYC 2025 page: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141
+- Ref. 20, India Code PMLA PDF: https://www.indiacode.nic.in/bitstream/123456789/15402/1/moneylaunderingact2002.pdf
+- Ref. 21, RBI 2022 Digital Lending Guidelines (repealed): https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12382
+- Ref. 22, RBI Digital Lending Directions 2025: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848&Mode=0
+- Ref. 23, RBI Fraud Risk Management Directions 2024: https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=12702
+- Ref. 24, India Code DPDP Act PDF: https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf
+
+### Important legal-version note
+
+For references 18, 20 and 24, a citation to the base Act/Direction alone does not establish the complete operative law at the manuscript's stated date. For the PMLA and DPDP provisions, use the amended/commenced provision text relevant to the specific claim. For the historical 2016 KYC entry, explicitly describe it as superseded, not current. The 2025 Digital Lending Directions supersede the 2022 Guidelines.
+
+### Tally
+
+Refs. **1–24** now have a source check recorded, with ref. 2 still awaiting a direct publisher landing-page check. References 25–32 remain. The checks for 18–24 verify official source identity/scope/status, not every claim in the manuscript that may cite those instruments.
