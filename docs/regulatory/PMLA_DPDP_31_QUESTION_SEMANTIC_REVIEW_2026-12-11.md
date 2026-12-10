@@ -145,3 +145,103 @@ The commencement schedule above is verified against the Gazette text. The DPDP s
 - DPDP's phased commencement is verified at the notification level; individual substantive provision answer-completeness and rules/corrigendum interactions still need full review.
 - No benchmark question or gold answer was modified; no source corpus, Neo4j graph, ChromaDB collection, IFCB-10K, external dataset, model/SHAP artifact or frontend asset was modified.
 - Human legal/semantic validation remains pending.
+
+
+## Consolidated full-section source verification — 31 questions — 11 December 2026
+
+A further source pass was completed against the Department of Revenue's consolidated PMLA Act PDF and the official Gazette commencement instruments for DPDP. This closes the **offline statutory-source-location check** for all 15 PMLA questions and verifies the DPDP commencement timeline for all 16 DPDP questions. It does not constitute human legal advice, a live retrieval test, or independent approval of gold answers.
+
+### PMLA P01–P15: section-by-section verification
+
+Primary consolidated Act source: Department of Revenue, *The Prevention of Money-Laundering Act, 2002*, including amendment history through the listed amending Acts (official PDF): https://www.dor.gov.in/files/rules_files/The%20Prevention%20of%20Money-laundering%20Act%2C%202002_2.pdf
+
+| ID | Official section | Verification result and answer elements required |
+|---|---|---|
+| P01 | 3 | Verified. Include direct/indirect attempt, knowing assistance/party, actual involvement; connection with proceeds of crime; concealment, possession, acquisition, use, projecting/claiming as untainted; and the continuing-activity Explanation. |
+| P02 | 12(1)(a), 12(1)(b), and applicable Rules | Verified. Reporting entity maintains transaction records sufficient to reconstruct individual transactions and furnishes prescribed information to the Director. Include attempted or executed transactions where the applicable Rules prescribe them. |
+| P03 | 12(3) and 12(4) | Verified. Transaction records under section 12(1)(a): five years from transaction date. Client identity documents, beneficial-owner documents, account files and business correspondence under section 12(1)(e): five years after the business relationship ends or account closes, whichever is later. Keep these categories distinct. |
+| P04 | 24(a)–(b) | Verified. For a person charged under section 3, the Authority/Court shall presume unless contrary is proved; for any other person, it may presume. This is the 2013-substituted text. |
+| P05 | 6(1)–(3) | Verified. Central Government appoints one or more Adjudicating Authorities by notification; each comprises a Chairperson and two other Members, with prescribed experience/qualification framework. A one-sentence appointment anchor does not describe full composition. |
+| P06 | 16(1)–(3) | Verified. Material in possession, recorded reasons to believe a section 3 offence has been committed, assigned area or authorisation, and place/activity connection are threshold elements. The Explanation extends the relevant place to a place where related records/property are stated to be kept. |
+| P07 | 17(1)–(4) | Verified. Director/authorised officer threshold and recorded reasons, qualifying suspicion about person/proceeds/records, subordinate authorisation, search/seizure powers, statutory preconditions tied to scheduled-offence report/complaint, sealed transmission and retention application within 30 days must be distinguished. |
+| P08 | 19(1)–(3) | Verified. Specified authorised officer, material in possession, recorded reason to believe person guilty of punishable offence, prompt communication of arrest grounds, sealed transmission to Adjudicating Authority and production before Judicial/Metropolitan Magistrate within 24 hours (excluding journey time). |
+| P09 | 45(1) and provisos | Verified. For covered Part A scheduled offences punishable above three years: Public Prosecutor opportunity to oppose; if opposed, court satisfaction on reasonable grounds of not guilty and not likely to commit offence while on bail. Include statutory proviso exceptions (under 16, woman, sick or infirm) and read with controlling constitutional/case-law interpretation if making a broader legal claim. |
+| P10 | 70(1)–(2) | Verified. Company and every person in charge of and responsible to it at the time are within the provision, subject to lack-of-knowledge/due-diligence defence; director/manager/secretary/other officer liability requires consent, connivance or neglect. |
+| P11 | 5(1), third proviso | Verified against the current Department of Revenue consolidated text: provisional attachment up to 180 days, excluding High Court stay period and adding no more than 30 days after vacation. This is distinct from retention periods under sections 20–21. |
+| P12 | 11(1)–(3) | Verified. Civil-court-type powers include discovery/inspection, attendance and examination on oath, compelling records, affidavits, commissions and prescribed matters; persons summoned must attend/state truth/produce documents. |
+| P13 | 11A(1)(a) | Verified. Identity verification applies to clients and beneficial owners in the prescribed manner. The question must not map this to section 12. |
+| P14 | 4 and Schedule Part A paragraph 2 | Verified. General rigorous imprisonment is 3–7 years plus fine; where proceeds relate to an offence specified in paragraph 2 of Part A, maximum imprisonment extends to 10 years. Do not present 3–7 as the only range. |
+| P15 | 43(1)–(2), 44(1)–(2) | Verified. Central Government, in consultation with the Chief Justice of the High Court, designates one or more Courts of Session by notification; section 44 sets exclusive trial/cognizance framework and preserves High Court bail powers. |
+
+#### Important source-version reconciliation: P02/P03 and P11
+
+The earlier India Code PDF located in this audit is a stale statutory version for sections 12 and 24. It reproduces an earlier section 12 with ten-year periods and an earlier section 24 formulation. The Department of Revenue consolidated Act PDF instead shows the 2013-substituted section 12 with five-year periods under subsections (3) and (4), and the current section 24 shall/may distinction. Use the Department of Revenue consolidated text and its amendment footnotes for the current statutory wording.
+
+The official consolidated Act confirms section 5(1)'s 180-day period and High Court stay exclusion plus up to 30 days after vacation. A different 90-day/150-day text visible in older or historical reproductions must not be substituted for the consolidated current provision without checking the applicable amendment/version.
+
+Sources for retention:
+- Department of Revenue consolidated PMLA Act: https://www.dor.gov.in/files/rules_files/The%20Prevention%20of%20Money-laundering%20Act%2C%202002_2.pdf
+- FIU-India FAQ on record retention: https://fiuindia.gov.in/files/FAQs/faqs.html
+- Department of Revenue Maintenance of Records Rules, 2005: https://dor.gov.in/files/acts_files/The%20Prevention%20of%20Money-laundering%20%28Maintenance%20of%20Records%29%20Rules%2C%202005_1.pdf
+
+### DPDP D01–D16: question/answer disposition and temporal status
+
+Primary sources:
+- DPDP Act, 2023: https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf
+- Commencement notification G.S.R. 843(E), 13 November 2025: https://egazette.gov.in/WriteReadData/2025/267647.pdf
+- DPDP Rules, 2025, G.S.R. 846(E): https://egazette.gov.in/WriteReadData/2025/267650.pdf
+- MeitY official rules/corrigendum listing: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa
+
+| ID | Provision | Answer completeness / temporal disposition as at 11 Dec 2026 |
+|---|---|---|
+| D01 | 2(i) | Definition: Data Fiduciary determines purpose and means alone or jointly. In force since 13 Nov 2025. |
+| D02 | 2(j) | Definition: individual to whom personal data relates, with statutory representative inclusions for child/person with disability. In force. |
+| D03 | 2(t) | Definition: data about an individual identifiable by or in relation to such data. In force. |
+| D04 | 2(u) | Definition includes unauthorised processing and accidental disclosure, acquisition, sharing, use, alteration, destruction or loss of access. In force; do not conflate with later section 8 duties. |
+| D05 | 5 | Notice must include itemised personal data and purpose, manner to exercise rights/complaint, and prescribed information/links. Section 5 commences 13 May 2027. |
+| D06 | 7(a) | Voluntarily provided data for specified purpose, with no indication of refusal. Section 7 commences 13 May 2027. |
+| D07 | 9(1)–(2) | General prohibition on processing likely detrimental to child's well-being, tracking/behavioural monitoring and targeted advertising; read with statutory/rule exemptions. Section 9 commences 13 May 2027. |
+| D08 | 9(1) and 9(3) | Verifiable consent of parent/lawful guardian, subject to prescribed verification and statutory exemptions. Section 9 commences 13 May 2027. |
+| D09 | 2(g), 6(7)–(9) | Definition of Consent Manager is in force from 13 Nov 2025. Operational obligations in 6(7)–(8) commence 13 May 2027; 6(9) commenced 13 Nov 2026. Do not collapse all three into one date. |
+| D10 | 2(z), 10 | Definition of Significant Data Fiduciary is in force; designation factors and section 10 enhanced duties commence 13 May 2027. |
+| D11 | 2(l), 10(2)(a) | DPO definition is in force from 13 Nov 2025; SDF appointment duty and India-based DPO requirements under section 10(2)(a) commence 13 May 2027. |
+| D12 | 14 | Nomination by Data Principal in prescribed manner for rights in event of death/incapacity. Section 14 commences 13 May 2027. |
+| D13 | 12 | Rights to correction, completion, updating and erasure, subject to retention/legal requirements. Section 12 commences 13 May 2027. |
+| D14 | 8(5) | Reasonable security safeguards to prevent personal data breach; answer should not omit processor/contract context where relevant. Section 8 commences 13 May 2027. |
+| D15 | 3(b) | Extra-territorial application only where processing outside India is in connection with offering goods/services to Data Principals within India; consider section 3 exclusions. Section 3 commences 13 May 2027. |
+| D16 | 8(5), 33 and Schedule | ₹250 crore is the Schedule maximum for breach of section 8(5), not a blanket penalty for any security event. The underlying section 8 duty and section 33 penalty regime commence 13 May 2027. |
+
+### DPDP Rules commencement reconciliation
+
+The Rules' own Rule 1(2)–(4) commencement schedule is distinct from the Act notification:
+- Rules 1, 2 and 17–21: 13 November 2025.
+- Rule 4: 13 November 2026.
+- Rules 3, 5–16, 22 and 23: 13 May 2027.
+
+The MeitY listing shows a corrigendum published 16 December 2025. Any gold answer relying on a rule affected by that corrigendum must cite the corrected Gazette text and identify the rule version; do not rely on the uncorrected first PDF alone.
+
+### Gold-set and manuscript action list (no benchmark mutation)
+
+1. P01: add complete section 3 conduct elements and continuing-activity explanation to the versioned gold rubric.
+2. P03: preserve five-year transaction record rule and separate five-year client/account-file retention rule.
+3. P04: preserve shall/may distinction from section 24.
+4. P06: replace phrase-only scoring with complete section 16 threshold and limits.
+5. P07–P09: include authorisation, procedural preconditions and safeguards.
+6. P10: include company defence and officer-specific consent/connivance/neglect limb.
+7. P11: retain 180-day ceiling, High Court stay exclusion and up-to-30-day post-vacation period.
+8. P13: map identity verification to section 11A(1)(a).
+9. P14: add Schedule Part A paragraph 2 exception and fine.
+10. P15: include consultation with Chief Justice and section 44 trial/cognizance framework.
+11. D01–D04, D09–D11: store definition commencement (13 Nov 2025) separately from later operative duties.
+12. D05–D08 and D12–D16: label prospective as at 11 Dec 2026, with 13 May 2027 commencement and relevant Rules commencement.
+13. D16: phrase the question precisely around section 8(5) and the Schedule maximum.
+14. Publish any revised gold passages/questions as a new benchmark version with explicit old-to-new ID mapping. Do not mutate the frozen question set or existing retrieval corpus.
+
+### Status after consolidated pass
+
+- PMLA: all 15/15 question provisions now have an official consolidated statutory source location and answer-element checklist recorded.
+- DPDP: all 16/16 questions now have a provision mapping and commencement classification recorded; individual legal interpretation, exceptions and Rules/corrigendum interactions remain a human review item.
+- This closes the **offline statutory source-location/documentation pass**, not R1h as a whole. R1h still requires source PDF/hash capture and edition-level corpus provenance, full answer-level semantic/legal review, amendment mapping for every claim, and authorised live retrieval evidence.
+- R1e/R2-6 are unaffected: 51-question figures remain author-supplied and the 63-question live evaluation remains unrun.
+- No benchmark JSON, question, anchor, gold answer, live corpus, ChromaDB, Neo4j, IFCB-10K, external dataset, frozen model/SHAP artifact or frontend asset was modified.
+- No legal sign-off is claimed.
