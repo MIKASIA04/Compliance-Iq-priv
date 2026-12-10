@@ -418,3 +418,14 @@ The 71-row automated audit was corrected so the generic historical `Rbi Kyc Mast
 A source-date inconsistency was found in the offline corpus builder: it incorrectly required the base RBI page header to say 27 November 2026. The base consolidated page header is 29 December 2025; later 18 September 2026 and 27 November 2026 instruments must be recorded as separate amendment overlays. The builder's input check and version metadata were corrected in commits `9f543635` and `0375e179`. This does not create or ingest the source PDF/text, and no live corpus was changed.
 
 Remaining for this subtask: retain the official base page/source bytes and SHA-256; preserve amendment PDFs/text and hashes separately; produce an explicit paragraph-level amendment overlay; compare all 20 anchors against the correct base plus relevant overlays; then rerun the offline builder and audit. The source builder is an isolated evaluation utility only.
+
+
+## Latest provenance audit execution — 11 December 2026
+
+The corrected provenance regression suite and read-only repository inventory both completed on commit `60232c56ded42d59ba07f137466de1b4731ea649`.
+
+- API validation workflow run #175: success. The job ran 16 unittest cases and the pytest suite (63 passed, 1 skipped); it also ran the read-only provenance inventory and uploaded its artifact.
+- Regulatory anchor audit workflow run #153: success.
+- Provenance report artifact ID: `16450839611`, SHA-256 `f20755e27a48d649abf4923a69a4fab434005bed9db9fe40f4a6ba3f23859399`.
+
+The inventory returned `NEEDS_SOURCE_REMEDIATION`: 140 chunks, 6 local PDFs, 0 source-manifest records, 3 distinct source labels (2 exact-label candidates without hash binding; 1 ambiguous KYC label). The generic historical KYC label applies to 69 chunks (indices 71–139); all 140 chunks lack immutable document/source IDs and page/paragraph locators. This confirms the provenance blocker rather than resolving it. The workflow is green because the diagnostic correctly generated the report; the corpus is not certified. The live corpus and Neo4j/ChromaDB were not modified.
