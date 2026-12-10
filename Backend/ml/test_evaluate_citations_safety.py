@@ -43,3 +43,35 @@ def test_graph_mode_requires_current_id_and_current_status():
     current = {"original_regulation_id": "pmla_2002", "current_regulation_id": "pmla_2002", "status": "current"}
     assert evaluate_citations.evaluate_citation(stale, "pmla_2002", True) == (1, 0, 1, 0)
     assert evaluate_citations.evaluate_citation(current, "pmla_2002", True) == (1, 1, 1, 1)
+
+
+def test_malformed_citation_shape_is_rejected():
+    with pytest.raises(TypeError, match="citation must be a mapping"):
+        evaluate_citations.evaluate_citation("invalid", "pmla_2002", True)
+
+
+def test_non_string_citation_status_is_rejected():
+    with pytest.raises(TypeError, match="citation status must be a string"):
+        evaluate_citations.evaluate_citation(
+            {"current_regulation_id": "pmla_2002", "status": None},
+            "pmla_2002",
+            True,
+        )
+
+
+def test_current_status_normalizes_whitespace_and_case():
+    citation = {
+        "original_regulation_id": "pmla_2002",
+        "current_regulation_id": "pmla_2002",
+        "status": " CURRENT ",
+    }
+    assert evaluate_citations.evaluate_citation(citation, "pmla_2002", True) == (1, 1, 1, 1)
+
+
+def test_error_rows_are_reported_separately_in_summary(capsys):
+    success = {"exists": 1, "current": 1, "relevant": 1, "all_three": 1, "error": False}
+    failure = {"exists": 0, "current": 0, "relevant": 0, "all_three": 0, "error": True}
+    evaluate_citations.print_summary([success, failure], [success])
+    output = capsys.readouterr().out
+    assert "Flat=1, Graph=0" in output
+    assert "Flat=1/2, Graph=1/1" in output
