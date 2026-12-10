@@ -240,3 +240,18 @@ Sources:
 A source-level audit record now exists for **all 32 references**. However, not all are equally strong: ref. 2 still lacks a direct publisher landing-page confirmation; refs. 27–29 are vendor-authored product descriptions; and official Acts/Directions establish instrument identity and selected commencement/scope facts but do not automatically verify every legal proposition in the manuscript. The audit therefore records source checks, not a blanket legal opinion or independent validation of every in-text claim.
 
 For the formal reviewer response, R2-10/E3 can be upgraded from “not yet source-checked” to **“bibliography source-check completed with explicit exceptions/limitations”** only after the author accepts the above exceptions and the reference 16 title correction is incorporated in the final manuscript. Ref. 2 should be replaced with or supplemented by the actual publisher landing-page record before claiming fully verified DOI metadata.
+
+
+## Direct publisher confirmation — reference 2 — 11 December 2026
+
+Reference 2 is now directly confirmed against the Elsevier ScienceDirect article page (the publisher landing page), with the Bournemouth University repository as a corroborating institutional record.
+
+- Exact title: “Transaction monitoring in anti-money laundering: A qualitative analysis and points of view from industry”
+- Authors: Berkan Oztas, Deniz Cetinkaya, Festus Adedoyin, Marcin Budka, Gokhan Aksu and Huseyin Dogan
+- Journal: *Future Generation Computer Systems*
+- Volume 159, October 2024, pages 161–171
+- DOI: 10.1016/j.future.2024.05.027
+- Publisher page: https://www.sciencedirect.com/science/article/pii/S0167739X24002607
+- Institutional record: https://eprints.bournemouth.ac.uk/39895/
+
+This resolves the earlier exception for ref. 2. Together with the checks recorded above, all 32 bibliography entries now have source records, including direct publisher confirmation for refs. 2, 3, 5–17 where applicable; official-government records for regulatory instruments; and vendor-authored product pages for refs. 27–29. For ref. 4 the arXiv record is the primary record; for ref. 8 the official NeurIPS proceedings page is the primary record. This is a completed bibliographic identity/metadata audit with source-type qualifications, not a legal opinion or a guarantee that every legal proposition cited in the body is correct.
