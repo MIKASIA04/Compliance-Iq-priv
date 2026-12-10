@@ -354,3 +354,19 @@ The audit now contains source-check records for all 32 references in manuscript 
 The separate Commercial Banks KYC source audit now records targeted official-source text checks for **all 20/20 KYC provision locations**. The final seven checked were K01, K06, K07, K11, K16, K18 and K19; the preceding pass documented K08, K09, K10, K12, K13, K15, K17 and K20, in addition to the five initial targeted checks. K07's definition (Chapter I, paragraph 5(1)(vii)) is distinguished from Chapter X paragraph 14's designation requirements.
 
 This advances source-location verification but does **not** close R1h: full answer-level semantic review, amendment-specific applicability, source-PDF/hash retention, edition-specific corpus provenance, and human legal sign-off remain outstanding. The live KYC corpus still has a generic source label shared by historical 2016 and current 2025 KYC text; no live corpus or retrieval store was changed. The 180 entity-by-concept matrix remains unscored.
+
+
+### PMLA/DPDP consolidated statutory source audit — 11 December 2026
+
+The technical semantic-review document now records a section-by-section official-source location and answer-element checklist for all 15 PMLA questions and provision mapping/commencement classification for all 16 DPDP questions. This advances offline statutory-source documentation; it does not close R1h or constitute human legal sign-off.
+
+Material corrections/qualifications:
+- PMLA P03: distinguish the five-year transaction-record period under section 12(3) from the five-year client identity/account-file period under section 12(4), measured from the end of business relationship/account closure, whichever is later.
+- PMLA P04: retain section 24's shall-presume limb for a person charged under section 3 and may-presume limb for any other person.
+- PMLA P06: complete section 16(1) threshold and place/activity conditions.
+- PMLA P11: use the consolidated current section 5(1) wording: up to 180 days, excluding High Court stay and with up to 30 days after vacation. Historical 90/150-day text must not be substituted without version checking.
+- PMLA P13: identity verification is section 11A(1)(a), not section 12.
+- PMLA P14: general 3–7 years plus fine, with the specified Part A paragraph 2 exception extending the maximum to 10 years.
+- DPDP: definitions and selected institutional provisions commenced 13 November 2025; section 6(9) and section 27(1)(d) commenced 13 November 2026; most substantive duties in sections 3–17 commence 13 May 2027. The Rules have a separate staged commencement schedule and a corrigendum; claim-specific rule text still needs checking.
+
+See `docs/regulatory/PMLA_DPDP_31_QUESTION_SEMANTIC_REVIEW_2026-12-11.md` for the complete 31-row disposition and official source links. No question JSON or gold answer was changed. The 51-question Flat-vs-Graph comparison remains author-supplied; the 63-question live evaluation remains unrun. No Neo4j, ChromaDB, live corpus, IFCB-10K, external dataset, frozen model/SHAP artifact or frontend asset was changed.
