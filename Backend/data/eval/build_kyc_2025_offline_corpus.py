@@ -29,7 +29,7 @@ def validate_source(text: str) -> None:
     checks = {
         "Commercial Banks scope/title": REQUIRED_TITLE in normalized,
         "2025 Directions title": REQUIRED_INSTRUMENT in normalized,
-        "27 November 2026 consolidated version": REQUIRED_UPDATE in normalized,
+        "29 December 2025 base consolidated page": REQUIRED_UPDATE in normalized,
     }
     missing = [name for name, passed in checks.items() if not passed]
     if missing:
