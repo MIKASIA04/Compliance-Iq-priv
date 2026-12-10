@@ -59,6 +59,16 @@ class SourceProvenanceAuditTests(unittest.TestCase):
         self.assertTrue(report["file_hash_mismatches"])
         self.assertEqual(report["status"], "NEEDS_SOURCE_REMEDIATION")
 
+    def test_missing_document_id_and_page_locator_are_reported(self):
+        self.write_json(self.chunks, [
+            {"text": "clause", "source": "Commercial Banks KYC 2025", "section": "chunk_1"}
+        ])
+        self.write_json(self.manifest, [])
+        report = audit(self.regs, self.chunks, self.manifest)
+        joined = " ".join(report["chunk_metadata_issues"])
+        self.assertIn("no immutable document/source ID", joined)
+        self.assertIn("no page/paragraph locator", joined)
+
     def test_no_pdf_and_no_manifest_fail_closed(self):
         self.write_json(self.chunks, [])
         self.write_json(self.manifest, [])
