@@ -64,24 +64,31 @@ def run_evaluation(graph_mode):
             if selected is None and citations:
                 selected = citations[0]
             exists, current, relevant, all_three = evaluate_citation(selected, expected_id, graph_mode)
-            row = {"exists": exists, "current": current, "relevant": relevant, "all_three": all_three}
+            row = {"exists": exists, "current": current, "relevant": relevant, "all_three": all_three, "error": False}
             print(f"\n[{index:02d}] {question}")
             print(f"Expected: {expected_id}")
             print(" | ".join(f"{key}={value}" for key, value in row.items()))
             print("Citation:", selected if selected else "NONE")
         except Exception as exc:
             print(f"\n[{index:02d}] {question}\nERROR: {exc}")
-            row = {"exists": 0, "current": 0, "relevant": 0, "all_three": 0}
+            row = {"exists": 0, "current": 0, "relevant": 0, "all_three": 0, "error": True}
         results.append(row)
     return results
 
 def percentage(results, key):
-    return sum(row[key] for row in results) / len(results) * 100 if results else 0.0
+    valid = [row for row in results if not row.get("error", False)]
+    return sum(row[key] for row in valid) / len(valid) * 100 if valid else 0.0
 
 def print_summary(flat_results, graph_results):
     print("\n" + "=" * 80)
     print("LEGACY CITATION QUALITY SUMMARY — NOT VALID FOR MANUSCRIPT UNTIL RE-BASELINED")
     print("=" * 80)
+    flat_errors = sum(row.get("error", False) for row in flat_results)
+    graph_errors = sum(row.get("error", False) for row in graph_results)
+    flat_valid = len(flat_results) - flat_errors
+    graph_valid = len(graph_results) - graph_errors
+    print(f"Evaluation errors (excluded from metric denominators): Flat={flat_errors}, Graph={graph_errors}")
+    print(f"Successful responses: Flat={flat_valid}/{len(flat_results)}, Graph={graph_valid}/{len(graph_results)}")
     for label, key in [("Citation exists", "exists"), ("Current-version identified", "current"),
                        ("Citation relevant", "relevant"), ("All three", "all_three")]:
         print(f"{label:30s}{percentage(flat_results, key):14.1f}%{percentage(graph_results, key):14.1f}%")
