@@ -74,3 +74,14 @@ jobs:
         run: |
           python -m unittest tests.test_request_validation tests.test_auth_sessions tests.test_chatbot_api_isolation tests.test_graphrag_citation_provenance tests.test_chatbot_direct_run_safety -v
           python -m pytest -q ml/test_graphrag_supersession.py ml/test_regulation_registry.py ml/test_evaluate_citations_safety.py data/eval/test_question_set.py data/eval/test_regulatory_gold_rubric.py tests/test_source_provenance_audit.py
+      - name: Run read-only source provenance inventory
+        if: always()
+        run: |
+          python tools/audit_source_provenance.py --chunks data/chunks.json --pdf-dir data/regulations --manifest data/regulations/source_manifest.json --out results/source_provenance
+      - name: Upload source provenance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: complianceiq-source-provenance-audit
+          path: Backend/results/source_provenance/
+          if-no-files-found: warn
