@@ -4,7 +4,7 @@
 
 This addendum is based on the 71-row `complianceiq-anchor-audit` artifact from workflow run `48506386575`, generated against commit `7461592e28c77c4ad0baa720a7477d85ab994a67`.
 
-The companion `R1H_71_ROW_SOURCE_VERIFICATION.csv` preserves all original audit columns and adds source candidates, statutory section/paragraph, source-verification status, commencement status, and a row-level correction/review instruction.
+The recovered companion artifact is the original `anchor_audit.csv` (71 rows, 16 original columns), now provided separately as `R1H_71_ROW_AUTOMATED_AUDIT.csv`. It preserves the workflow's automated statuses, matched excerpts, version provenance, and `human_semantic_validation` field. It does **not** contain the additional source-candidate, statutory paragraph, commencement, or row-level correction fields described in earlier draft wording; those details are documented in this addendum and the KYC matrix. The CSV has been recovered from the workflow artifact and is available as a conversation attachment; it is not committed to this branch.
 
 **This is a source-verification and correction ledger, not a legal opinion or a claim that all 71 rows passed human legal review.** Automated exact-match and overlap statuses are preserved as originally emitted; they are not overwritten by desk verification.
 
@@ -148,7 +148,7 @@ P06's anchor was expanded to include the material-in-possession and recorded-rea
 
 For commit `8a2ee818c2469b860929b5cd838cb6718684906e`, both configured pull-request workflows completed successfully: API request validation (run `48581929038`) and automated regulatory anchor audit (run `48581928902`). This confirms the configured CI checks only; it is not a substitute for human legal/semantic validation.
 
-The updated 71-row CSV was inspected locally and contains 71 records with all original audit fields plus candidate source IDs/URLs, section or paragraph, source verification status, commencement status, required correction and review notes. P04 now records the operative Section 24(1)(a) text; P06 is flagged for complete-context review. The CSV is available as a conversation attachment; it has not yet been committed into this branch.
+The recovered original 71-row workflow CSV was inspected and contains 71 records with the 16 original audit fields. It does not contain the separately described enrichment columns; the source candidates, section/paragraph mapping, commencement status and correction guidance are documented in this addendum instead. P04 records the operative Section 24 wording; P06 remains flagged for complete-context review. The original CSV is available as a separate conversation attachment and is not committed into this branch.
 
 
 ### Current entity-specific KYC instrument metadata
