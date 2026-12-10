@@ -28,7 +28,7 @@ The RBI source identity, issue date, Commercial Banks applicability and amendmen
 | K04 | Beneficial owner — unincorporated association/body of individuals | Chapter I, paragraph 5(1)(iv)(c) | Located | The answer must include >15% property/capital/profits; the clause also explains “body of individuals”. |
 | K05 | PEP account opening | Chapter VI, paragraph 45 | Located | The option to establish a relationship is conditional on risk systems, source-of-funds/wealth measures, senior-management approval and ongoing enhanced monitoring; family/close associates are covered. |
 | K06 | Principal Officer definition | Chapter I, paragraph 5(1)(xvii) | Located | Definition identifies the bank's nominated management-level officer responsible for Rule 8 information. |
-| K07 | Designated Director definition | Chapter X, paragraph 14(1)–(3) | Located | Definition includes the Managing Director or whole-time Director duly authorised by the Board. |
+| K07 | Designated Director definition | Chapter I, paragraph 5(1)(vii) (definition); Chapter X, paragraph 14(1)–(3) (designation, Board nomination and restrictions) | Located | Keep the definition separate from paragraph 14's designation/notification requirements; both may be needed for a complete answer. |
 | K08 | Correspondent relationship with shell bank | Chapter X, paragraph 73(7) | Located | Adjacent paragraph 73(8) separately requires respondent banks not to permit their accounts to be used by shell banks. |
 | K09 | Low-risk periodic KYC updation interval | Chapter VI, paragraph 42(1), read with 42(2) | Located | Baseline low-risk interval is at least once in 10 years; paragraph 42(2)'s temporary accommodation refers to 30 June 2026 and must not be presented as a live future extension after that date. |
 | K10 | Monitoring accounts of marketing firms | Chapter VI, paragraph 41(2) | Located | Text specifically highlights Multi-level Marketing (MLM) company accounts and is followed by an explanation on intensified high-risk monitoring. |
@@ -168,3 +168,8 @@ Official source pages:
 This read-only pass adds direct current-source text support for the mapped provisions for K08, K09, K10, K12, K13, K15, K17 and K20. It resolves uncertainty about whether those provision locations can be found in the official source; it does **not** resolve the generic source-ID collision in the live corpus, provide a retained source PDF/hash, repair missing lexical anchors in ChromaDB, or substitute for full answer-completeness/legal review. The source text check is author desk verification, not qualified legal sign-off.
 
 The previous ledger phrase “15 candidate/context-pending mappings” must therefore be read as 15 mappings still requiring complete paragraph/context and amendment-specific review, not as 15 provisions whose location is unknown. The current audit has a documented official-text excerpt for the eight anchors above, in addition to the earlier five targeted checks. Do not claim all 20 anchors are fully semantically validated.
+
+
+## K07 provision-location reconciliation
+
+The table entry for K07 is corrected: the **definition** of Designated Director is in Chapter I, paragraph 5(1)(vii); Chapter X, paragraph 14(1)–(3) contains the designation, Board nomination, FIU-IND notification and restrictions. Earlier wording that listed only paragraph 14 as the definition location conflated the definition with the operative designation provisions. The question/answer evaluation should preserve that distinction.
