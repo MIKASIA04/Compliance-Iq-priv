@@ -87,11 +87,22 @@ The audit may say the statutory text matches. It must not say that the not-yet-c
 
 ## Fraud Risk Management Directions — 2026 source coverage
 
-The RBI Master Directions index confirms 2026 Fraud Risk Management Directions dated 31 July 2026 for all nine categories represented by the repository's entity model: Commercial Banks, Small Finance Banks, Payments Banks, Local Area Banks, Regional Rural Banks, Urban Co-operative Banks, Rural Co-operative Banks, All India Financial Institutions and Non-Banking Financial Companies. The official index lists each instrument under its entity category: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx
+The six additional 2026 instrument records are now present in the offline registry and their primary RBI notification pages have been independently checked for title, date, reference number and entity applicability. Each direction states that it takes effect immediately upon issuance (31 July 2026).
 
-This confirms that the previous claim of nine categories was correct, but the earlier draft's individual notification IDs were not all independently verified and should not be copied into the registry from that table. Use the official index links to capture the exact RBI instrument URL, title, reference number and applicability clause for each category.
+| Entity category | Registry ID | RBI reference | Notification ID | Source |
+|---|---|---|---:|---|
+| Small Finance Banks | `rbi_fraud_sfb_2026` | RBI/DoS/2026-27/421 | 13632 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13632 |
+| Payments Banks | `rbi_fraud_payments_banks_2026` | RBI/DoS/2026-27/430 | 13623 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13623 |
+| Local Area Banks | `rbi_fraud_lab_2026` | RBI/DoS/2026-27/446 | 13607 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13607 |
+| Urban Co-operative Banks | `rbi_fraud_ucb_2026` | RBI/DoS/2026-27/439 | 13614 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13614 |
+| Rural Co-operative Banks | `rbi_fraud_rcb_2026` | RBI/DoS/2026-27/451 | 13602 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13602 |
+| Non-Banking Financial Companies | `rbi_fraud_nbfc_2026` | RBI/DoS/2026-27/463 | 13590 | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13590 |
 
-The runtime registry currently models only Commercial Banks, RRBs and AIFIs. The remaining six category records are missing. Do not add a `SUPERSEDES` edge merely because a 2026 direction exists: check each new instrument's applicability and express repeal/supersession clause against the 2024 instrument first. Preserve the defined NBFC scope in its 2026 instrument rather than applying it to every NBFC.
+The 2026 NBFC Direction applies to applicable NBFCs in the Upper Layer and Middle Layer, and Base Layer NBFCs with asset size ₹500 crore and above (including HFCs wherever applicable). The registry's NBFC note must preserve this limitation; it must not imply universal applicability to every NBFC.
+
+The six 2026 instruments contain entity-specific repeal-and-saving provisions. For example, the Payments Banks direction repeals existing fraud-risk directions/instructions/guidelines applicable to Payments Banks, and the Local Area Banks direction does likewise for LABs. This establishes repeal of the applicable legacy instrument set for those entity classes. It does **not** establish that the 2024 Commercial Banks/RRBs/AIFIs instrument was their predecessor. Therefore, no cross-entity `SUPERSEDES` edges have been added for these six instruments. The three existing 2024 succession edges remain restricted to Commercial Banks, RRBs and AIFIs, subject to the original source evidence recorded for those records.
+
+The new records' source URLs, titles, publication/effective dates and reference numbers are recorded. Source-file SHA-256 hashes and retrieval timestamps are still pending; paragraph-level source extraction and full legacy circular mapping are not yet complete. The automated resolver can now identify the six entity-specific 2026 instruments, but this alone does not complete the full succession graph.
 
 ## What can be reported as complete
 
