@@ -1,0 +1,273 @@
+# ComplianceIQ reviewer response status
+Date: 2026-12-08
+Status applies to the current reviewer-revision manuscript, not to a merged software release.
+
+## Reviewer 1
+
+| ID | Status | Evidence / remaining boundary |
+|---|---|---|
+| R1a | Partly addressed | Expanded RegTech/AML literature and qualitative capability comparison. Further source-level comparison of named systems is still useful; no superiority claim. |
+| R1b | Partly addressed | Added the independent Mendeley synthetic banking dataset, external-only benchmark and frozen-model sensitivity. It is still synthetic and not independently adjudicated; this does not remove label circularity. |
+| R1c | Addressed | Four-feature rationale and drop-one ablation included. |
+| R1d | Addressed | Manuscript explicitly states integration does not establish classification improvement. |
+| R1e | Partly addressed — author-reported 51-question comparison supplied | The author supplied a 51-question Flat-vs-Graph retrieval table in PR #46 comment #7590106034: expected family rank-1 43/51 (84.3%) flat vs 45/51 (88.2%) graph; expected current version rank-1 35/51 (68.6%) vs 45/51 (88.2%); current-version gold passage top-5 19/51 (37.3%) in both; superseded passage top-5 27/51 (52.9%) flat vs 0 graph. Superseded-citation and applicable-text-withheld metrics were not run/measured; answer generation and significance were not evaluated. These are author-supplied results, not independently reproduced in this branch. The separate 63-question set (57 in-scope + 6 out-of-corpus) remains structurally tested but not live-run. Human semantic/legal anchor review remains outstanding. |
+| R1f | Addressed | Formal risk-combination equation and algorithm included. |
+| R1g | Partly addressed | Per-category counts, repeated seeds, fresh synthetic draws and external chronological PSI/KS results are included. No IFCB-10K cross-dataset comparison was made because IFCB-10K was explicitly excluded. |
+| R1h | Partly addressed — expanded offline coverage | Offline registry represents nine entity-specific 2025 KYC candidate editions and all nine entity-specific 2026 fraud directions, with NBFC scope constrained. The KYC audit has a 20-concept × 9-entity applicability worklist (180 candidate pairs, none scored). Adwita's 71-row verification ledger is committed separately from the original 16-column automated audit. The checked-in corpus has 69 KYC chunks from the 2016 Master Direction updated 14 Aug 2025, not a separately identifiable 2025 entity-specific KYC Direction; 12/20 current anchors are ANCHOR_NOT_FOUND and the remaining eight are not legally validated. No entity-specific 2025 KYC direction can currently be claimed as indexed. PMLA P04 source conflict resolved to the operative 2013 substitution; P06 anchor strengthened. Six new fraud records are covered by offline resolver tests; no cross-entity 2024 succession edges were invented. Source hashes/retrieval timestamps, exact KYC paragraph applicability, complete legacy circular mapping, live retrieval and qualified human legal/semantic validation remain outstanding. No Neo4j/ChromaDB changes were made. |
+| R1i | Addressed | Six implemented rules are distinguished from five synthetic violation categories. |
+| R1j | Partly addressed | Terminology and technical prose revised; final human copyedit remains. |
+
+## Reviewer 2
+
+| ID | Status | Evidence / remaining boundary |
+|---|---|---|
+| R2-1 | Addressed | Introduction includes motivation, contributions and organisation. |
+| R2-2 | Addressed | Literature review expanded. |
+| R2-3 | Addressed | Qualitative comparison figure and results graphics included. |
+| R2-4 | Partly addressed | Technical edit completed; editorial placeholders removed from the revised copy, but final human proofreading remains. |
+| R2-5 | Addressed | Limitations precede conclusion. |
+| R2-6 | Partly addressed | External-only results, frozen-model sensitivity (not independently reproduced from the current branch), repeated-sampling results and external chronological train/test drift included. The author also supplied the 51-question retrieval comparison in PR #46 comment #7590106034; it is reported as author-supplied evidence and has not been independently reproduced here. The separate 63-question evaluation remains unrun. |
+| R2-7 | Addressed | Revised review copy renders to 12 A4 pages, single-column in LibreOffice; check the publisher template and final authoring environment before submission. |
+| R2-8 | Addressed | References 1–26 are present and all 26 are cited in the current 12-page manuscript copy; reference metadata still needs source-by-source validation. |
+| R2-9 | Addressed | Embedded figures inspected; image dimensions range from 1,030 to 3,269 pixels on the longer dimension. |
+| R2-10 | Partly addressed | Bibliography contains 26 entries; all 26 have in-text citations. Source-by-source DOI/page-range/volume/issue validation remains. |
+
+## Editor requirements
+
+| ID | Status | Evidence / remaining boundary |
+|---|---|---|
+| E1 | Addressed | Mendeley DOI, released archive URL and SHA-256 included. |
+| E2 | Partly addressed | Architecture, feature mapping, thresholds and dependencies described; exact final runtime versions and final live corpus chunk counts need confirmation. |
+| E3 | Partly addressed | 26 references included; all are cited in text. Final DOI, venue, volume/issue and page/article-number validation remains. |
+| E4 | Partly addressed | No unnecessary author self-citation identified; source validity still needs final verification. |
+| E5 | Partly addressed | Technical editing completed; final author proofreading remains. |
+| E6 | Addressed | Equations and tables are editable Word content. |
+| E7 | Addressed | Current review copy is single-column and 12 pages. |
+| E8 | Not completed | Licensed similarity and AI-text reports are not accessible here; authors must run the institution-approved checker. |
+
+## Important evidence boundaries
+
+- The external-only benchmark is not frozen-model transfer.
+- The external chronological PSI/KS analysis measures train/test drift within the Mendeley synthetic dataset only; it is not an IFCB-10K-versus-external comparison.
+- The 71-record automated anchor audit is lexical/metadata triage, not human legal validation. The separate 71-row source-verification ledger supplied by Adwita is committed at `Backend/review/R1H_71_ROW_SOURCE_VERIFICATION.csv`; P06 was corrected and its match status deliberately left uncomputed pending rerun.
+- The author supplied a 51-question Flat-vs-Graph retrieval comparison in PR #46 comment #7590106034. Its summary is recorded above, but raw per-question outputs/configuration were not attached in that comment and the results have not been independently reproduced in this branch. The separate 63-question retrieval evaluation (57 in-scope plus 6 out-of-corpus) has not been run against live Neo4j/Chroma/Groq for this manuscript revision.
+- Repository update as of 8 December 2026 (post-maintenance): PRs #1, #2, #5 and #15 were closed without merging after review because they were stale, overlapping, or included graph/vector-store build changes outside the authorized scope. PR #30 merged the safe setup and offline citation-screening corrections; PR #31 removed remaining frontend demo credentials and improved chatbot citation display; PR #32 changed the chatbot HTTP route to default to flat retrieval rather than implicitly invoke Neo4j-backed retrieval. PR #33 is a separate open change making the live GraphRAG supersession test explicitly opt-in so ordinary test discovery cannot unexpectedly contact Neo4j/ChromaDB. Earlier merged PRs #3, #4, #6, #7, #9, #10, #11, #13, #14, #17 and #18 remain as described in their historical records. PR #7 contains isolated reviewer-audit documentation; PR #9 adds an offline claim-level lexical citation-screening utility and tests; PR #10 adds an entity-scoped regulatory metadata design specification, not a runtime implementation; PR #11 adds RBI KYC source-audit and 2026 money-mule SOP specification documents, not production workflow code. PR #13 hardens production runtime security configuration; PR #14 adds transaction inference/persistence safeguards; PR #17 hardens API request validation; PR #18 hardens ML-service inference, request/response validation, and health checks. These merges do not imply completion of live retrieval evaluation or human/legal anchor validation.
+- IFCB-10K and Neo4j were not modified.
+
+
+## Reference metadata spot-check
+
+Publisher and institutional records were checked for selected high-risk bibliography entries:
+- Ref. 16 (de Martim, JURIX 2025): volume 416, pages 282–287, DOI 10.3233/FAIA251598.
+- Ref. 17 (Arner, Barberis and Buckley): Northwestern Journal of International Law & Business, vol. 37, no. 3, pages 371–414; the previous manuscript had 371–413 and was corrected.
+- Ref. 1: Information Systems, vol. 54, pages 209–234.
+- Ref. 2: Future Generation Computer Systems, vol. 159, pages 161–171.
+- Ref. 3: Journal of Money Laundering Control, vol. 23, no. 1, pages 173–186.
+- Ref. 5: IEEE Transactions on Knowledge and Data Engineering, vol. 35, no. 12, pages 12444–12457.
+- Ref. 6: Frontiers of Computer Science, vol. 19, issue 9, article 199609.
+- Ref. 9: Artificial Intelligence Review, vol. 57, article 216.
+- Ref. 15: LegalBench, NeurIPS 2023 Datasets and Benchmarks Track, DOI 10.52202/075280-1915.
+
+This is a spot-check, not a complete audit of all regulatory source versions or every bibliographic field. The corrected reference 17 page range is in the separate revised DOCX/PDF.
+
+## Additional manuscript audit — 8 December 2026
+
+A revised manuscript copy was prepared separately from the Library source:
+- LibreOffice PDF rendering: 12 A4 pages, single-column.
+- Removed unresolved editorial placeholders from the retrieval-evaluation section.
+- Table 9 now states that live flat-versus-graph retrieval was not run; it reports zero scored questions and no comparative result rather than invented metrics.
+- Corrected the external-only 18-feature model row to the independently checked verified prediction export: precision 0.8902, recall 0.3328, F1 0.4845, FPR 0.00145, ROC-AUC 0.8396, PR-AUC 0.5083; TN=19,302, FP=28, FN=455, TP=227.
+- Added external chronological train/test drift statistics (PSI and KS) with an explicit statement that these are not an IFCB-10K cross-dataset comparison.
+- Corrected the regulatory-scope wording: the configured 2026 Commercial Banks fraud-direction supersession edge is not a complete entity-specific succession model; RRB/AIFI instruments and separate KYC directions are not represented in the graph.
+- Removed destructive corpus-refresh and live graph-evaluation commands from the manuscript's safe reproduction command list. The text warns that existing corpus/graph rebuild commands may delete vector collections or clear a Neo4j database.
+- Corrected the phrase “on [20] sampled answers” to avoid a false citation-like bracket.
+- Bibliography audit: 26 entries (not 37); all 26 have at least one in-text citation. Reference metadata has not yet been fully source-verified.
+- Embedded figures: 5 images; dimensions 2600×1040, 1030×535, 1030×545, 2600×1050 and 1920×690 pixels.
+
+Important limitations still open:
+- Frozen-model sensitivity numbers are retained as qualified exploratory results in the manuscript, but the current external-validation branch does not contain the frozen model artifact needed to reproduce them; do not call them independently reproduced in this revision.
+- No live Neo4j/Chroma/Groq retrieval run or human semantic/legal anchor validation was performed.
+- Similarity and AI-text reports require the institution's licensed service.
+- The 12-page copy is a formatting revision, not a publisher-template compliance certification.
+
+
+## Repository maintenance update — after PR #37
+
+The following maintenance changes are merged into `main`:
+
+- PR #30: safe setup and offline citation-screening corrections.
+- PR #31: removed remaining frontend demo credentials and improved chatbot citation display.
+- PR #32: changed the chatbot HTTP route to default to flat retrieval rather than implicitly invoke Neo4j-backed retrieval.
+- PR #33: made the live GraphRAG supersession test explicitly opt-in, preventing ordinary test discovery from unexpectedly contacting Neo4j/ChromaDB.
+- PR #34: refreshed reviewer-status documentation.
+- PR #35: corrected GraphRAG citation provenance so citations identify the current-version chunks actually used; fallback citations are explicitly marked when current text is unavailable.
+- PR #36: made direct execution of the chatbot script default to flat retrieval; live GraphRAG requires the explicit `COMPLIANCEIQ_ENABLE_LIVE_GRAPHRAG=1` opt-in.
+- PR #37: records a dedicated `login_locked` audit event after five failed login attempts and tests that event using isolated in-memory SQLite.
+
+The PR #33–#37 changes were merged after their relevant CI checks passed. The latest main commit at this status refresh is to be recorded in the repository history; this document does not claim deployment or production validation.
+
+### Boundaries that remain
+
+- The 53 golden anchors still require human legal/semantic review. Automated phrase matching is triage only.
+- No live Neo4j/ChromaDB/Groq evaluation was performed.
+- The API and direct-script defaults reduce accidental graph access; they do not validate the live GraphRAG integration.
+- No Neo4j, ChromaDB, IFCB-10K, external dataset source files, frozen model/SHAP artifacts, or persistent research assets were accessed or changed during PR #33–#37.
+- The independent banking dataset remains synthetic; the external-only benchmark does not demonstrate frozen IFCB model transfer or real-bank generalization.
+- Similarity and AI-text reports still require the institution's licensed service.
+
+
+## Consolidated repository and evaluation update — 8 December 2026
+
+### PR #46 implementation status
+
+PR #46 now contains the offline entity-scoped regulatory metadata registry, its regression tests, a retrieval-evaluation readiness record, and a safety guard for the legacy live 18-question citation evaluator. The latest GitHub Actions run for head `4c36ccb312b8a04f0a77f826559c0bf891ae2627` completed successfully: backend compilation passed; 16 unittest cases passed; the corrected pytest command reported 27 passed and 1 skipped. This is CI evidence only; it is not a live retrieval evaluation or legal sign-off. PR #46 remains open and unmerged.
+
+The registry remains an offline resolver and is not connected to the chatbot's live retrieval path. KYC 2025 commencement remains unverified where the source audit did not establish it. Reference numbers, source-file hashes, retrieval timestamps and paragraph-level provenance remain outstanding. A final legal/source review is still required.
+
+### Retrieval evaluation audit
+
+The corrected generator count is 63 questions: 20 KYC, 15 PMLA, 16 DPDP, 6 fraud and 6 out-of-corpus abstention checks. Of these, 57 are in-scope and 6 are out-of-corpus. An earlier static count of literal `add()` calls missed the six loop-generated abstention checks. Offline structural tests verify the total and category contract; this does not validate anchor correctness or answer quality. The 53 golden anchors still require human legal/semantic adjudication. The separate legacy evaluator contains 18 questions and still expects `rbi_kyc_2023` for its first six KYC items; it is now blocked unless `COMPLIANCEIQ_ENABLE_LIVE_CITATION_EVAL=1` is explicitly supplied. No Flat-vs-GraphRAG scores were generated.
+
+### External-validation interpretation guard
+
+The repository contains distinct external-only experiment outputs and a verified prediction-export audit. These must not be blended:
+
+- The verified prediction export records the external-only 18-feature result at threshold 0.50: precision 0.8902, recall 0.3328, F1 0.4845, FPR 0.00145, ROC-AUC 0.8396 and PR-AUC 0.5083 (TN 19,302; FP 28; FN 455; TP 227).
+- A separate new reproducible external-only benchmark reports a four-feature baseline and a 19-feature temporal model. Its temporal-19 result is precision 0.9393, recall 0.7038, F1 0.8047, FPR 0.00160, ROC-AUC 0.9812 and PR-AUC 0.8544. It uses a different feature definition and protocol; it is not the historical 18-feature result or a frozen IFCB transfer.
+- The frozen-model KYC sensitivity results remain exploratory proxy/subset analyses. They do not resolve the source's missing Boolean KYC semantics or timestamp timezone.
+
+All external data are synthetic. None of these results establishes real-bank generalisation or IFCB-10K cross-dataset transfer. IFCB-10K and its saved artifacts remain excluded from this work.
+
+### Manuscript and bibliography boundary
+
+The current repository tree does not contain the revised manuscript or its 26-entry bibliography as a source file. The earlier 12-page DOCX/PDF review copy is described in prior audit notes but is not available in this repository checkout. Therefore a source-by-source 26-reference DOI/venue/page audit and a final manuscript consistency edit cannot be completed from repository evidence alone. The repository documentation can be kept aligned, but the manuscript file itself must be supplied or made available in the Library before it can be directly edited and audited.
+
+### Remaining non-automatable or excluded work
+
+- Human legal/semantic review of 53 anchors.
+- Live retrieval comparison and live corpus freshness verification (excluded while Neo4j/ChromaDB remain off-limits).
+- Institution-licensed similarity and AI-text reports.
+- Final author proofreading and publisher-template certification.
+- Source-author confirmation of KYC semantics/timezone if definitive frozen-model transfer is sought.
+
+No live graph/vector-store operation, IFCB-10K access, frozen model/SHAP modification, external dataset modification, or manuscript benchmark claim was made in this update.
+
+
+## Question-set count correction — 8 December 2026
+
+A static count of only literal `add("...")` calls undercounted the generated question set because six out-of-corpus questions are created in a loop. The correct total is 63: 20 KYC, 15 PMLA, 16 DPDP, 6 fraud and 6 out-of-corpus abstention checks. The in-scope total is 57. An offline `--questions-only` generation path and structural tests now verify this count without reading the regulatory chunk corpus. This does not validate legal semantics or constitute a live retrieval run.
+
+
+### Automated anchor audit result — 8 December 2026
+
+The latest completed report-only audit (Actions run 48095270850) generated 71 anchor records across 51 primary questions. Status counts: 28 exact-match heuristic passes, 21 version-ambiguous matches, 13 anchors not found, 6 version-ambiguous reviews and 3 low-question-overlap reviews. The audit also reports 58 exact-match records under its broader exact-match field; this is not the same as the 28 final status classifications. Human semantic/legal validation was NOT PERFORMED. The KYC source label is generic and cannot establish 2016-versus-2025 provenance. Workflow success means the report and artifact were generated, not that anchors passed. Artifact: https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48095270850/artifacts/16184285068.
+
+
+### Latest registry expansion and CI — 8 December 2026
+
+The offline registry now contains nine institution-specific KYC 2025 entries: Commercial Banks, SFBs, Payments Banks, LABs, RRBs, AIFIs, UCBs, RCBs and NBFCs. RBI reference numbers, consolidated update dates and entity-specific official source URLs are populated where the checked-in source audit supports them; commencement remains unverified and is not inferred from update dates. The registry also contains separate 2026 fraud successor records for commercial banks, RRBs and AIFIs, plus six institution-specific money-mule SOP amendment records. Structural validation now checks HTTPS source provenance, date consistency, entity inclusion/exclusion conflicts and succession-scope containment. The 63-question set contains 57 in-scope questions (20 KYC, 15 PMLA, 16 DPDP and 6 fraud) plus 6 out-of-corpus abstention checks. The latest CI run for commit `4bf23aae0aea74a384a25fdd90a63f9370a5739e` passed backend compilation, 16 unittest cases and 38 pytest tests (1 skipped). The anchor audit completed successfully as a report-generation workflow; its legal/semantic limitations remain unchanged. PR #46 remains open and unmerged; the offline registry is not wired into Neo4j, ChromaDB or chatbot retrieval.
+
+
+### R1h follow-up — 10 December 2026
+
+- Added `Backend/data/eval/kyc_entity_applicability_matrix.json`: 20 baseline KYC concepts mapped to nine candidate entity-specific 2025 instruments (180 candidate pairs; 0 scored; source paragraph verification and human review explicitly pending).
+- Corrected PMLA P04 and P06 anchor wording in `Backend/data/eval/make_questions.py`; the source addendum records why the 2022 private member Bill does not replace operative Section 24.
+- Added six 2026 fraud-direction records to the offline registry and updated resolver tests so each non-commercial category resolves only to its own instrument. No new 2024-to-2026 supersession edges were added for entities outside the predecessor instrument's proven scope.
+- The first CI attempt exposed three stale test expectations for SFB, Payments Banks and LAB. The tests were updated to cover all six additional entity categories. A fresh CI result for the updated test commit must be checked before claiming green.
+- The 71-row audit ledger is retained as an artifact for the R1h evidence package; automated statuses remain separate from source review and human legal/semantic sign-off.
+
+
+#### CI confirmation — 10 December 2026
+
+The latest PR validation for commit `8a2ee818c2469b860929b5cd838cb6718684906e` completed successfully:
+
+- API request validation: workflow run `48581929038`, job `request-validation`, conclusion `success`.
+- Automated regulatory anchor audit: workflow run `48581928902`, job `anchor-audit`, conclusion `success`.
+
+This confirms the repository's configured CI jobs passed for that commit. It does not constitute human legal/semantic validation of the golden anchors or prove full regulatory coverage.
+
+
+## KYC source verification correction — 10 December 2026
+
+Correction to the earlier R1h wording: the official RBI **Commercial Banks – Know Your Customer Directions, 2025** does exist (RBI/DOR/2025-26/169; dated 28 November 2025; updated 29 December 2025), at https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141. All 20 current KYC anchors in the committed source-verification ledger were located in this official instrument and mapped to paragraph references in the CSV. This verifies the Commercial Banks wording only; paragraph 3 limits the instrument to Commercial Banks and excludes SFBs, Payment Banks and LABs. The repository's 69 indexed KYC chunks still represent the 2016 Master Direction, so retrieval-corpus ingestion remains outstanding. The desk review is not qualified human legal sign-off, and the 180 entity-specific candidate pairs remain unscored for the other institution classes.
+
+
+## Current RBI KYC source version correction — 10 December 2026
+
+The official RBI Commercial Banks KYC consolidated page is updated as on **27 November 2026**, not 29 December 2025. Its amendment chain includes the 29 Dec 2025 immediate-effect CKYCR amendment, the 18 Sep 2026 immediate-effect certified-copy amendment, and the 27 Nov 2026 Second Amendment on money-mule/highly suspicious accounts, effective 1 Jul 2027 or earlier bank implementation. The 20 KYC ledger mappings are preliminary and have been downgraded pending exact full-text paragraph recheck against the current consolidated text and amendments. Do not describe them as fully verified or legally validated. Official consolidated source: https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141. The 69 indexed chunks remain the 2016 KYC direction; current 2025 ingestion is outstanding.
+
+
+### R1e — KYC current-version scope decision — 10 December 2026
+
+The author-supplied 51-question Flat-vs-Graph table remains reportable only with its stated provenance and limitations. Its "current version" metric is **not evidence that the current Commercial Banks KYC Directions, 2025 were retrieved**, because the checked-in corpus still contains 69 KYC chunks from the superseded 2016 Master Direction. The consolidated Commercial Banks 2025 Directions (updated 27 November 2026) and amendment chain have now been identified, but the 51-question KYC slice has not been reproducibly rerun against that source. State in manuscript Section 5.3 that current-version KYC retrieval was not rerun against the 2025 Commercial Banks Directions and that the existing table is author-supplied, not independently reproduced for that current source. Do not claim a current-KYC retrieval improvement from those figures. No live Neo4j/ChromaDB evaluation was performed.
+
+### R1h — author-confirmed KYC scope and remaining work — 10 December 2026
+
+Adwita confirmed that the 20 current KYC anchors are to be checked only against the Commercial Banks – Know Your Customer Directions, 2025. Paragraph 3 limits that instrument to Commercial Banks and excludes Small Finance Banks, Payment Banks and Local Area Banks. The consolidated official page is updated as on 27 November 2026 and includes amendments dated 29 December 2025, 18 September 2026 and 27 November 2026. The 20 candidate paragraph mappings remain pending exact full-text/context recheck; describe any completed work as **source-text verification by the authors**, never legal sign-off. The 180 concept × nine-entity pairs remain **not scored / future work**. The 2016 KYC chunks remain in the checked-in corpus; the 2025 source has not been ingested or evaluated. See `R1H_SOURCE_VERIFICATION_ADDENDUM_2026-12-10.md` for the official source URLs and precise boundary.
+
+
+## Manuscript Section 5.3 revision — 10 December 2026
+
+The latest anonymous manuscript source available in the Library was `ComplianceIQ_Implementation_Paper_Anonymous_Dec08_2026_v8.docx`. A revised working copy has been prepared as `ComplianceIQ_Implementation_Paper_Anonymous_Dec10_2026_v9.docx` (13-page A4 render). Section 5.3 now:
+
+- distinguishes the planned 63-question live evaluation (not run) from the author-supplied 51-question comparison;
+- reports the supplied 51-question figures with explicit provenance and limits, without treating them as independently reproduced or as current-2025-KYC retrieval results;
+- scopes the 20 KYC anchors to Commercial Banks only and identifies the consolidated 2025 Directions (updated 27 November 2026);
+- records that the 2016 KYC chunks remain in the corpus, so no current-version KYC retrieval result can be inferred;
+- keeps the 180 entity-by-concept pairs not scored / future work;
+- uses “source-text verification by the authors”, not legal sign-off; and
+- states that no live Neo4j/ChromaDB evaluation was performed.
+
+The DOCX was converted to PDF for layout inspection: 13 A4 pages. This is a working manuscript revision, not a final publisher-template or author-approved submission copy.
+
+
+### Manuscript v10 correction — 11 December 2026
+
+A further evidence-alignment pass was made after inspecting the actual checked-in `Backend/data/chunks.json` on this branch. It contains 140 chunks in total: 22 DPDP, 49 PMLA and 69 KYC chunks labelled `Rbi Kyc Master Direction`; the KYC text is the 2016 Master Direction. It does **not** contain 2025 Commercial Banks KYC chunks. Manuscript v10 corrects the retrieval-method description so it no longer implies that the 2025 KYC Direction is part of the checked-in retrieval corpus. The 20-anchor discussion now distinguishes 20 candidate paragraph mappings from five targeted official-page text checks (K01, K07, K08, K17, K19); the remaining 15 mappings still need full paragraph and surrounding-context verification. The 180-pair matrix remains not scored / future work.
+
+The updated anonymous manuscript is `ComplianceIQ_Implementation_Paper_Anonymous_Dec10_2026_v10.docx`; a fresh LibreOffice render is 13 A4 pages. This supersedes v9 because it aligns the method description with the actual repository corpus inventory.
+
+### CI confirmation for documentation commit — 10 December 2026
+
+For commit `98f00c11654cee841bbebddd9c18032616291f8f`, both configured PR workflows completed successfully:
+- API request validation: run `48617011826`, job `request-validation`, success.
+- Automated regulatory anchor audit: run `48616431801`, job `anchor-audit`, success.
+
+This confirms the two configured workflows for that commit only. It does not validate the remaining 15 KYC paragraph mappings or establish retrieval quality.
+
+
+### R1h primary-source evidence update — 11 December 2026
+
+The 20 Commercial Banks KYC anchor rows now include candidate paragraph mappings and supporting context excerpts from the RBI HTML page view. Definitions and operative controls are separated where needed. This is source-location evidence only; it is not legal/semantic adjudication. The page view retrieved in this pass labels itself updated 29 December 2025. Although later RBI source records identify a consolidated page updated 27 November 2026, the 18 September and 27 November 2026 amendment texts have not yet been fully reconciled against every row. The ledger therefore marks all 20 rows BASE_OFFICIAL_RBI_TEXT_PARAGRAPH_LOCATED; LATEST_AMENDMENT_OVERLAY_RECONCILIATION_PENDING. Do not call this a completed 20/20 current-version verification.
+
+K07 is corrected to C.5(1)(vii) for the Designated Director definition plus paragraph 14(1)–(3) for designation controls. K19 is mapped to paragraph 22(1)–(5), with ultimate responsibility specifically in 22(5). K18 includes the Dec 2025 amendment explanation after paragraph 65(10). The scope remains Commercial Banks only; 180 cross-entity pairs remain not scored / future work. The checked-in corpus remains 2016 KYC and no live retrieval run was performed.
+
+
+## Consolidated 11 December regulatory audit and provenance tooling
+
+The current KYC/PMLA/DPDP source-review documents and the read-only provenance audit utility have been copied onto this registry branch so the source evidence and offline resolver can be reviewed together:
+- `docs/regulatory/COMMERCIAL_BANKS_KYC_2025_20_ANCHOR_VALIDATION_2026-12-11.md`
+- `docs/regulatory/KYC_20_QUESTION_SEMANTIC_REVIEW_2026-12-11.md`
+- `docs/regulatory/PMLA_DPDP_31_QUESTION_SEMANTIC_REVIEW_2026-12-11.md`
+- `Backend/tools/audit_source_provenance.py`
+- `Backend/tests/test_source_provenance_audit.py`
+- `Backend/README_SOURCE_PROVENANCE_AUDIT.md`
+
+The provenance audit now treats immutable source/document IDs and page/paragraph locators as required chunk metadata. It computes local PDF hashes, checks a source manifest, and fails closed on generic KYC labels, missing locators/IDs, hash mismatches or unregistered regulation IDs. It remains read-only with respect to PDFs/chunks and has no ChromaDB/Neo4j calls.
+
+The prior KYC source-verification addendum and 71-row ledger on the registry branch provide more mature row-level provenance than the standalone 20-anchor note. They must be read together: the 71-row ledger explicitly says current KYC paragraph mappings are candidate/source-text evidence, not human legal sign-off; the 180 entity-question pairs remain not scored. The accessible base source and amendment lineage must be archived before asserting a fully reproducible November 2026 corpus snapshot.
+
+Corrections incorporated in the consolidated docs:
+- K07 Designated Director: paragraph 14(1)–(3), not the definition-code locator previously stated.
+- P04 PMLA Section 24: preserve the charged-under-Section-3 “shall presume” vs other-person “may presume” distinction under the 2013 substituted text.
+- P06 PMLA Section 16(1): include the recorded-reasons, assigned-area/authorisation and place/activity conditions.
+- P11 Section 5: include the High Court stay-period exclusion and up-to-30-day period after vacation.
+- P13 identity verification: map to Section 11A(1)(a), not Section 12.
+- DPDP D09 Consent Manager and D11 Data Protection Officer: distinguish the in-force Section 2 definitions from later commencement of operational duties.
+
+No tests have been executed here. The audit code/tests are committed for local/CI execution; no passing result is claimed. No Neo4j, ChromaDB, live corpus, IFCB-10K, external dataset, frozen model/SHAP artifacts or frontend assets were modified.
+
+
+## Clean-main consolidation note — 11 December 2026
+
+The clean-main consolidation is proposed in PR #48. The 51-question Flat-versus-Graph comparison is author-supplied and not independently reproduced. The 63-question evaluation remains unrun. The checked-in KYC retrieval chunks remain the 2016 Master Direction; no 2025 current-KYC retrieval result is claimed. The offline entity-scoped registry and 180-pair candidate matrix are not connected to Neo4j or ChromaDB; the 180 pairs remain unscored. The source-provenance audit is inventory-only and must not be described as passing legal/source verification. Human semantic review, complete amendment-overlay reconciliation, authentic PDF/hash binding, reference publisher-page checks, licensed similarity/AI reports, and final author/publisher review remain open. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP, or frontend files were changed in this consolidation.
