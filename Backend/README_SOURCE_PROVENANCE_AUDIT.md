@@ -69,3 +69,8 @@ Next offline remediation: establish a reviewed manifest for the six existing PDF
 Direct retrieval of https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141 shows the base Directions as updated on **29 December 2025**, with identifier RBI/DOR/2025-26/169 and issue date 28 November 2025. It does not show a 27 November 2026 consolidated-page header. The 18 September 2026 and 27 November 2026 amendments must remain separate overlay records unless an official consolidated artifact is obtained. This corrects earlier repository notes that described the base page as consolidated through 27 November 2026.
 
 The page confirms Commercial Banks scope and paragraph 3 exclusions. It also exposes paragraph text directly, allowing source-location checks, but it is not a retained PDF artifact. No SHA-256 of the RBI-issued PDF is claimed by this page retrieval.
+
+
+## Correction — current RBI KYC consolidation date
+
+The current official RBI master-direction page identifies the Commercial Banks KYC Directions as **Updated as on November 27, 2026**. The RBI Previous Versions page identifies the September 18, 2026 snapshot. The 29 December 2025 date is the earlier base consolidation / separate CKYCR amendment date, not the current consolidated-page date. The current page incorporates the amendment lineage, while the source-provenance inventory still requires a locally retained PDF and verified SHA-256 before a reproducible offline snapshot can be certified. Earlier notes in this file suggesting the current page is only updated as of 29 December 2025 are superseded and incorrect.
