@@ -42,9 +42,9 @@ Use the current amended Act text as the baseline: https://upload.indiacode.nic.i
 | P01 | 3 | Use amended definition, including concealment, possession, acquisition/use and projecting/claiming as untainted; preserve the continuing-activity explanation where relevant. |
 | P02 | 12(1)(a) | Transaction records must enable reconstruction of individual transactions. |
 | P03 | 12(3), separately 12(4) | Transaction records: five years from transaction date. Identity/account/business records: five years after relationship ends or account closes, whichever is later. Do not conflate the clocks. |
-| P04 | 24 | **Unresolved version/commencement conflict.** The audit anchor reflects the 2013 presumption text. A 2023 Gazette amendment text appears to substitute Section 24 with a materially different burden rule, while the current consolidated section text and later judicial materials still quote the 2013 wording. Do not mark P04 verified until the amendment's commencement and operative consolidated text are confirmed from official Gazette/India Code records. |
+| P04 | 24 | **Corrected: current operative text is the 2013 substituted wording.** The apparent later replacement was a proposal/bill text, not an enacted and commenced amendment to Section 24. The current India Code consolidated text and section amendment history identify the operative Section 24 wording as substituted by Act 2 of 2013, effective 15 February 2013. Retain the current wording: in proceedings relating to proceeds of crime, (a) for a person charged under Section 3, the Authority/Court shall presume proceeds are involved unless the contrary is proved; and (b) for any other person, the Authority/Court may presume the same. Keep the 2013 scope and subsection distinction in the answer; do not use the older pre-2013 wording. |
 | P05 | 6(1) | Central Government appoints the Adjudicating Authority by notification. |
-| P06 | 16(1) | Existing anchor is only a location fragment. Include the trigger: material in possession and recorded reasons to believe an offence under Section 3 has been committed, plus the assigned-area/authorisation and place conditions. |
+| P06 | 16(1) | **Anchor corrected in question generator.** Include material in possession, recorded reasons to believe an offence under Section 3 has been committed, entry only within the assigned area or with authorisation from the authority assigned that area, and the place/activity conditions. Survey powers also include inspection of records, verification of proceeds/transactions and requiring relevant information. |
 | P07 | 17(1)(a) | Search power; retain authorised-officer and reason-to-suspect context. |
 | P08 | 19(1) | Reason to believe, recorded in writing, that the person has been guilty of an offence punishable under the Act. |
 | P09 | 45(1) | State the twin bail conditions with statutory exceptions/provisos; avoid an unqualified summary. |
@@ -113,3 +113,22 @@ The runtime registry currently models only Commercial Banks, RRBs and AIFIs. The
 ## Safety / reproducibility boundary
 
 This addendum does not require live Neo4j or ChromaDB access, IFCB-10K changes, retraining, or modification of frozen model/SHAP artifacts. Keep those untouched.
+
+
+## KYC entity-scope matrix — 10 December 2026
+
+A machine-readable candidate matrix has been added at `Backend/data/eval/kyc_entity_applicability_matrix.json`.
+
+- Preserves the original 20 unique KYC baseline questions.
+- Maps each baseline question against the nine candidate entity-specific 2025 KYC instruments (180 candidate entity-question pairs).
+- All 180 pairs are explicitly marked `not_scored_pending_entity_source_paragraph_validation`; none is presented as verified or scored.
+- This is an applicability-review worklist, not a claim that 180 independent questions have been validated. Final question counts must report 20 unique baseline concepts separately from the entity-question pairs.
+- Each pair still requires checking the instrument's exact paragraph, scope, any exclusions, and whether the provision is materially equivalent across entity types.
+
+The matrix removes the ambiguity about which instrument each entity-question pair is intended to be checked against. It does not itself prove applicability or legal equivalence. The official RBI Master Directions index and the individual linked instrument text remain the source of truth.
+
+## PMLA P04/P06 corrections — 10 December 2026
+
+P04 has been resolved at source-text level: the current India Code section text and amendment history show the operative Section 24 wording as substituted by Act 2 of 2013 with effect from 15 February 2013. The later text that triggered the earlier concern was not a commenced amendment to the Act. The question anchor now includes the charged-under-Section-3 condition and should be reviewed against the complete section, including clause (b) for any other person.
+
+P06's anchor was expanded to include the material-in-possession and recorded-reasons-to-believe trigger under Section 16(1), rather than matching only the location fragment. The full section still needs human semantic/legal review before any gold-anchor sign-off.
