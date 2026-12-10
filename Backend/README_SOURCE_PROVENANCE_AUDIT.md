@@ -62,3 +62,10 @@ Observed inventory:
 Result: `NEEDS_SOURCE_REMEDIATION`. This is the intended fail-closed outcome. The successful workflow means the inventory executed and its report was uploaded; it does not mean the source corpus passed provenance validation. No source corpus or runtime store was modified.
 
 Next offline remediation: establish a reviewed manifest for the six existing PDFs, independently verify each PDF against its official issuing-authority source, and build a page-aware extraction/locator mapping in a separate evaluation directory. Do not relabel or rewrite the live chunks as a substitute for provenance, and do not rebuild the live vector/graph stores under this workstream.
+
+
+## Official RBI base-page date verified directly
+
+Direct retrieval of https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141 shows the base Directions as updated on **29 December 2025**, with identifier RBI/DOR/2025-26/169 and issue date 28 November 2025. It does not show a 27 November 2026 consolidated-page header. The 18 September 2026 and 27 November 2026 amendments must remain separate overlay records unless an official consolidated artifact is obtained. This corrects earlier repository notes that described the base page as consolidated through 27 November 2026.
+
+The page confirms Commercial Banks scope and paragraph 3 exclusions. It also exposes paragraph text directly, allowing source-location checks, but it is not a retained PDF artifact. No SHA-256 of the RBI-issued PDF is claimed by this page retrieval.
