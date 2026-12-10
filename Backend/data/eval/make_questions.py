@@ -44,7 +44,7 @@ add("K16","kyc","temporal","What are small accounts under the KYC directions?",[
 add("K17","kyc","temporal","What is a batch transfer in the context of wire transfers?",["batch transfer is a transfer comprised of a number of"],anchors_cur=["batch transfer is a transfer comprised of a number of individual wire transfers"],cur=K)
 add("K18","kyc","temporal","What is the Central KYC Records Registry?",["central kyc records registry"],anchors_cur=["means an entity defined under Rule 2(1) of the Rules, to receive, store, safeguard and retrieve the KYC records"],cur=K)
 add("K19","kyc","temporal","Who bears responsibility for customer due diligence and enhanced due diligence when third parties are relied on?",["responsibility for customer due diligence and undertaking enhanced due diligence measures as applicable will be with the RE"],anchors_cur=["The bank will have the ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures"],cur=K)
-add("K20","kyc","temporal","Which account holders may be subject to periodic KYC updation, and at what frequency for high-risk customers?",["periodic updation"],anchors_cur=["once in every two years for high-risk customers"],cur=K)
+add("K20","kyc","temporal","At what minimum interval must a Commercial Bank periodically update KYC for high-risk customers?",["periodic updation"],anchors_cur=["once in every two years for high-risk customers"],cur=K)
 
 # ---- PMLA (direct) ----
 P = "pmla_2002"
