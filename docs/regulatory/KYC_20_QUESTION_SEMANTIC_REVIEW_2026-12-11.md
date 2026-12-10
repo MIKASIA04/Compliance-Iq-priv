@@ -1,0 +1,64 @@
+# KYC K01–K20 question and anchor semantic review
+
+**Date:** 11 December 2026  
+**Scope:** `Backend/data/eval/make_questions.py`, K01–K20 only.  
+**Purpose:** inspect the wording and coverage of the existing question/anchor pairs before they are used as gold labels in a retrieval evaluation.
+
+## Status and limits
+
+This is an offline question-design review, not a legal opinion or human compliance sign-off. The review compares the checked-in question strings and lexical anchors with the identified Commercial Banks KYC Directions 2025 provision map. It does not assert that the source corpus has correct edition metadata or that live retrieval returned the right passage.
+
+**Critical corpus limitation:** `make_questions.py` maps both `rbi_kyc_2016` and `rbi_kyc_2025` to the same generic chunk-source alias, `rbikycmasterdirection`. The prior triage report records all 40 KYC comparator records as version-ambiguous. Therefore, even a successful phrase-presence check cannot establish that a KYC phrase came from the intended 2016 or 2025 edition. Do not report KYC temporal retrieval accuracy until edition-specific chunk provenance is repaired in a separately authorised corpus change.
+
+## Per-question review
+
+| ID | Existing question focus | Review finding | Recommended evaluation treatment |
+|---|---|---|---|
+| K01 | Define V-CIP | Definition question is appropriately scoped. A one-phrase match is insufficient: answer should preserve the authorised-official, live audio-visual, identity-document, liveness/consent and audit-trail elements required by the full definition/process. | Keep question; score answer completeness against full definition and process, not phrase hit. |
+| K02 | Beneficial owner where customer is a company | Question is clear, but current anchor excerpt begins the definition and does not encode all ownership/control tests. | Require the >10% ownership/control threshold and control-through-other-means explanation; include senior managing official fallback only where applicable under the full clause. |
+| K03 | Beneficial owner where customer is a partnership firm | Question is clear; anchor only captures the >10% capital/profits threshold phrase. | Require identification of natural person(s), >10% capital/profits entitlement and control-through-other-means limb. |
+| K04 | Beneficial owner of unincorporated association/body of individuals | Question is clear; anchor only captures the >15% threshold phrase. | Require identification of natural person(s), >15% property/capital/profits and the relevant fallback where no natural person is identified. |
+| K05 | Requirements for opening PEP accounts | Question is clear but the anchor is a generic option-to-establish phrase, not the operative safeguards. | Gold answer must include risk-management systems, source of funds/wealth, senior-management approval and enhanced ongoing monitoring; cover family members/close associates where the clause applies. |
+| K06 | Principal Officer definition | Question is clear. Current anchor is a paraphrase rather than a verbatim source string. | Use exact source quotation or store an explicit normalised/paraphrase mapping; gold answer should retain management-level nomination and Rule 8 reporting responsibility. |
+| K07 | Designated Director definition | Question is clear. Anchor paraphrases the bank-specific wording. | Preserve the statutory/board-authorisation detail in the definition; do not score a generic “compliance officer” answer as sufficient. |
+| K08 | Shell-bank correspondent relationship | Current question says “regulated entity”, but this evaluation subset is specifically the Commercial Banks Directions. | Narrow wording to “Can a bank enter into or continue a correspondent relationship with a shell bank?” Score the prohibition and the adjacent respondent-bank control separately. |
+| K09 | Low-risk periodic KYC interval | Question is clear. Current anchor phrase contains both medium- and low-risk intervals. | Gold answer: at least once in every 10 years for low-risk customers, measured from account opening/last KYC update, subject to the full clause and applicable transitional text. Do not treat the temporary 30 June 2026 accommodation as an ongoing extension after that date. |
+| K10 | Monitoring accounts of marketing firms | Question is understandable but “marketing firms” should be tied to the actual clause wording and explanation. | Gold answer should state close monitoring and the associated indicators/explanation; avoid broadening it into a rule for every marketing business without context. |
+| K11 | Non-face-to-face customer definition | Question is clear. | Preserve both alternatives in the definition: no visit to branch/offices and no meeting with bank officials. |
+| K12 | Walk-in customer definition | Question is clear. | Require both absence of an account-based relationship and undertaking a transaction with the bank. |
+| K13 | When UCIC must be allotted | Question is broadly clear but the current anchor only states allotment while entering new relationships with individual customers. | Gold answer must reflect the full customer categories and paragraph 71 exception/option for walk-in or occasional customers; avoid an overbroad “every transaction” interpretation. |
+| K14 | Correspondent banking definition | Question is clear. | Retain the correspondent-to-respondent service relationship and examples where needed; distinguish the definition from controls on correspondent accounts. |
+| K15 | Section 12A WMD Act freeze order | Current question says “regulated entities”, which overstates the scope of this Commercial Banks-only evaluation source. | Narrow to “What must a bank do on receiving a Section 12A freeze order from the CNO?” Preserve the no-delay action and exact scope of the order. |
+| K16 | Small accounts | Question is too broad if the expected answer is only a cross-reference. | Ask for the definition and principal operating limits, or split into two questions. Gold answer should cover the paragraph 28 requirements, not merely say “see paragraph 28”. |
+| K17 | Batch transfer definition | Question is clear. | Preserve the multiple individual wire transfers, same financial institution(s), and potentially different persons aspects of the definition. |
+| K18 | CKYCR definition | Question uses the common name but should explicitly expand the acronym. | Gold answer should identify the Central KYC Records Registry and its receive/store/safeguard/retrieve functions under the Rules. |
+| K19 | Ultimate CDD/EDD responsibility on third-party reliance | Question is clear. | Score the ultimate bank responsibility together with the conditions on third-party reliance in paragraphs 22(1)–(4); do not treat the isolated sentence as the entire rule. |
+| K20 | Periodic updation and high-risk frequency | Wording is ambiguous: “Which account holders may be subject to periodic KYC updation” suggests a category question, while the second half asks only the high-risk interval. | Rewrite narrowly as “At what minimum interval must a bank periodically update KYC for high-risk customers?” Gold answer: at least once every two years, from account opening/last KYC updation, with the full risk-based context. |
+
+## Recommended wording changes (do not silently alter the benchmark)
+
+The following are question-quality corrections for approval before changing the frozen evaluation set:
+
+- **K08:** replace “regulated entity” with “bank” to match the Commercial Banks-only source scope.
+- **K15:** replace “regulated entities” with “bank” and name the CNO as the issuing authority in the question.
+- **K16:** either ask for the definition plus operational limits or split the question; a bare paragraph cross-reference is not a meaningful answer.
+- **K20:** ask only for the minimum periodic KYC updation interval for high-risk customers.
+
+Do not change the original questions or gold answers in place without versioning the evaluation set. Preserve the original 57-question evaluation protocol and record any revised questions as a new version with a documented mapping.
+
+## Evaluation design consequences
+
+1. Keep lexical phrase presence as a diagnostic only.
+2. Require each KYC gold record to include instrument ID, exact edition/version, institution type, effective/as-of date, paragraph, page, expected evidence span, required answer elements and known exclusions.
+3. Score passage retrieval separately from answer completeness. For definition questions, a passage that contains only the threshold or opening words should not count as a complete evidence hit.
+4. Score temporal correctness separately from topical relevance. A generic source label shared by 2016 and 2025 cannot support an edition-correct score.
+5. Freeze the revised question set and gold evidence before running flat-vs-graph retrieval; use identical source snapshots and top-k settings for both.
+6. Keep human legal/semantic review as a separately recorded label. Automated phrase checks cannot supply it.
+
+## Current disposition
+
+- 20 question strings inspected from the checked-in generator.
+- 4 question wording risks identified (K08, K15, K16, K20).
+- Multiple anchors need richer gold-answer criteria even where the question itself is acceptable.
+- No benchmark question, source corpus, registry, graph, vector collection, dataset or model was changed.
+- Human legal/semantic review remains pending.
