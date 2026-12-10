@@ -30,12 +30,21 @@ def test_rrb_and_aifi_have_separate_successors(entity, successor):
     assert states[successor] == "effective"
 
 
-@pytest.mark.parametrize("entity", ["small_finance_bank", "payments_bank", "local_area_bank"])
-def test_commercial_bank_fraud_direction_does_not_leak(entity):
+@pytest.mark.parametrize(("entity", "expected"), [
+    ("small_finance_bank", "rbi_fraud_sfb_2026"),
+    ("payments_bank", "rbi_fraud_payments_banks_2026"),
+    ("local_area_bank", "rbi_fraud_lab_2026"),
+    ("urban_cooperative_bank", "rbi_fraud_ucb_2026"),
+    ("rural_cooperative_bank", "rbi_fraud_rcb_2026"),
+    ("non_bank_financial_company", "rbi_fraud_nbfc_2026"),
+])
+def test_non_commercial_entity_fraud_directions_are_entity_scoped(entity, expected):
     result = resolve_instruments("fraud_risk_management", entity, "2026-08-01")
-    assert result["records"] == []
-    assert result["review_required"]
-    assert "no_source_audited_instrument_for_entity_and_family" in result["review_reasons"]
+    assert [record["document_id"] for record in result["records"]] == [expected]
+    assert result["records"][0]["resolution_status"] == "effective"
+    assert result["records"][0]["entity_scope"] == (entity,)
+    # No SUPERSEDES edge is asserted until the 2024 predecessor clause is verified.
+    assert result["records"][0].get("superseded_by") is None
 
 
 def test_successor_does_not_apply_before_commencement():
