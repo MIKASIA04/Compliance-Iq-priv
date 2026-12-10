@@ -10,7 +10,7 @@ SPEC.loader.exec_module(builder)
 
 VALID_SOURCE = """
 Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025
-Updated as on November 27, 2026
+Updated as on December 29, 2025
 
 3. Applicability
 These Directions shall apply to Commercial Banks.
@@ -38,7 +38,7 @@ def test_rejects_wrong_consolidated_version():
     try:
         builder.build_records(stale)
     except ValueError as exc:
-        assert "27 November 2026 consolidated version" in str(exc)
+        assert "29 December 2025 base consolidated page" in str(exc)
     else:
         raise AssertionError("stale consolidated text must not be accepted")
 
@@ -47,6 +47,6 @@ def test_records_are_versioned_and_isolated():
     records = builder.build_records(VALID_SOURCE)
     assert records
     assert all(row["source_id"] == "rbi_kyc_commercial_banks_2025" for row in records)
-    assert all(row["source_version"] == "consolidated_updated_2026-11-27" for row in records)
+    assert all(row["source_version"] == "base_consolidated_updated_2025-12-29_with_separate_amendment_overlays_through_2026-11-27" for row in records)
     assert all(row["validation_status"] == "source_text_ingested_offline_not_legal_adjudication" for row in records)
     assert all("text_sha256" in row and len(row["text_sha256"]) == 64 for row in records)
