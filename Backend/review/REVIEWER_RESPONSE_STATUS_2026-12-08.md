@@ -234,3 +234,10 @@ For commit `98f00c11654cee841bbebddd9c18032616291f8f`, both configured PR workfl
 - Automated regulatory anchor audit: run `48616431801`, job `anchor-audit`, success.
 
 This confirms the two configured workflows for that commit only. It does not validate the remaining 15 KYC paragraph mappings or establish retrieval quality.
+
+
+### R1h primary-source evidence update — 11 December 2026
+
+The 20 Commercial Banks KYC anchor rows now include candidate paragraph mappings and supporting context excerpts from the RBI HTML page view. Definitions and operative controls are separated where needed. This is source-location evidence only; it is not legal/semantic adjudication. The page view retrieved in this pass labels itself updated 29 December 2025. Although later RBI source records identify a consolidated page updated 27 November 2026, the 18 September and 27 November 2026 amendment texts have not yet been fully reconciled against every row. The ledger therefore marks all 20 rows BASE_OFFICIAL_RBI_TEXT_PARAGRAPH_LOCATED; LATEST_AMENDMENT_OVERLAY_RECONCILIATION_PENDING. Do not call this a completed 20/20 current-version verification.
+
+K07 is corrected to C.5(1)(vii) for the Designated Director definition plus paragraph 14(1)–(3) for designation controls. K19 is mapped to paragraph 22(1)–(5), with ultimate responsibility specifically in 22(5). K18 includes the Dec 2025 amendment explanation after paragraph 65(10). The scope remains Commercial Banks only; 180 cross-entity pairs remain not scored / future work. The checked-in corpus remains 2016 KYC and no live retrieval run was performed.
