@@ -141,3 +141,14 @@ PR #47 now includes a further cross-check between the K01–K20 provision-locati
 - No corpus extraction allow-list, ChromaDB collection, Neo4j graph, IFCB-10K, external dataset, model/SHAP artifact or frontend asset was changed.
 
 **R1h remains partly addressed; R1e remains open/blocked.** The 20 provision locations are mapped, but human legal/semantic review, immutable edition-specific source artifacts, and live 57-question passage-level retrieval evaluation remain outstanding.
+
+
+### K01–K20 question-design review
+
+A companion offline review, `docs/regulatory/KYC_20_QUESTION_SEMANTIC_REVIEW_2026-12-11.md`, inspects the actual question/anchor definitions in `Backend/data/eval/make_questions.py`.
+
+- Identifies four wording risks for the Commercial Banks-only source scope: K08 and K15 use broad “regulated entity/entities” phrasing; K16 asks a broad question where the current gold anchor is only a cross-reference; K20 mixes a category prompt with a high-risk interval question.
+- Recommends versioned question changes, not silent mutation of the frozen benchmark.
+- Defines required answer elements for beneficial-owner thresholds, PEP controls, V-CIP, UCIC exceptions, small-account limits and third-party reliance.
+- Confirms no benchmark question, gold answer, extraction mapping, source corpus, registry, graph, vector collection, dataset or model was changed.
+- Human legal/semantic sign-off remains outstanding; this review is a technical question-design pass only.
