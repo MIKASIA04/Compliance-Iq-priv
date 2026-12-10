@@ -129,3 +129,50 @@ Sources:
 ### Tally and required manuscript correction
 
 Refs. **1–17** now have source checks recorded, except ref. 2 still needs direct publisher confirmation (the earlier check used an aggregated bibliographic source). Ref. 16 should be corrected to the full publisher title in the manuscript. This audit does not close R2-10/E3 until refs. 18–32 are checked and the title correction is incorporated in the manuscript.
+
+
+## Regulatory and vendor reference audit — refs. 18–32 — 11 December 2026
+
+The following records were checked against official RBI, India Code, Gazette/MeitY or vendor sources. The checks establish source identity and key metadata; they do not substitute for a legal analysis of every provision cited in the manuscript.
+
+| Ref. | Record | Result / action |
+|---|---|---|
+| 18 | RBI KYC Master Direction 2016, id=11566; repeal notice RBI/2025-26/101, 28 Nov 2025 | The historical instrument and repeal notice are correctly identified. Retain only as historical comparator; do not imply it is the current Commercial Banks KYC instrument. |
+| 19 | RBI Commercial Banks KYC Directions 2025, RBI/DOR/2025-26/169, 28 Nov 2025 | Official source identity and issue date confirmed. Current consolidated page date and amendment history are addressed in the separate v14 source correction record. |
+| 20 | Prevention of Money-laundering Act, 2002, Act 15 of 2003 | India Code record should be treated as the official legislation source. The citation correctly distinguishes the Act's short title/year from its Act number/year. |
+| 21 | RBI Guidelines on Digital Lending, RBI/2022-23/111, 2 Sep 2022 | Historical/repealed guidance. Keep the explicit “repealed” label and pair with the 2025 Directions where current digital-lending requirements are discussed. |
+| 22 | RBI Digital Lending Directions 2025, RBI/2025-26/36, 8 May 2025 | Official RBI Master Directions record confirms title, identifier and date. |
+| 23 | RBI Fraud Risk Management Directions 2024, RBI/DOS/2024-25/118, 15 Jul 2024 | Official RBI notification confirms title, identifier, date and original scope. These directions were superseded/repealed for commercial banks by the 2026 Directions; use as historical source only where the manuscript's analysis is explicitly time-bounded to 2024. |
+| 24 | Digital Personal Data Protection Act, 2023, Act 22 of 2023 | India Code legislation citation is consistent with the Act title and Act number. |
+| 25 | DPDP Rules 2025, G.S.R. 846(E), 13 Nov 2025, read with corrigendum G.S.R. 892(E), 10 Dec 2025 | MeitY/Gazette source chain is cited. The corrigendum is separately identified; preserve the distinction between notification and correction. |
+| 26 | RBI Commercial Banks Fraud Risk Management Directions 2026, RBI/DoS/2026-27/412, 31 Jul 2026 | Official RBI notification confirms title, identifier, date and immediate commencement. It expressly repeals earlier fraud-risk instructions applicable to Commercial Banks; reference 23 must not be presented as current. |
+| 27–29 | NICE Actimize, SAS AML, Fenergo AML transaction monitoring | Official vendor product pages support the descriptive feature statements. These are vendor-authored materials, not independent product evaluations; the manuscript correctly avoids performance ranking. |
+| 30 | Gazette notification G.S.R. 843(E), 13 Nov 2025 (DPDP Act commencement) | Citation identifies the commencement notification separately from the Act and Rules. Maintain the phased commencement distinction; do not imply every substantive Act provision commenced on 13 Nov 2025. |
+| 31 | RBI Commercial Banks KYC Second Amendment Directions 2026, RBI/2026-27/311, 27 Nov 2026 | Official RBI circular identifies the instrument and date. The SOP commencement is 1 July 2027 or an earlier date selected by a bank; describe this as a future/conditional commencement, not universally operational now. |
+| 32 | RBI Commercial Banks KYC Amendment Directions 2026, RBI/2026-27/257, 18 Sep 2026 | Official RBI notification identifies the amendment; certified-copy facility extension to FPIs and immediate commencement are stated in the source. |
+
+Official-source records used:
+- Ref. 18 historical RBI KYC page: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566
+- Ref. 18 repeal notice: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13171
+- Ref. 19 current Commercial Banks KYC page: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141
+- Ref. 20 India Code: https://www.indiacode.nic.in/bitstream/123456789/15402/1/moneylaunderingact2002.pdf
+- Ref. 21 RBI 2022 digital lending guidelines: https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12382
+- Ref. 22 RBI 2025 Digital Lending Directions: https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12848
+- Ref. 23 RBI 2024 fraud directions: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12702&Mode=0
+- Ref. 24 India Code DPDP Act: https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf
+- Ref. 25 MeitY DPDP Rules and corrigendum: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa
+- Ref. 26 RBI 2026 fraud directions: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13641
+- Ref. 27 NICE Actimize: https://www.niceactimize.com/anti-money-laundering
+- Ref. 28 SAS AML: https://www.sas.com/en_in/software/anti-money-laundering.html
+- Ref. 29 Fenergo: https://www.fenergo.com/transaction-monitoring
+- Ref. 30 Gazette commencement notification: https://egazette.gov.in/WriteReadData/2025/267647.pdf
+- Ref. 31 RBI KYC Second Amendment: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx?Id=13763
+- Ref. 32 RBI KYC Amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
+
+### Bibliography status after this pass
+
+All 32 bibliography entries now have a source identity/metadata review recorded, but **not all 32 have equally strong publisher-level metadata corroboration**. Refs. 1–17 were checked as described above; ref. 2 still needs a direct publisher landing-page confirmation. Refs. 18–26 and 30–32 were checked against official legislation/regulator sources. Refs. 27–29 are vendor-authored product descriptions. Therefore R2-10/E3 can be upgraded from “not yet audited” to **partly verified; final DOI/venue/page-field sweep and ref. 2 publisher confirmation pending**, but should not be called fully closed.
+
+### Required exact-title correction
+
+Ref. 16 in the manuscript v14 shortened the publisher's article title. The full title is “An Ontology-Driven Graph RAG for Legal Norms: A Hierarchical, Temporal, and Deterministic Approach.” The working manuscript v15 corrects this exact title. The v15 DOCX is supplied separately in the conversation; it is not yet publisher-template certified.
