@@ -390,3 +390,22 @@ The remaining work is no longer simply “find the section number”. It require
 6. Final manuscript v16 PDF render, publisher template/page-limit check, author proofreading and institutional similarity/AI reports.
 
 This ledger intentionally does not close R1h, R1e, R1b, R1g, R2-6, R2-10/E3/E4, R1j/R2-4/E5, E2 or E8 based only on offline documentation.
+
+
+### Latest-head CI and automated anchor audit — commit 61d3a406 — 11 December 2026
+
+Both configured GitHub Actions workflows completed successfully on the latest head commit `61d3a406f4e0731dbcc76e15cfed7ad9d3dec0d9`:
+
+- API request validation workflow run 48635071739: **success**. Dependency installation, backend compileall and request/schema regression test step all completed successfully. The pytest command includes `data/eval/test_regulatory_gold_rubric.py`, so the new 51-ID rubric structural test is included in this passing job.
+- Automated regulatory anchor audit workflow run 48635071824: **success**. Generated 63 questions (57 enabled, 6 out-of-corpus), ran the 71-row anchor audit and uploaded artifact `complianceiq-anchor-audit` (artifact ID 16449879161, SHA-256 `fb5326e2147794a393d5f83fddc6c3955526740dd9517151b26f235afb75209a`).
+
+**Important: green workflow status is not equivalent to anchor validation passing.** The report-only diagnostic logged 21 unmatched phrases: all 20 current KYC anchors lack a separately versioned 2025 source corpus label; one superseded KYC phrase (K08) did not match the historical text. The independent 71-row heuristic audit reported:
+- EXACT_MATCH_HEURISTIC_PASS: 29
+- VERSION_AMBIGUOUS_MATCH: 21
+- ANCHOR_NOT_FOUND: 13
+- VERSION_AMBIGUOUS_REVIEW: 6
+- LOW_QUESTION_OVERLAP_REVIEW: 2
+- exact-match records: 58
+- human semantic validation: NOT PERFORMED
+
+Interpretation: the workflow and structural tests pass, but the anchor audit expressly reports unresolved version ambiguity and missing anchors. It must not be represented as 51/51 regulatory anchor correctness. This materially confirms the KYC corpus provenance blocker. No live retrieval store was accessed or changed.
