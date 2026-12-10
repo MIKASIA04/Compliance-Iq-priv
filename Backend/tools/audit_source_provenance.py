@@ -108,7 +108,11 @@ def audit(regulations_dir: Path, chunks_path: Path, manifest_path: Path) -> dict
         if not source:
             chunk_issues.append(f"chunk {index} has no source label")
         if not chunk.get("section"):
-            chunk_issues.append(f"chunk {index} has no section/page locator")
+            chunk_issues.append(f"chunk {index} has no section label")
+        if not any(chunk.get(field) for field in ("page", "paragraph", "section_locator")):
+            chunk_issues.append(f"chunk {index} has no page/paragraph locator")
+        if not any(chunk.get(field) for field in ("document_id", "source_id", "regulation_id")):
+            chunk_issues.append(f"chunk {index} has no immutable document/source ID")
         if not chunk.get("text"):
             chunk_issues.append(f"chunk {index} has no text")
 
