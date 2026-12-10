@@ -5,7 +5,7 @@
 **Base identifier:** RBI/DOR/2025-26/169; DOR.AML.REC.No.88/14.01.002/2025-26  
 **Issued:** 2025-11-28  
 **Official consolidated page:** https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141  
-**RBI page snapshot observed by this audit:** the accessible live HTML currently labels the page “Updated as on December 29, 2025”. A Previous Versions link exists, and separate RBI amendment notifications dated 18 September and 27 November 2026 have been identified. The accessible HTML snapshot therefore cannot, by itself, be represented as a fully consolidated November 2026 text.  
+**RBI consolidated page:** Updated as on November 27, 2026. RBI's Previous Versions page exposes the September 18, 2026 edition as a historical snapshot. The current RBI page's live search-indexed header confirms the November 27, 2026 consolidated version.  
 **Scope:** K01–K20 only, from the current KYC set in `Backend/data/eval/make_questions.py`.
 
 ## Audit status
@@ -53,6 +53,12 @@ The base Directions were issued on 28 November 2025 and state that they take eff
 
 The RBI consolidated history records a 29 December 2025 amendment. It must be treated as a separate amendment event in provenance metadata, even where the current consolidated text is read as a single document.
 
+### 29 December 2025 amendment
+
+The **Commercial Banks – Know Your Customer Amendment Directions, 2025**, RBI/2025-26/166, DOR.AML.REC.370/14.01.002/2025-26, dated 29 December 2025, inserted an explanation after paragraph 65(10) clarifying responsibility for CKYCR uploads/downloads. The last RE that uploads or updates the record remains responsible for identity/address verification; a bank relying on current compliant CKYCR records need not re-verify identity/address, but remains responsible for the other CDD requirements. This is relevant context for CKYCR and must be retained in version-aware answer evidence.
+
+Official source: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13242&Mode=0
+
 ### 18 September 2026 amendment
 
 The **Commercial Banks – Know Your Customer Amendment Directions, 2026**, RBI/2026-27/257, DOR.AML.REC.226/14.01.002/2026-27, dated 18 September 2026, substituted paragraph 5(1)(v) (Certified Copy) and extended the specified certified-copy facility to Foreign Portfolio Investors. It came into force immediately. It does not amend the substantive clauses used by K01–K20, but it is part of the source's version lineage.
@@ -74,7 +80,7 @@ The November amendment inserts alphanumeric clauses (e.g. (via), (viia)) rather 
 3. The broader 180-entry matrix remains a separate research inventory and must not be described as the source corpus for these 20 anchors.
 4. The base Directions came into effect on the day they were placed on RBI's official website. Later amendments have their own commencement terms.
 5. The low-risk KYC temporary accommodation in paragraph 42(2) references 30 June 2026. As at this audit date (11 December 2026), that date has passed; do not imply the temporary extension remains open.
-6. The accessible HTML snapshot is labelled 29 December 2025. Until a post-amendment consolidated artifact is downloaded and hashed, the 2026 amendment events must be maintained as overlays rather than assumed to be embedded in that snapshot.
+6. RBI's current consolidated page is labelled updated on 27 November 2026. The original source PDF and amendment artifacts still need to be downloaded, hashed and archived independently for a reproducible corpus snapshot.
 7. Exact phrase presence and provision location do not establish semantic sufficiency, legal applicability to every institution, retrieval quality or answer completeness.
 
 ## Paper-ready scope statement
@@ -85,9 +91,10 @@ The November amendment inserts alphanumeric clauses (e.g. (via), (viia)) rather 
 
 - Official RBI consolidated page: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141
 - RBI Previous Versions record (18 September 2026 edition): https://www.rbi.org.in/scripts/NotificationPreVersion.aspx?Histid=319&id=13141
+- Official 29 December 2025 amendment: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13242&Mode=0
 - Official 18 September 2026 amendment: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13699&Mode=0
 - Official 27 November 2026 second amendment: https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx/Scripts/BS_CircularIndexDisplay.aspx?Id=13763
-- The accessible RBI live master-direction page explicitly displays “Updated as on December 29, 2025”. Separate 18 September and 27 November 2026 amendment notifications are linked above; a full post-amendment consolidated source artifact has not yet been archived.
+- RBI's current master-direction page is identified as “Updated as on November 27, 2026”; its previous-version page exposes the September 18, 2026 snapshot. The 29 December 2025 CKYCR amendment and later amendments are listed separately above.
 - A downloaded source PDF, SHA-256 digest and archived retrieval timestamp have not been recorded in this change.
 - No Neo4j connection, graph query, graph write or migration was performed.
 - No ChromaDB connection, query, rebuild or collection mutation was performed.
