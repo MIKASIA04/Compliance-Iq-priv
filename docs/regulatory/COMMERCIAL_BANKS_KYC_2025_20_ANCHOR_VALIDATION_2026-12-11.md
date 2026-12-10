@@ -173,3 +173,30 @@ The previous ledger phrase “15 candidate/context-pending mappings” must ther
 ## K07 provision-location reconciliation
 
 The table entry for K07 is corrected: the **definition** of Designated Director is in Chapter I, paragraph 5(1)(vii); Chapter X, paragraph 14(1)–(3) contains the designation, Board nomination, FIU-IND notification and restrictions. Earlier wording that listed only paragraph 14 as the definition location conflated the definition with the operative designation provisions. The question/answer evaluation should preserve that distinction.
+
+
+## Final seven KYC provision text checks — 11 December 2026
+
+The remaining seven KYC anchors in the 20-question subset were checked against the official RBI page text:
+
+| Anchor | Official provision and source text | Context requirement |
+|---|---|---|
+| K01 | Chapter I, paragraph 5(2)(xvi): V-CIP is an alternative method by which an authorised bank official conducts customer identification with facial recognition and CDD; it involves a seamless, secure, live, informed-consent audio-visual interaction, independent verification and an audit trail. Paragraphs 26–27 set the operational standards. | A definition-only answer is not a full process answer. Preserve both the definition and process controls; do not over-reduce the gold passage to “facial recognition”. |
+| K06 | Chapter I, paragraph 5(1)(xvii): Principal Officer means the bank's nominated officer at management level responsible for furnishing information under Rule 8 of the PML Rules. Chapter X, paragraph 15 separately details responsibilities and notification. | Keep the definition separate from the broader duties in paragraph 15. |
+| K07 | Chapter I, paragraph 5(1)(vii): Designated Director includes the Managing Director or a whole-time Director duly authorised by the Board. Chapter X, paragraph 14 covers Board nomination, notification to FIU-IND/RBI and the prohibition on nominating the Principal Officer. | The earlier location correction is confirmed. A complete answer may need both definition and designation rules, but they are distinct provisions. |
+| K11 | Chapter I, paragraph 5(2)(x): non-face-to-face customers open accounts without visiting the bank branch/offices or meeting bank officials. | Retain both alternatives. Do not conflate this definition with the separate EDD measures for non-face-to-face onboarding in paragraph 44. |
+| K16 | Chapter I, paragraph 5(1)(xix) defines a Small Account by reference to Rule 9(5) of the PML Rules; paragraph 28 sets operating limits: annual credits ₹1 lakh, monthly withdrawals/transfers ₹10,000, balance ₹50,000 (with specified exception), and further conditions including 12-month initial operation and conditional extension. | The question must specify whether it asks for definition or operational limits. A bare cross-reference is not a complete answer. |
+| K18 | Chapter I, paragraph 5(1)(vi): CKYCR is an entity defined under Rule 2(1) of the PML Rules to receive, store, safeguard and retrieve KYC records in digital form. Paragraph 65 covers bank upload/sharing procedures. | Keep the definition distinct from CKYCR upload timing and bank obligations under paragraph 65. |
+| K19 | Chapter V, paragraph 22(1)–(5): bank may rely on third-party CDD only subject to obtaining records, availability of copies, supervision/compliance measures and jurisdictional risk conditions; paragraph 22(5) retains ultimate responsibility with the bank. | The gold answer must include both the reliance conditions and ultimate responsibility, not only the final sentence. |
+
+Official current-page lines supporting these mappings are visible in RBI's page text at:
+- Definitions and scope: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141
+- Current-page text includes paragraphs 5(1)(vi), 5(1)(vii), 5(1)(xvii), 5(1)(xix), 5(2)(x), 5(2)(xvi), paragraph 22 and paragraph 28.
+
+### KYC source-check tally
+
+All 20 KYC provision locations now have a targeted official-source text check or mapped source passage recorded in this audit. This means **20/20 provision-location checks are documented**. It does **not** mean all 20 question/answer pairs have passed full semantic evaluation: the gold answer elements, benchmark wording, and exact edition-specific corpus evidence still require review. Human legal/semantic sign-off remains pending.
+
+### Critical unresolved version/provenance blocker
+
+The checked-in retrieval corpus continues to use a generic KYC source label for both historical 2016 and current 2025 text. This prevents a reproducible claim that a retrieved passage belongs to the intended edition. No live corpus repair, ChromaDB rebuild, Neo4j operation, benchmark mutation or source-artifact replacement was performed. The corpus provenance issue remains an implementation blocker distinct from these offline source-location checks.
