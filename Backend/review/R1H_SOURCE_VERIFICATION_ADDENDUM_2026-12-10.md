@@ -17,33 +17,21 @@ The companion `R1H_71_ROW_SOURCE_VERIFICATION.csv` preserves all original audit 
 
 ## KYC — entity scope is the blocking data-quality issue
 
-The audit's questions do not identify an institution type, while the expected source label is generic (`rbi_kyc_2016` / `rbi_kyc_2025`). RBI has separate 2025 KYC directions for each regulated-entity class. The current-version anchors therefore cannot be assigned a unique applicable document until the question/test case supplies an entity type or the test is expanded into entity-specific variants.
+The audit's questions do not identify an institution type, while the expected source label is generic (`rbi_kyc_2016` / `rbi_kyc_2025`). RBI has separate 2025 KYC Directions for each regulated-entity class. The current-version anchors therefore cannot be assigned a unique applicable document until the question/test case supplies an entity type or the test is expanded into entity-specific variants.
 
-Candidate RBI source documents:
-
-| Entity | Document ID | RBI source |
-|---|---|---|
-| Commercial Banks | `rbi_kyc_commercial_banks_2025` | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141 |
-| Small Finance Banks | `rbi_kyc_sfb_2025` | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13109 |
-| Payments Banks | `rbi_kyc_payments_banks_2025` | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13090 |
-| Local Area Banks | `rbi_kyc_lab_2025` | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13064 |
-| Regional Rural Banks | `rbi_kyc_rrb_2025` | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13040 |
-| All India Financial Institutions | `rbi_kyc_aifi_2025` | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12969 |
-| Urban Co-operative Banks | `rbi_kyc_ucb_2025` | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014 |
-| Rural Co-operative Banks | `rbi_kyc_rcb_2025` | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12988 |
-| NBFCs | `rbi_kyc_nbfc_2025` | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12943 |
-
-RBI's Commercial Banks, SFB and LAB KYC pages were surfaced as updated as of 27 November 2026. Do not copy that update date to the other six documents without checking their current RBI pages. The current 2016 KYC document is a historical comparator, not a universal current source. For each K01–K20 current anchor, capture the exact paragraph from the applicable current document and its amendment history.
+The nine candidate instruments are recorded in the companion 71-row CSV with their RBI source URLs. The RBI Master Directions index is the authoritative discovery page: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx. It currently lists entity-specific 2025 KYC directions; for example, Commercial Banks and SFBs are shown as updated on 29 December 2025, not November 2026. Do not carry forward the prior draft's unverified 27 November 2026 update-date claims. Verify the current page and previous-version history separately for each entity.
 
 Row-level guidance:
-- K01: current V-CIP anchor needs exact paragraph extraction; the audit's current candidate was not found by the chunk matcher.
+- K01: current V-CIP anchor needs exact paragraph extraction from the selected entity's current direction; the audit's current candidate was not found by the chunk matcher.
 - K02–K04: beneficial-owner definitions and thresholds must be checked in the chosen entity's instrument.
 - K05: PEP relationship option is conditional; include the additional due-diligence safeguards in the answer/anchor context.
-- K06–K07: current Principal Officer / Designated Director definitions were not found by exact chunk matching; record exact current paragraph.
+- K06–K07: current Principal Officer / Designated Director definitions need exact paragraph extraction.
 - K08: phrase the prohibition as no correspondent relationship with a shell bank; do not generalise it to every kind of relationship.
-- K09/K20: distinguish low-risk 10-year, medium-risk 8-year and high-risk 2-year periodic updation.
+- K09/K20: distinguish low-risk 10-year, medium-risk 8-year and high-risk 2-year periodic updation, and verify the relevant direction's exact provision.
 - K10–K19: source text may be present even where the automated chunk match failed; verify exact current paragraph and entity applicability rather than treating not-found as a legal failure.
-- K16: the current Commercial Banks direction refers to small accounts in paragraph 28; the legacy paragraph 23 is not a safe current reference.
+- K16: the current Commercial Banks direction's small-account paragraph should be checked against the current version rather than carrying forward the legacy paragraph number.
+
+**Closure blocker:** the audit question set needs an explicit entity type. Without it, no unique current KYC source/version can be assigned. A broad “all entities” claim would require entity-specific variants and source checks for every category.
 
 ## PMLA — section map and corrections
 
@@ -99,15 +87,15 @@ The audit may say the statutory text matches. It must not say that the not-yet-c
 
 ## Fraud Risk Management Directions — 2026 source coverage
 
-The existing runtime registry contains 2026 records for Commercial Banks, Regional Rural Banks and All India Financial Institutions. The prior audit notes indicate that RBI issued additional 2026 fraud-risk directions for other regulated-entity categories. The current review has **not independently retrieved and checked every additional instrument's exact notification ID, scope and repeal clause**; therefore this addendum does not provide guessed IDs or create additional succession edges.
+The RBI Master Directions index confirms 2026 Fraud Risk Management Directions dated 31 July 2026 for all nine categories represented by the repository's entity model: Commercial Banks, Small Finance Banks, Payments Banks, Local Area Banks, Regional Rural Banks, Urban Co-operative Banks, Rural Co-operative Banks, All India Financial Institutions and Non-Banking Financial Companies. The official index lists each instrument under its entity category: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx
 
-Before expanding the registry, retrieve each applicable 2026 instrument from RBI's official Master Directions / Notifications index, then record its exact title, notification ID, publication/effective date, entity scope, source URL, relevant repeal/supersession clause, paragraph references, retrieval timestamp and SHA-256. In particular, preserve the limited applicability definition for NBFCs rather than applying an instrument to every NBFC.
+This confirms that the previous claim of nine categories was correct, but the earlier draft's individual notification IDs were not all independently verified and should not be copied into the registry from that table. Use the official index links to capture the exact RBI instrument URL, title, reference number and applicability clause for each category.
 
-Do not add a `SUPERSEDES` relationship merely because a 2026 direction exists. Add one only where the instrument's text establishes supersession/repeal of the 2024 direction for that entity class. Until this evidence is recorded, the three currently represented classes are the only ones the registry can claim to model.
+The runtime registry currently models only Commercial Banks, RRBs and AIFIs. The remaining six category records are missing. Do not add a `SUPERSEDES` edge merely because a 2026 direction exists: check each new instrument's applicability and express repeal/supersession clause against the 2024 instrument first. Preserve the defined NBFC scope in its 2026 instrument rather than applying it to every NBFC.
 
 ## What can be reported as complete
 
-- The 71-row artifact has been inspected and a row-level correction/provenance ledger prepared.
+- The 71-row artifact has been inspected and a row-level correction/provenance ledger prepared; the ledger explicitly retains unresolved items.
 - PMLA P11's 180-day rule and its stay-period qualification are confirmed.
 - PMLA P03 retention periods are separated correctly.
 - DPDP statutory text and staged commencement dates are mapped.
@@ -115,10 +103,10 @@ Do not add a `SUPERSEDES` relationship merely because a 2026 direction exists. A
 
 ## Remaining closure gates
 
-1. Add institution type to KYC evaluation questions or create entity-specific variants; then fill exact paragraph, update date and provenance for each current KYC anchor.
+1. Decide and encode the KYC entity scope in the evaluation questions (or create nine entity-specific variants); then verify exact paragraphs, latest update dates and provenance.
 2. Resolve PMLA P04 against the official Gazette commencement and operative consolidated text.
 3. Correct PMLA P06 anchor wording.
-4. Retrieve and verify the additional 2026 fraud source instruments and their exact scope/repeal clauses before adding records or succession edges.
+4. Extract the remaining six 2026 fraud instruments from the RBI index, verify their scope/repeal clauses and add source records; only then add succession edges.
 5. Record source-file hashes and retrieval timestamps for every instrument; current registry metadata still has pending hashes/timestamps.
 6. Have a qualified human reviewer sign off on legal interpretation. Automated retrieval and this desk-level source check are not that sign-off.
 
