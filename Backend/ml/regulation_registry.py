@@ -209,8 +209,14 @@ def validate_registry():
             errors.append(f"{key}: key/document_id mismatch")
         if not record.get("official_title") or not record.get("source_url", "").startswith("https://"):
             errors.append(f"{key}: missing title or HTTPS source")
-        scope = set(record.get("entity_scope", ()))
-        excluded = set(record.get("excluded_entities", ()))
+        raw_scope = tuple(record.get("entity_scope", ()))
+        raw_excluded = tuple(record.get("excluded_entities", ()))
+        scope = set(raw_scope)
+        excluded = set(raw_excluded)
+        if len(raw_scope) != len(scope):
+            errors.append(f"{key}: duplicate entity scope entry")
+        if len(raw_excluded) != len(excluded):
+            errors.append(f"{key}: duplicate excluded entity entry")
         if not scope:
             errors.append(f"{key}: empty entity scope")
         if scope & excluded:
@@ -230,6 +236,9 @@ def validate_registry():
         if (parsed_dates.get("effective_from") and parsed_dates.get("publication_date")
                 and parsed_dates["effective_from"] < parsed_dates["publication_date"]):
             errors.append(f"{key}: commencement precedes publication")
+        if (parsed_dates.get("updated_as_of") and parsed_dates.get("publication_date")
+                and parsed_dates["updated_as_of"] < parsed_dates["publication_date"]):
+            errors.append(f"{key}: update date precedes publication")
         for provision in record.get("provision_effectivity", ()):
             try:
                 default_date = _date(provision["default_effective_from"])
@@ -257,7 +266,10 @@ def validate_registry():
         if not successor or not predecessor:
             errors.append("succession relationship references unknown document")
             continue
-        rel_scope = set(rel.get("entity_scope", ()))
+        raw_rel_scope = tuple(rel.get("entity_scope", ()))
+        rel_scope = set(raw_rel_scope)
+        if len(raw_rel_scope) != len(rel_scope):
+            errors.append("succession relationship has duplicate entity scope")
         if not rel_scope:
             errors.append("succession relationship has empty entity scope")
         if not rel_scope.issubset(ENTITY_TYPES):
