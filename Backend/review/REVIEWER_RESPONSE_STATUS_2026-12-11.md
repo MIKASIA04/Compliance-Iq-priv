@@ -30,7 +30,7 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 | R2-7 | Addressed — layout observed | Current v12/v13 review copy renders to 13 A4 pages, single-column in LibreOffice. Publisher template and page-limit compliance still need confirmation. |
 | R2-8 | Addressed | Manuscript v12/v13 contains 32 numbered references; all 32 have in-text numeric citations and the citation scan found no out-of-range numeric citation. See the v12 consistency audit. |
 | R2-9 | Addressed | Embedded figures inspected; image dimensions range from 1,030 to 3,269 pixels on the longer dimension. |
-| R2-10 | Partly addressed | Bibliography contains 26 entries; all 26 have in-text citations. Source-by-source DOI/page-range/volume/issue validation remains. |
+| R2-10 | Partly addressed — source audit completed, final style/author confirmation pending | Current manuscript v16 contains 32 references; all 32 have in-text citations. A source record has been checked for each entry in `MANUSCRIPT_V12_BIBLIOGRAPHY_CONSISTENCY_AUDIT_2026-12-11.md`, including direct Elsevier confirmation for ref. 2. Source types are distinguished (publisher, proceedings/arXiv, official government instrument, vendor-authored product page). Remaining boundary: final author/style confirmation and legal-claim review; bibliographic checks do not establish legal correctness. |
 
 ## Editor requirements
 
@@ -38,7 +38,7 @@ Status applies to the current reviewer-revision manuscript, not to a merged soft
 |---|---|---|
 | E1 | Addressed | Mendeley DOI, released archive URL and SHA-256 included. |
 | E2 | Partly addressed | Architecture, feature mapping, thresholds and dependencies described; exact final runtime versions and final live corpus chunk counts need confirmation. |
-| E3 | Partly addressed | 26 references included; all are cited in text. Final DOI, venue, volume/issue and page/article-number validation remains. |
+| E3 | Partly addressed — source audit completed with qualifications | Source identity/metadata checks are recorded for all 32 current references. Ref. 2 is now confirmed against the Elsevier landing page; refs. 27–29 are vendor-authored sources, refs. 4 and 8 use their primary arXiv/proceedings records, and regulatory instruments are checked against official government records. Final publisher-style and legal proposition checks remain separate. |
 | E4 | Partly addressed | No unnecessary author self-citation identified; source validity still needs final verification. |
 | E5 | Partly addressed | Technical editing completed; final author proofreading remains. |
 | E6 | Addressed | Equations and tables are editable Word content. |
@@ -342,3 +342,8 @@ A source-level audit record has now been added for all 32 numbered references in
 - Ref. 25's corrigendum is clarified in v16 as notification dated 10 December 2025 and Gazette publication dated 11 December 2025.
 
 R2-8 remains closed for citation coverage (32/32 bibliography entries cited). R2-10/E3 can be described as **bibliography source-check completed with explicit exceptions**, but should remain partly addressed until the ref. 2 direct publisher check is complete and the author confirms final formatting/style. This audit is not legal sign-off. The v16 DOCX is the current working copy; it has not yet been rendered to a fresh PDF or approved by the authors/publisher.
+
+
+### Bibliography audit closure update — v16 — 11 December 2026
+
+The audit now contains source-check records for all 32 references in manuscript v16. Reference 2's prior exception was resolved using the direct Elsevier ScienceDirect landing page and a Bournemouth University repository record. Ref. 16's exact publisher title was corrected in manuscript v15; the DPDP corrigendum notification/publication-date distinction was clarified in v16. The bibliography source audit is therefore complete at the identity/metadata level with source-type qualifications. R2-10 and E3 remain marked partly addressed only because final style conformance, author acceptance, and claim-level legal correctness are not established by a metadata audit. This update does not alter the overall reviewer checklist tally.
