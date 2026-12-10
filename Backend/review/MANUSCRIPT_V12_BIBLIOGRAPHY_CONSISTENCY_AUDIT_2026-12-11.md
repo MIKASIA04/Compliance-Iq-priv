@@ -74,3 +74,25 @@ Sources:
 ### Tally
 
 Refs. **1, 2, 3, 6, 9 and 10** now have recorded metadata checks (6/32). Ref. 2 still merits a final direct publisher-page check; its record in the first pass was an aggregated bibliographic source. This audit does not close R2-10/E3. References 4–5, 7–8 and 11–32 remain to be individually checked.
+
+
+## Publisher/proceedings metadata audit — refs. 4, 5, 7 and 8 — 11 December 2026
+
+| Ref. | Verified metadata | Result |
+|---|---|---|
+| 4 | Weber, Domeniconi, Chen, Weidele, Bellei, Robinson and Leiserson; title; arXiv:1908.02591; 31 July 2019; DOI 10.48550/arXiv.1908.02591 | Matches the arXiv record. It is a workshop/tutorial preprint and dataset paper; retain the arXiv citation rather than imply a journal publication. |
+| 5 | Cheng, Ye, Xiang, Ma, Zhang and Jiang; *IEEE Transactions on Knowledge and Data Engineering*, vol. 35, issue 12, pp. 12444–12457 (2023); DOI 10.1109/TKDE.2023.3272396 | Matches the University of Technology Sydney institutional repository and DBLP record. |
+| 7 | Ribeiro, Singh and Guestrin; KDD '16, 22nd ACM SIGKDD Conference, pp. 1135–1144 (2016); DOI 10.1145/2939672.2939778 | Matches conference metadata and DBLP. |
+| 8 | Lundberg and Lee; *Advances in Neural Information Processing Systems*, vol. 30 (NIPS 2017); official NeurIPS proceedings record | Matches the official NeurIPS paper record. The manuscript's citation is adequate; no page range is shown on the official landing page, so do not invent one. |
+
+Sources:
+- Ref. 4 arXiv: https://arxiv.org/abs/1908.02591
+- Ref. 5 University of Technology Sydney repository: https://opus.lib.uts.edu.au/handle/10453/175688
+- Ref. 5 DBLP: https://dblp.org/rec/journals/tkde/ChengYXMZJ23.html
+- Ref. 7 proceedings metadata: https://www.scienceopen.com/document?vid=6af721b2-9a79-498f-a94f-b42b0788a5fb
+- Ref. 7 DBLP: https://dblp.org/rec/conf/kdd/Ribeiro0G16.html
+- Ref. 8 official NeurIPS proceedings: https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html
+
+### Updated tally
+
+References **1, 2, 3, 4, 5, 6, 7, 8, 9 and 10** now have metadata checks recorded (10/32). Ref. 2's check still relies on an aggregated bibliographic record and needs direct publisher confirmation. Refs. 11–32 remain to be individually checked. These checks are evidence of bibliographic consistency, not a blanket guarantee that every field in all references is complete.
