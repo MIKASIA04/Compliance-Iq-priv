@@ -50,7 +50,7 @@ INSTRUMENTS = {
         "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13596",
         "reference_number": None, "source_file_sha256": None, "retrieved_at": None,
         "provenance_status": "source_audited; paragraph_and_hash_pending",
-    },,
+    },
     "rbi_fraud_sfb_2026": {
         "document_id": "rbi_fraud_sfb_2026", "family": "fraud_risk_management",
         "official_title": "RBI Fraud Risk Management Directions 2026 — Small Finance Banks",
