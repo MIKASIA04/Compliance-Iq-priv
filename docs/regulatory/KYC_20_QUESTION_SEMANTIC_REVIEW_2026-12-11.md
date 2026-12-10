@@ -21,28 +21,28 @@ This is an offline question-design review, not a legal opinion or human complian
 | K05 | Requirements for opening PEP accounts | Question is clear but the anchor is a generic option-to-establish phrase, not the operative safeguards. | Gold answer must include risk-management systems, source of funds/wealth, senior-management approval and enhanced ongoing monitoring; cover family members/close associates where the clause applies. |
 | K06 | Principal Officer definition | Question is clear. Current anchor is a paraphrase rather than a verbatim source string. | Use exact source quotation or store an explicit normalised/paraphrase mapping; gold answer should retain management-level nomination and Rule 8 reporting responsibility. |
 | K07 | Designated Director definition | Question is clear. Anchor paraphrases the bank-specific wording. | Preserve the statutory/board-authorisation detail in the definition; do not score a generic “compliance officer” answer as sufficient. |
-| K08 | Shell-bank correspondent relationship | Current question says “regulated entity”, but this evaluation subset is specifically the Commercial Banks Directions. | Narrow wording to “Can a bank enter into or continue a correspondent relationship with a shell bank?” Score the prohibition and the adjacent respondent-bank control separately. |
+| K08 | Shell-bank correspondent relationship | Wording is now explicitly scoped to a Commercial Bank. | Current question is aligned; score paragraph 73(7) separately from the adjacent respondent-bank control in 73(8). |
 | K09 | Low-risk periodic KYC interval | Question is clear. Current anchor phrase contains both medium- and low-risk intervals. | Gold answer: at least once in every 10 years for low-risk customers, measured from account opening/last KYC update, subject to the full clause and applicable transitional text. Do not treat the temporary 30 June 2026 accommodation as an ongoing extension after that date. |
 | K10 | Monitoring accounts of marketing firms | Question is understandable but “marketing firms” should be tied to the actual clause wording and explanation. | Gold answer should state close monitoring and the associated indicators/explanation; avoid broadening it into a rule for every marketing business without context. |
 | K11 | Non-face-to-face customer definition | Question is clear. | Preserve both alternatives in the definition: no visit to branch/offices and no meeting with bank officials. |
 | K12 | Walk-in customer definition | Question is clear. | Require both absence of an account-based relationship and undertaking a transaction with the bank. |
 | K13 | When UCIC must be allotted | Question is broadly clear but the current anchor only states allotment while entering new relationships with individual customers. | Gold answer must reflect the full customer categories and paragraph 71 exception/option for walk-in or occasional customers; avoid an overbroad “every transaction” interpretation. |
 | K14 | Correspondent banking definition | Question is clear. | Retain the correspondent-to-respondent service relationship and examples where needed; distinguish the definition from controls on correspondent accounts. |
-| K15 | Section 12A WMD Act freeze order | Current question says “regulated entities”, which overstates the scope of this Commercial Banks-only evaluation source. | Narrow to “What must a bank do on receiving a Section 12A freeze order from the CNO?” Preserve the no-delay action and exact scope of the order. |
+| K15 | Section 12A WMD Act freeze order | Wording is now explicitly scoped to a Commercial Bank and identifies the CNO order. | Current question is aligned; preserve the no-delay action and distinguish paragraph 57(8) from bank-initiated prevention under 57(7). |
 | K16 | Small accounts | Question is too broad if the expected answer is only a cross-reference. | Ask for the definition and principal operating limits, or split into two questions. Gold answer should cover the paragraph 28 requirements, not merely say “see paragraph 28”. |
 | K17 | Batch transfer definition | Question is clear. | Preserve the multiple individual wire transfers, same financial institution(s), and potentially different persons aspects of the definition. |
 | K18 | CKYCR definition | Question uses the common name but should explicitly expand the acronym. | Gold answer should identify the Central KYC Records Registry and its receive/store/safeguard/retrieve functions under the Rules. |
 | K19 | Ultimate CDD/EDD responsibility on third-party reliance | Question is clear. | Score the ultimate bank responsibility together with the conditions on third-party reliance in paragraphs 22(1)–(4); do not treat the isolated sentence as the entire rule. |
-| K20 | Periodic updation and high-risk frequency | Wording is ambiguous: “Which account holders may be subject to periodic KYC updation” suggests a category question, while the second half asks only the high-risk interval. | Rewrite narrowly as “At what minimum interval must a bank periodically update KYC for high-risk customers?” Gold answer: at least once every two years, from account opening/last KYC updation, with the full risk-based context. |
+| K20 | High-risk periodic KYC interval | The question has been narrowed to ask only the minimum interval for high-risk customers. | Use the high-risk two-year interval; retain medium-/low-risk intervals only as labelled context, not as the answer to this question. |
 
 ## Recommended wording changes (do not silently alter the benchmark)
 
-The following are question-quality corrections for approval before changing the frozen evaluation set:
+The following question-quality corrections have been applied to the working generator branch as a proposed revised set; they are not merged into the frozen benchmark:
 
-- **K08:** replace “regulated entity” with “bank” to match the Commercial Banks-only source scope.
-- **K15:** replace “regulated entities” with “bank” and name the CNO as the issuing authority in the question.
+- **K08:** now says “Commercial Bank” to match the source scope.
+- **K15:** now says “Commercial Bank” and names the CNO order.
 - **K16:** either ask for the definition plus operational limits or split the question; a bare paragraph cross-reference is not a meaningful answer.
-- **K20:** ask only for the minimum periodic KYC updation interval for high-risk customers.
+- **K20:** now asks only for the minimum periodic KYC updation interval for high-risk customers.
 
 Do not change the original questions or gold answers in place without versioning the evaluation set. Preserve the original 57-question evaluation protocol and record any revised questions as a new version with a documented mapping.
 
@@ -58,7 +58,7 @@ Do not change the original questions or gold answers in place without versioning
 ## Current disposition
 
 - 20 question strings inspected from the checked-in generator.
-- 4 question wording risks identified (K08, K15, K16, K20).
+- K08, K15 and K20 wording risks have been corrected in the proposed generator; K16 remains a material answer-scope issue because its anchor is only a paragraph cross-reference.
 - Multiple anchors need richer gold-answer criteria even where the question itself is acceptable.
 - No benchmark question, source corpus, registry, graph, vector collection, dataset or model was changed.
 - Human legal/semantic review remains pending.
@@ -90,3 +90,10 @@ The Designated Director **definition** is in Chapter I, paragraph 5(1)(vii). Cha
 - The full 20-question semantic review remains preliminary desk review. Human legal/semantic sign-off is still pending.
 - The generic KYC source label in the live corpus still prevents reliable 2016-vs-2025 version attribution. No corpus repair or rebuild was performed.
 - No benchmark questions or gold answers were edited in place; suggested wording changes remain proposals for a separately versioned evaluation set.
+
+
+## Proposed-generator sync — 11 December 2026
+
+The working question generator now reflects the Commercial Banks-only scope for K08 and K15 and the narrowed high-risk-only wording for K20. These are proposed revisions on the draft branch, not changes to the frozen benchmark on main. Structural regression tests assert the K08/K15 scope and K09/K20 interval separation.
+
+K16 remains unresolved at answer-evidence level: its current question asks what small accounts are, but the stored lexical anchor only points to paragraph 28. The proposed gold rubric expects the definition and operational limits (including balance, credit, withdrawal and time limits). Do not mark K16 answer-evidence complete until the exact current paragraph 28 text is preserved in the offline source snapshot and a complete evidence span is recorded.
