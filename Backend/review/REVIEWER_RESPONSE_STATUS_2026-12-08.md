@@ -128,3 +128,16 @@ A separate evidence note was added in PR #47:
 - This source-location work does not close the human legal/semantic review, 53-anchor review, or live 57-question retrieval evaluation. No live Neo4j/Chroma/Groq evaluation is claimed.
 
 **R1h remains partly addressed.** Entity-specific regulatory registry completeness and graph implementation remain outside this change. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifact, or frontend asset was modified.
+
+
+## KYC anchor phrase-audit reconciliation — 11 December 2026
+
+PR #47 now includes a further cross-check between the K01–K20 provision-location register and the checked-in `Backend/results/ANCHOR_AUDIT_TRIAGE_REPORT.md`.
+
+- The 71-record phrase audit remains a lexical diagnostic (28 heuristic passes, 21 version-ambiguous matches, 13 not-found phrase records, 6 version-ambiguous reviews, 3 low-overlap reviews), not an accuracy score.
+- Twelve current KYC phrase records are not found in the mapped chunk text (K01, K06, K07, K08, K09, K10, K11, K12, K13, K15, K16 and K19). K08 also has a separately not-found historical comparator phrase. This does not mean those provisions are absent from the RBI instrument.
+- KYC chunk provenance remains unresolved because the current source label cannot distinguish the 2016 and 2025 editions. A lexical match cannot establish edition correctness.
+- The new note identifies the exact question-level caveats and source-extraction checks required before anchor wording is changed. No anchor strings were silently rewritten to force a phrase match.
+- No corpus extraction allow-list, ChromaDB collection, Neo4j graph, IFCB-10K, external dataset, model/SHAP artifact or frontend asset was changed.
+
+**R1h remains partly addressed; R1e remains open/blocked.** The 20 provision locations are mapped, but human legal/semantic review, immutable edition-specific source artifacts, and live 57-question passage-level retrieval evaluation remain outstanding.
