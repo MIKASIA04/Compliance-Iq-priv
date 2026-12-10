@@ -50,7 +50,7 @@ def run_evaluation(graph_mode):
     from ml.chatbot import answer_question
     results = []
     mode_name = "GraphRAG" if graph_mode else "Flat RAG"
-    print("\\n" + "=" * 80)
+    print("\n" + "=" * 80)
     print(f"{mode_name} EVALUATION")
     print("=" * 80)
     for index, item in enumerate(QUESTIONS, start=1):
@@ -65,12 +65,12 @@ def run_evaluation(graph_mode):
                 selected = citations[0]
             exists, current, relevant, all_three = evaluate_citation(selected, expected_id, graph_mode)
             row = {"exists": exists, "current": current, "relevant": relevant, "all_three": all_three}
-            print(f"\\n[{index:02d}] {question}")
+            print(f"\n[{index:02d}] {question}")
             print(f"Expected: {expected_id}")
             print(" | ".join(f"{key}={value}" for key, value in row.items()))
             print("Citation:", selected if selected else "NONE")
         except Exception as exc:
-            print(f"\\n[{index:02d}] {question}\\nERROR: {exc}")
+            print(f"\n[{index:02d}] {question}\nERROR: {exc}")
             row = {"exists": 0, "current": 0, "relevant": 0, "all_three": 0}
         results.append(row)
     return results
@@ -79,7 +79,7 @@ def percentage(results, key):
     return sum(row[key] for row in results) / len(results) * 100 if results else 0.0
 
 def print_summary(flat_results, graph_results):
-    print("\\n" + "=" * 80)
+    print("\n" + "=" * 80)
     print("LEGACY CITATION QUALITY SUMMARY — NOT VALID FOR MANUSCRIPT UNTIL RE-BASELINED")
     print("=" * 80)
     for label, key in [("Citation exists", "exists"), ("Current-version identified", "current"),
