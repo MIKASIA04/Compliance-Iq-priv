@@ -409,3 +409,12 @@ Both configured GitHub Actions workflows completed successfully on the latest he
 - human semantic validation: NOT PERFORMED
 
 Interpretation: the workflow and structural tests pass, but the anchor audit expressly reports unresolved version ambiguity and missing anchors. It must not be represented as 51/51 regulatory anchor correctness. This materially confirms the KYC corpus provenance blocker. No live retrieval store was accessed or changed.
+
+
+### Corrected KYC audit and RBI page-date reconciliation — 11 December 2026
+
+The 71-row automated audit was corrected so the generic historical `Rbi Kyc Master Direction` label is eligible only for the 2016 comparator and cannot satisfy a 2025 current-edition lookup. On commit `3571777e`, the corrected audit reported 29 heuristic exact-match passes, 20 missing current-version KYC source-corpus records, 14 version-ambiguous matches, 5 version-ambiguous reviews, 1 historical anchor not found, and 2 low-overlap reviews. Human semantic validation remains not performed. The audit workflow completed successfully and uploaded artifact ID `16451097931`; this is a successful execution of the diagnostic, not a semantic pass.
+
+A source-date inconsistency was found in the offline corpus builder: it incorrectly required the base RBI page header to say 27 November 2026. The base consolidated page header is 29 December 2025; later 18 September 2026 and 27 November 2026 instruments must be recorded as separate amendment overlays. The builder's input check and version metadata were corrected in commits `9f543635` and `0375e179`. This does not create or ingest the source PDF/text, and no live corpus was changed.
+
+Remaining for this subtask: retain the official base page/source bytes and SHA-256; preserve amendment PDFs/text and hashes separately; produce an explicit paragraph-level amendment overlay; compare all 20 anchors against the correct base plus relevant overlays; then rerun the offline builder and audit. The source builder is an isolated evaluation utility only.
