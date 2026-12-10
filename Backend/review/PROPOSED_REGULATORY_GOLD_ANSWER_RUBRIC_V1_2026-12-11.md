@@ -39,7 +39,7 @@ Scope: RBI Commercial Banks KYC Directions 2025 only. Do not generalise these cr
 | K17 | Batch transfer: multiple individual cross-border wire transfers from a single originator bundled in a batch file for transmission to beneficiaries; retain all defining elements. | “Several wire transfers” without single-originator/batch-file conditions. |
 | K18 | CKYCR receives, stores, safeguards and retrieves KYC records digitally; distinguish entity definition from bank upload/sharing obligations in paragraph 65. | Treating CKYCR as the bank's own database. |
 | K19 | Third-party CDD reliance subject to obtaining records, immediate availability of copies, regulated/supervised third party and jurisdictional risk conditions; ultimate responsibility remains with bank. | Only saying bank retains ultimate responsibility. |
-| K20 | Periodic KYC frequency: high risk at least every 2 years, medium risk every 8 years, low risk every 10 years, measured from account opening/last KYC updation as prescribed. | Mixing categories or omitting reference point. |
+| K20 | High-risk customers: periodic KYC updation at least once every 2 years, measured from account opening/last KYC updation as prescribed. Mention medium-/low-risk intervals only as clearly labelled context, not as substitutes for the requested high-risk interval. | Giving the 8-year or 10-year interval as the high-risk rule, or omitting the reference point. |
 
 ## B. PMLA — 15 proposed acceptance rubrics
 
@@ -112,3 +112,10 @@ Each item in a new benchmark version should carry:
 ## F. Preservation statement
 
 This is a proposed, versioned review artifact only. No existing benchmark question, anchor, gold answer, IFCB-10K file, external dataset, frozen model/SHAP artifact, frontend asset, ChromaDB collection, Neo4j graph or live corpus was changed.
+
+
+## KYC temporal source correction — 11 December 2026
+
+The official RBI Commercial Banks KYC master-direction page (ID 13141) displays **Updated as on November 27, 2026**, and the RBI Previous Versions page identifies the September 18, 2026 prior snapshot. The December 29, 2025 date is the first amendment instrument date, not the current consolidated-page date. See the official current page: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141 and the official prior-version page: https://www.rbi.org.in/scripts/NotificationPreVersion.aspx?Histid=319&id=13141.
+
+The K09 rubric asks only for the low-risk 10-year interval; paragraph 42(2)'s temporary accommodation is conditional and uses the later of 30 June 2026 or one year after the due date. The K20 rubric asks only for the high-risk 2-year interval. Do not grade either question as though it asks for all three risk bands. The 27 November 2026 Second Amendment is included in the current consolidated text, but its new SOP commencement remains 1 July 2027 or an earlier date selected by a bank.
