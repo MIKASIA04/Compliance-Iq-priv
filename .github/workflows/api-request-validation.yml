@@ -16,6 +16,8 @@ on:
       - "Backend/ml/test_evaluate_citations_safety.py"
       - "Backend/data/eval/make_questions.py"
       - "Backend/data/eval/test_question_set.py"
+      - "Backend/data/eval/test_regulatory_gold_rubric.py"
+      - "Backend/review/PROPOSED_REGULATORY_GOLD_ANSWER_RUBRIC_V1_2026-12-11.md"
       - "Backend/ml/test_graphrag_supersession.py"
       - "Backend/requirements-test.txt"
       - ".github/workflows/api-request-validation.yml"
