@@ -142,3 +142,29 @@ The current K09 and K20 anchor strings in `make_questions.py` should be reviewed
 The existing phrase-audit report says all KYC chunks use the generic source label `Rbi Kyc Master Direction`, making 2016 and 2025 source-edition matches indistinguishable. Consequently, even a phrase hit cannot be treated as evidence that the correct edition was retrieved. Do not alter extraction allow-lists, rebuild ChromaDB, or overwrite indexed corpora as part of this offline correction. First preserve the exact RBI source artifacts, assign immutable edition-specific source IDs, and test the metadata mapping on a separate snapshot.
 
 **Status after this cross-check:** the 20 provision locations are mapped; the KYC anchor phrase set is not fully validated. The report's 13 not-found records include 12 current KYC phrase entries (K01, K06, K07, K08, K09, K10, K11, K12, K13, K15, K16 and K19); this count is a phrase-level failure count, not 12 absent legal provisions.
+
+
+## Targeted official-text cross-check — additional KYC provisions — 11 December 2026
+
+A further read-only check was performed against the current RBI Commercial Banks KYC page and the September 18, 2026 previous-version page. The following current-page extracts directly support the mapped provision locations and key caveats:
+
+| Anchor | Current RBI text checked | Result and remaining semantic boundary |
+|---|---|---|
+| K08 | Paragraph 73(7): bank shall not enter into or continue a correspondent relationship with a shell bank; paragraph 73(8) separately prohibits respondent-bank accounts being used by shell banks. | Direct source text confirms the two distinct prohibitions. The benchmark question should be bank-scoped, not “regulated entity”. |
+| K09 | Paragraph 42(1) sets low-risk periodic KYC at least once every 10 years. Paragraph 42(2) refers to a temporary accommodation ending on 30 June 2026 or one year after due date, whichever is later. | Direct text confirms the 10-year baseline. The temporary provision is conditional and must be interpreted using the date the KYC fell due; do not simply say every temporary accommodation expired on 30 June 2026. |
+| K10 | Paragraph 41(2) requires close monitoring of marketing-firm accounts, especially MLM companies; the explanation describes high-risk intensified monitoring and illustrative indicators. | Direct source text confirms the target provision and shows why a bare lexical hit is insufficient. |
+| K12 | Chapter I definition: walk-in customer has no account-based relationship with the bank but undertakes transactions with it. | Direct text confirms both required elements. |
+| K13 | Paragraph 70 requires UCIC when entering new relationships with individual customers and for existing individual customers; paragraph 71 permits an option not to issue UCIC to all walk-in/occasional customers if frequent customers are identified and allotted UCIC. | Direct text confirms the exception and guards against an overbroad “every customer/transaction” interpretation. |
+| K15 | Paragraph 57(8) requires the bank, without delay, to act on a Section 12A freeze order received from the CNO; paragraph 57(7) separately concerns bank-initiated prevention where the specified reasons-to-believe threshold is met. | Direct text confirms the distinction. The question must identify the CNO order rather than conflate it with paragraph 57(7). |
+| K17 | Paragraph 74(1)(ii) defines the batch-transfer context as several individual cross-border wire transfers from a single originator bundled in a batch file for transmission to beneficiaries. | Direct text confirms that the anchor's “different persons” paraphrase is not the complete operative formulation; use the exact single-originator/batch-file wording. |
+| K20 | Paragraph 42(1) sets high-risk at least every two years, medium-risk every eight years and low-risk every ten years, from account opening/last KYC updation. | Direct text confirms the high-risk two-year baseline and shows that the answer must not mix risk categories. |
+
+Official source pages:
+- Current Commercial Banks KYC Directions: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141
+- September 18, 2026 previous-version snapshot: https://www.rbi.org.in/scripts/NotificationPreVersion.aspx?Histid=319&id=13141
+
+### What this cross-check changes
+
+This read-only pass adds direct current-source text support for the mapped provisions for K08, K09, K10, K12, K13, K15, K17 and K20. It resolves uncertainty about whether those provision locations can be found in the official source; it does **not** resolve the generic source-ID collision in the live corpus, provide a retained source PDF/hash, repair missing lexical anchors in ChromaDB, or substitute for full answer-completeness/legal review. The source text check is author desk verification, not qualified legal sign-off.
+
+The previous ledger phrase “15 candidate/context-pending mappings” must therefore be read as 15 mappings still requiring complete paragraph/context and amendment-specific review, not as 15 provisions whose location is unknown. The current audit has a documented official-text excerpt for the eight anchors above, in addition to the earlier five targeted checks. Do not claim all 20 anchors are fully semantically validated.
