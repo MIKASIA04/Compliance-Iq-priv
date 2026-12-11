@@ -67,3 +67,16 @@ Repository state: PR #48, draft and unmerged. This register is an evidence-based
 ## Preservation boundaries
 
 No frontend or full deployment work is included in this scope. Do not modify Neo4j, ChromaDB, IFCB-10K, the independent external dataset, frozen model/SHAP artifacts, or the live KYC corpus as part of this reviewer-readiness work. The independent dataset and frozen artifacts remain read-only.
+
+## Follow-on engineering update — offline KYC anchor triage
+
+Added `Backend/data/eval/audit_kyc_2025_offline_anchors.py` with regression tests. Once a real isolated current-edition corpus exists, it will:
+- accept only the isolated corpus type, expected Commercial Banks source ID and expected 27-Nov-2026 version;
+- assess K01–K20 current anchors against paragraph records;
+- report exact phrase presence, lexical candidate coverage, paragraph locator and top candidates;
+- explicitly label every result as requiring human context review;
+- state that neither retrieval evaluation nor legal/semantic validation was performed.
+
+The utility fails closed on a wrong source ID, wrong version, or non-isolated corpus. It does not read/write live chunks or connect to Neo4j/ChromaDB. Tests have been added to the API CI workflow. The actual audit cannot produce meaningful results until the official source capture is executed and the isolated corpus is generated.
+
+CI correction note: the preceding API workflow failed because the test fixture's SOP date did not match the overly strict regular expression. The regex was corrected; the API workflow subsequently reported success on commit `12fab416dd08449df1af0eed20a8260b5a12e2cd`. The new anchor-triage tests are included in the current head `e5425e1ee46c7c2c39d867225eafa92cf4d46828`; their workflow result is pending at this update.
