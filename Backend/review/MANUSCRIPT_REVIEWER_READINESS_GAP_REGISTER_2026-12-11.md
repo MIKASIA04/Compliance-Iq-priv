@@ -90,3 +90,9 @@ The evaluator explicitly does not measure answer generation or answer faithfulne
 CI evidence: on commit `456b717c7cfa25dcb07879bb44c650594036db94`, API request validation, transaction-inference safety, automated regulatory anchor audit, and frontend build validation all completed successfully. The new retrieval evaluator and its test additions are later commits and are not covered by that earlier green result.
 
 No retrieval results are claimed. The evaluator is infrastructure only until a valid gold set and raw run files exist.
+
+## Retrieval evaluator CI correction — 11 December 2026
+
+The first CI execution of the paired retrieval evaluator tests exposed a test assertion mismatch: `document_accuracy_at_k` is an aggregate proportion (1.0), not a Boolean. The evaluator output was correct; the fixture assertion incorrectly used identity comparison with `True`. Updated the test to assert the numeric proportion. The earlier run had 84 passing tests, one skipped test and this one failing assertion. The corrected test is on commit `efc752ce8bbc82241e3213ea315149cd381c098b`; a new CI result has not yet appeared. Do not describe the new evaluator test suite as green until that run completes.
+
+The source provenance inventory in that same failed run still reported `NEEDS_SOURCE_REMEDIATION`: six local PDFs, 140 live chunks, and generic KYC source labels remain ambiguous. The audit is read-only; no live corpus changes were made.
