@@ -257,3 +257,13 @@ Official records checked:
 - RBI Amendment Directions, 2026, RBI/2026-27/257: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13699
 
 The Second Amendment's 1 July 2027 / earlier bank-elected commencement must remain distinct from the November 2026 publication date. Do not treat the SOP as universally effective immediately.
+
+
+
+## Superseding official-page verification — 11 December 2026
+
+A fresh official RBI-index retrieval now confirms that page ID 13141 is titled **Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (Updated as on November 27, 2026)**. Its returned text includes paragraph 68, “Highly Suspicious Transaction / Account - Standard Operating Procedure (SOP),” the debit-hold procedure and footnotes attributing inserted text to the 27 November 2026 Second Amendment. The official Second Amendment record independently confirms RBI/2026-27/311 and commencement from 1 July 2027 or an earlier date selected by a bank. The 18 September 2026 Amendment record confirms RBI/2026-27/257 and immediate effect for the certified-copy/FPI change.
+
+This newer official result resolves the earlier retrieval inconsistency in favour of the 27 November 2026 consolidated text. The prior note about a direct page response showing the December 2025 body should be retained as a transient retrieval/cache anomaly, not treated as evidence that RBI's current source is actually stale. The current source identity and amendment text are now independently corroborated by the official master-direction page result and separate amendment instruments.
+
+**Still outstanding:** a repository-retained exact RBI PDF/HTML snapshot, its retrieval timestamp and SHA-256, plus a reproducible extraction from that retained artifact. The official online text being verifiable does not mean the repository's existing `rbi_kyc_2025.pdf` has been proven byte-identical to it. The new corpus-builder guard is therefore retained: it requires both the November 2026 consolidation header and distinctive Second Amendment text markers before labelling an extracted text as current.
