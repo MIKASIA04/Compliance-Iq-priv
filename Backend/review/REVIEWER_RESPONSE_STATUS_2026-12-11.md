@@ -525,3 +525,17 @@ A green workflow means the checks ran successfully. It does not mean all anchors
 5. Reconcile only verified experiment outputs into the manuscript and close the remaining editorial/reference checks.
 
 The next blocking item is source-artifact capture and isolated corpus construction, not frontend or deployment work.
+
+## Isolated current-RBI source capture tooling — 11 December 2026
+
+Added `Backend/tools/fetch_rbi_kyc_snapshot.py` and offline tests in `Backend/tests/test_fetch_rbi_kyc_snapshot.py`. The utility:
+- starts from the official RBI Commercial Banks KYC consolidated page (ID 13141), selects a uniquely matching official PDF link, downloads the PDF, and extracts page-labelled text;
+- fails closed unless the extracted text contains the current 27-Nov-2026 consolidation marker, the Second Amendment's debit-hold / highly-suspicious / money-mule terms, and the 1-Jul-2027 commencement date (or equivalent date formatting);
+- records retrieval time, final URLs, response metadata, PDF and extracted-text SHA-256 hashes, page count, and isolated paragraph records;
+- writes only under `Backend/data/eval/kyc_2025_commercial_banks_offline/`; it does not write the live corpus or access ChromaDB/Neo4j/IFCB-10K/model artifacts.
+
+The API validation workflow now includes the fetcher tests and a pinned `pypdf` test dependency. Unit tests cover unique PDF selection, ambiguous/missing link rejection, required current-edition markers, and date-format handling.
+
+**Execution boundary:** the live RBI download has not yet been executed in this environment because outbound DNS/network access is unavailable. Therefore no official PDF snapshot or byte hash is claimed as captured yet. The utility is code added to the PR; its CI tests and the actual external download remain pending. A green test run will establish the utility's test behavior, not official-source capture or legal validation.
+
+Scope-adjusted completion estimate remains approximately **74%**. The new code improves the source-capture path but does not close source provenance until the official PDF is actually retrieved, hashed, extracted and checked. Current PR #48 remains draft/unmerged. Latest code head at this note: `80a6babf9fa282d2efeec70bf4b1b18fb87e2e12`.
