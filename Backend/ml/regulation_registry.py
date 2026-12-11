@@ -255,6 +255,13 @@ def resolve_instruments(family, institution_type, as_of, *, bank_adoption_date=N
         reasons.append("no_source_audited_instrument_for_entity_and_family")
     if any(r["resolution_status"] == "not_yet_effective" for r in records):
         reasons.append("one_or_more_instruments_are_not_yet_effective")
+    # A date/scope match is not a source-authenticated legal resolution. Keep
+    # candidates visible, but require review until the exact source artifact
+    # and retrieval timestamp are bound to each record.
+    if any(not r.get("source_file_sha256") or not r.get("retrieved_at")
+           or "pending" in str(r.get("provenance_status", "")).lower()
+           for r in records):
+        reasons.append("source_artifact_hash_or_retrieval_provenance_pending")
     records.sort(key=lambda r: (r["publication_date"], r["document_id"]))
     return {"family": family, "institution_type": institution_type, "as_of": as_of.isoformat(),
             "records": records,
