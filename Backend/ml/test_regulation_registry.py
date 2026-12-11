@@ -79,6 +79,13 @@ def test_kyc_resolves_to_entity_specific_edition(entity, expected):
     assert [r["document_id"] for r in result["records"]] == [expected]
 
 
+def test_unbound_source_artifacts_force_manual_review():
+    result = resolve_instruments("fraud_risk_management", "commercial_bank", "2026-08-01")
+    assert result["current_document_ids"] == ["rbi_fraud_commercial_banks_2026"]
+    assert result["review_required"] is True
+    assert "source_artifact_hash_or_retrieval_provenance_pending" in result["review_reasons"]
+
+
 def test_unknown_entity_fails_closed():
     result = resolve_instruments("kyc", "unknown_bank_type", "2026-12-01")
     assert result["records"] == []
