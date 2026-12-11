@@ -87,4 +87,5 @@ def test_temporal_eligibility_respects_effective_to():
     gold, runs = fixtures()
     runs[0]["retrieved_passages"][0]["effective_to"] = "2026-01-01"
     result = evaluate(gold, runs, k=2)
-    assert result["per_question"][0]["temporally_eligible_passages_at_k"] if "temporally_eligible_passages_at_k" in result["per_question"][0] else True
+    flat = next(row for row in result["per_question"] if row["mode"] == "flat_rag")
+    assert flat["temporally_eligible_passages_in_top_k"] == 1
