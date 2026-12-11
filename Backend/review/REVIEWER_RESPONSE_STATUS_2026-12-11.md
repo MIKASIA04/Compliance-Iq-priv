@@ -429,3 +429,16 @@ The corrected provenance regression suite and read-only repository inventory bot
 - Provenance report artifact ID: `16450839611`, SHA-256 `f20755e27a48d649abf4923a69a4fab434005bed9db9fe40f4a6ba3f23859399`.
 
 The inventory returned `NEEDS_SOURCE_REMEDIATION`: 140 chunks, 6 local PDFs, 0 source-manifest records, 3 distinct source labels (2 exact-label candidates without hash binding; 1 ambiguous KYC label). The generic historical KYC label applies to 69 chunks (indices 71–139); all 140 chunks lack immutable document/source IDs and page/paragraph locators. This confirms the provenance blocker rather than resolving it. The workflow is green because the diagnostic correctly generated the report; the corpus is not certified. The live corpus and Neo4j/ChromaDB were not modified.
+
+## Isolated page-aware PDF snapshot tooling — 11 December 2026
+
+Added `Backend/tools/extract_verified_pdf_snapshot.py` and `Backend/tests/test_verified_pdf_snapshot.py`.
+
+- Requires a one-record source manifest with official title, authority, instrument type, publication date, entity scope, filename, HTTPS URL and SHA-256.
+- Verifies the supplied local PDF hash before extraction; mismatches and incomplete manifest records fail closed.
+- Emits page-index and paragraph-index records, per-paragraph text hashes, source identity and an explicit locator-quality label. It does not pretend a page-only extraction is a verified legal paragraph.
+- Restricts output to `Backend/data/eval/`; it does not read or write live `data/chunks.json`, and does not connect to ChromaDB or Neo4j.
+- Adds focused regression coverage for hash mismatch, missing identity fields, page/paragraph locators and empty extraction.
+- Adds the isolated test to the API validation workflow and its path filters.
+
+**Execution boundary:** these files have been committed, but the latest PR workflow run has not yet been returned. The test suite has not been independently executed in this session. No authentic source PDF or reviewed source manifest was available in the inspected repository context, so no RBI/PMLA/DPDP document has been extracted and no source authenticity is claimed. The next step is to populate the manifest only after manual official-source verification, then run the isolated extraction and inspect tables/footnotes and locator quality. This does not replace human legal review.
