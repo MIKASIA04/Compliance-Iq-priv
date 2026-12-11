@@ -23,6 +23,7 @@ FIELDS = [
     "source_page_or_paragraph_locator", "annotation_status", "annotator_notes",
 ]
 REGULATORY_FAMILIES = {"kyc", "pmla", "dpdp"}
+DOCUMENT_ID_MAP = {"rbi_kyc_2025": "rbi_kyc_commercial_banks_2025"}
 
 
 def build_rows(questions: list[dict]) -> list[dict]:
@@ -42,7 +43,7 @@ def build_rows(questions: list[dict]) -> list[dict]:
             "question_id": qid,
             "family": question["family"],
             "question": question["question"],
-            "expected_document_id": expected_doc,
+            "expected_document_id": DOCUMENT_ID_MAP.get(expected_doc, expected_doc),
             "expected_entity": "",
             "as_of_date": "",
             "relevant_passage_ids": "",
