@@ -17,15 +17,15 @@ def fixtures():
             "corpus_snapshot_id": "snapshot-abc",
             "retrieved_passages": [
                 {"passage_id": "p1", "document_id": "rbi_kyc_commercial_banks_2025", "entity": "commercial_bank", "effective_from": "2025-11-28", "effective_to": None},
-                {"passage_id": "wrong", "document_id": "rbi_kyc_2016", "entity": "commercial_bank", "effective_from": "2016-01-01"},
+                {"passage_id": "wrong", "document_id": "rbi_kyc_2016", "entity": "commercial_bank", "effective_from": "2016-01-01", "effective_to": None},
             ],
         },
         {
             "question_id": "Q01", "mode": "graph_rag",
             "corpus_snapshot_id": "snapshot-abc",
             "retrieved_passages": [
-                {"passage_id": "p2", "document_id": "rbi_kyc_commercial_banks_2025", "entity": "commercial_bank", "effective_from": "2025-11-28"},
-                {"passage_id": "p1", "document_id": "rbi_kyc_commercial_banks_2025", "entity": "commercial_bank", "effective_from": "2025-11-28"},
+                {"passage_id": "p2", "document_id": "rbi_kyc_commercial_banks_2025", "entity": "commercial_bank", "effective_from": "2025-11-28", "effective_to": None},
+                {"passage_id": "p1", "document_id": "rbi_kyc_commercial_banks_2025", "entity": "commercial_bank", "effective_from": "2025-11-28", "effective_to": None},
             ],
         },
     ]
