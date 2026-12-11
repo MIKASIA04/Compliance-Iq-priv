@@ -62,3 +62,23 @@ def test_rejects_missing_passage_provenance():
     del runs[0]["retrieved_passages"][0]["document_id"]
     with pytest.raises(ValueError, match="lacks required provenance"):
         evaluate(gold, runs)
+
+def test_rejects_duplicate_retrieved_passage_ids():
+    gold, runs = fixtures()
+    runs[0]["retrieved_passages"].append(runs[0]["retrieved_passages"][0])
+    with pytest.raises(ValueError, match="duplicate retrieved passage_id"):
+        evaluate(gold, runs, k=5)
+
+
+def test_rejects_invalid_effective_date():
+    gold, runs = fixtures()
+    runs[1]["retrieved_passages"][0]["effective_from"] = "not-a-date"
+    with pytest.raises(ValueError, match="effective_from must be ISO"):
+        evaluate(gold, runs, k=5)
+
+
+def test_rejects_invalid_gold_as_of_date():
+    gold, runs = fixtures()
+    gold[0]["as_of_date"] = "2026/12/11"
+    with pytest.raises(ValueError, match="as_of_date must be ISO"):
+        evaluate(gold, runs, k=5)
