@@ -39,7 +39,7 @@ def test_computes_metrics_from_paired_raw_runs():
     assert result["aggregates"]["flat_rag"]["mean_recall_at_k"] == 0.5
     assert result["aggregates"]["graph_rag"]["mean_recall_at_k"] == 1.0
     assert result["aggregates"]["graph_rag"]["mrr_at_k"] == 1.0
-    assert result["aggregates"]["flat_rag"]["document_accuracy_at_k"] is True
+    assert result["aggregates"]["flat_rag"]["document_accuracy_at_k"] == 1.0
     assert result["answer_faithfulness_evaluated"] is False
 
 
