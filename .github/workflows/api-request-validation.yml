@@ -12,6 +12,8 @@ on:
       - "Backend/tests/test_source_provenance_audit.py"
       - "Backend/tools/audit_source_provenance.py"
       - "Backend/tools/extract_verified_pdf_snapshot.py"
+      - "Backend/tools/fetch_rbi_kyc_snapshot.py"
+      - "Backend/tests/test_fetch_rbi_kyc_snapshot.py"
       - "Backend/tests/test_verified_pdf_snapshot.py"
       - "Backend/ml/chatbot.py"
       - "Backend/ml/regulation_registry.py"
@@ -83,7 +85,7 @@ jobs:
         run: |
           python -m unittest tests.test_request_validation tests.test_auth_sessions tests.test_chatbot_api_isolation tests.test_graphrag_citation_provenance tests.test_chatbot_direct_run_safety -v
           python -m pytest -q ml/test_graphrag_supersession.py ml/test_regulation_registry.py ml/test_evaluate_citations_safety.py data/eval/test_question_set.py data/eval/test_regulatory_gold_rubric.py tests/test_source_provenance_audit.py data/eval/test_build_kyc_2025_offline_corpus.py data/eval/test_kyc_applicability_matrix.py
-          python -m pytest -q tests/test_verified_pdf_snapshot.py
+          python -m pytest -q tests/test_verified_pdf_snapshot.py tests/test_fetch_rbi_kyc_snapshot.py
       - name: Test isolated KYC paragraph snapshot builder
         working-directory: Backend
         run: python -m pytest -q data/eval/test_build_kyc_2025_offline_corpus.py
