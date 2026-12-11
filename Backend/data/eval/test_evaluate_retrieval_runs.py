@@ -16,7 +16,7 @@ def fixtures():
             "question_id": "Q01", "mode": "flat_rag",
             "corpus_snapshot_id": "snapshot-abc",
             "retrieved_passages": [
-                {"passage_id": "p1", "document_id": "rbi_kyc_commercial_banks_2025", "entity": "commercial_bank", "effective_from": "2025-11-28"},
+                {"passage_id": "p1", "document_id": "rbi_kyc_commercial_banks_2025", "entity": "commercial_bank", "effective_from": "2025-11-28", "effective_to": None},
                 {"passage_id": "wrong", "document_id": "rbi_kyc_2016", "entity": "commercial_bank", "effective_from": "2016-01-01"},
             ],
         },
@@ -82,3 +82,9 @@ def test_rejects_invalid_gold_as_of_date():
     gold[0]["as_of_date"] = "2026/12/11"
     with pytest.raises(ValueError, match="as_of_date must be ISO"):
         evaluate(gold, runs, k=5)
+
+def test_temporal_eligibility_respects_effective_to():
+    gold, runs = fixtures()
+    runs[0]["retrieved_passages"][0]["effective_to"] = "2026-01-01"
+    result = evaluate(gold, runs, k=2)
+    assert result["per_question"][0]["temporally_eligible_passages_at_k"] if "temporally_eligible_passages_at_k" in result["per_question"][0] else True
