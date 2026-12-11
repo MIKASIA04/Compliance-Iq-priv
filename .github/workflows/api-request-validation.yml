@@ -27,6 +27,8 @@ on:
       - "Backend/data/eval/test_build_kyc_2025_offline_corpus.py"
       - "Backend/data/eval/audit_kyc_2025_offline_anchors.py"
       - "Backend/data/eval/test_audit_kyc_2025_offline_anchors.py"
+      - "Backend/data/eval/evaluate_retrieval_runs.py"
+      - "Backend/data/eval/test_evaluate_retrieval_runs.py"
       - "Backend/data/eval/test_kyc_applicability_matrix.py"
       - "Backend/data/eval/validate_kyc_applicability_matrix.py"
       - "Backend/data/eval/test_kyc_applicability_matrix.py"
