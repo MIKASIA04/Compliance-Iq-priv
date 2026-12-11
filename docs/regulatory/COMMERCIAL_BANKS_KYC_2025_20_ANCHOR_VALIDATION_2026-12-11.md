@@ -236,3 +236,24 @@ The direct page text was checked for the following key locations:
 **Temporal caution:** the December 2025 page text shows paragraph 42(2)'s low-risk accommodation ending on 30 June 2026 or one year after the KYC due date, whichever is later. The November 2026 Second Amendment is a separate event and its SOP commencement must be handled separately. The 18 September 2026 amendment concerns certified-copy scope. A reproducible offline corpus must preserve each official artifact and amendment event rather than silently treating the December 2025 page as the fully amended text.
 
 The direct webpage check supports the listed provision locations and caveats, but is not a retained PDF, cryptographic source archive or legal sign-off.
+
+
+
+## Retrieval consistency check — 11 December 2026
+
+A further official-source retrieval check identified a material reproducibility issue that must remain visible:
+
+- The current RBI search-index result for master-direction ID 13141 displays the title as **Updated as on November 27, 2026**.
+- A direct page open captured during this check returned a page header reading **Updated as on December 29, 2025** and the earlier paragraph 68 wording on operation of bank accounts and money mules, rather than the November 2026 debit-hold SOP text.
+- The official 27 November 2026 Second Amendment instrument is independently discoverable as RBI/2026-27/311. It explicitly says it comes into effect from **July 1, 2027, or an earlier date a bank may decide to implement the SOP**, and contains the debit-hold / highly-suspicious-account / money-mule amendments.
+
+This means the search-indexed current-page header and the page body returned by a direct retrieval were not consistent in this check. Do not describe the exact current consolidated HTML/PDF artifact as locally archived, byte-verified, or reproducibly ingested. The separate amendment instrument itself is identifiable, but that does not prove the downloaded local `rbi_kyc_2025.pdf` contains the full current consolidated text.
+
+**Engineering response:** the isolated corpus builder now fails closed unless the supplied extracted text contains the 27-Nov-2026 consolidated header and distinctive text markers from the Second Amendment (Debit Hold, Highly Suspicious account/transaction, Money Mule Account, and the SOP commencement date). This is a content/version guard, not proof of official byte authenticity. The exact RBI consolidated artifact must still be downloaded and retained, and the page/body discrepancy resolved before a current-version corpus is declared available.
+
+Official records checked:
+- RBI master-direction page ID 13141: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141
+- RBI Second Amendment Directions, 2026, RBI/2026-27/311: https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13763
+- RBI Amendment Directions, 2026, RBI/2026-27/257: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13699
+
+The Second Amendment's 1 July 2027 / earlier bank-elected commencement must remain distinct from the November 2026 publication date. Do not treat the SOP as universally effective immediately.
