@@ -17,6 +17,16 @@ SOURCE_URL = "https://rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13141"
 REQUIRED_TITLE = "commercial banks"
 REQUIRED_INSTRUMENT = "directions, 2025"
 REQUIRED_UPDATE = "updated as on november 27, 2026"
+# Guard against accidentally ingesting only the base 2025 text while labelling it
+# as the 27-Nov-2026 consolidation. These markers are from the 27-Nov-2026
+# Second Amendment as reproduced in RBI's current consolidated page.
+REQUIRED_SECOND_AMENDMENT_MARKERS = (
+    "debit hold",
+    "highly suspicious account",
+    "highly suspicious transaction",
+    "money mule account",
+    "july 1, 2027",
+)
 
 
 def split_paragraphs(text: str) -> list[str]:
@@ -32,10 +42,19 @@ def validate_source(text: str) -> None:
         "27 November 2026 current consolidated page": REQUIRED_UPDATE in normalized,
     }
     missing = [name for name, passed in checks.items() if not passed]
+    missing_amendments = [
+        marker for marker in REQUIRED_SECOND_AMENDMENT_MARKERS
+        if marker not in normalized
+    ]
+    if missing_amendments:
+        missing.append(
+            "27 November 2026 Second Amendment text markers: "
+            + ", ".join(missing_amendments)
+        )
     if missing:
         raise ValueError(
             "Input does not identify the required consolidated RBI source; "
-            "missing: " + ", ".join(missing)
+            "missing: " + "; ".join(missing)
         )
 
 
@@ -95,14 +114,37 @@ def main() -> int:
             if source_pdf else "source_pdf_not_supplied"
         ),
         "source_url": SOURCE_URL,
-        "source_version": "base_consolidated_updated_2025-12-29_with_separate_amendment_overlays_through_2026-11-27",
-        "amendments_to_overlay": [
-            {"date": "2025-12-29", "reference": "RBI/2025-26/166", "topic": "CKYCR paragraph 65 explanation"},
-            {"date": "2026-09-18", "reference": "RBI/2026-27/257", "topic": "certified-copy provision and FPIs"},
-            {"date": "2026-11-27", "reference": "RBI/2026-27/311", "topic": "money-mule/debit-hold SOP; effective 2027-07-01 or earlier bank-selected date"},
+        "source_version": "current_consolidated_updated_2026-11-27",
+        "amendment_lineage": [
+            {
+                "date": "2025-12-29",
+                "reference": "RBI/2025-26/166",
+                "topic": "CKYCR paragraph 65 explanation",
+                "official_source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13242&Mode=0",
+            },
+            {
+                "date": "2026-09-18",
+                "reference": "RBI/2026-27/257",
+                "topic": "Certified Copy provision extended to specified FPI cases",
+                "official_source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13699&Mode=0",
+            },
+            {
+                "date": "2026-11-27",
+                "reference": "RBI/2026-27/311",
+                "topic": "Definitions and suspected money-mule/highly-suspicious transaction debit-hold SOP",
+                "commencement": "2027-07-01_or_earlier_bank_elected_date",
+                "official_source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13763",
+            },
         ],
+        "second_amendment_text_markers_verified": list(REQUIRED_SECOND_AMENDMENT_MARKERS),
         "record_count": len(records),
         "records": records,
+        "limitations": [
+            "The source text must be extracted from the exact RBI consolidated page and retained with its own hash.",
+            "Presence of amendment markers is a source-version gate, not byte-level authenticity or legal review.",
+            "The 27-Nov-2026 SOP commencement is 1-Jul-2027 or an earlier date selected by a bank; publication does not make it universally operative immediately.",
+            "This corpus is isolated evaluation material and does not update live chunks, ChromaDB, or Neo4j.",
+        ],
     }
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(records)} isolated paragraph records to {output}")
