@@ -487,3 +487,41 @@ Added `.github/workflows/frontend-validation.yml` to install the locked npm depe
 The latest read-only inventory (API workflow run 48696604349; artifact 16478948517) found six local PDFs and six structurally valid manifest records, with no manifest issues and no file-hash mismatches. However, the overall result remains `NEEDS_SOURCE_REMEDIATION`: 140/140 live chunks still lack immutable document/source IDs and page/paragraph locators. The manifest records themselves explicitly say local file hashes were computed but official source bytes were not byte-compared. Thus the manifest improves document inventory but does not establish authenticity or repair live chunk provenance.
 
 No Neo4j, ChromaDB, IFCB-10K, independent external dataset, frozen model/SHAP artifact, live corpus or frontend application data was modified by this CI addition or inventory verification.
+
+
+
+## Scope-adjusted implementation status — latest PR head, 11 December 2026
+
+This section reports only the workstreams the project owner has kept in scope. **Frontend development and full deployment are excluded from both the remaining-work list and the scope-adjusted estimate.** Neo4j remains owned by Adwita and was not accessed. IFCB-10K, the independent external dataset, and frozen model/SHAP artifacts were not modified.
+
+| In-scope workstream | Estimated completion | Current evidence and remaining work |
+|---|---:|---|
+| Backend/API hardening | 85% | Latest PR-head compile, request/auth/chatbot regression tests and API validation workflow passed. Full environment-specific integration remains. |
+| Core ML and deterministic rules | 90% | Existing model/rule implementation and regression safeguards are present; final artifact/runtime verification remains. |
+| Independent external dataset validation | 85% | Dataset audit, rules-only reproduction and a separate reproducible external-only ML benchmark exist. Frozen-model transfer remains blocked by undefined Boolean KYC semantics and unspecified timestamp timezone; do not claim transfer validation. |
+| Regulatory metadata and entity scope | 80% | Offline entity registry, 180-pair applicability worklist and 51-item rubric structure exist. The 180 pairs are not scored legal determinations. |
+| Regulatory source provenance | 50% | Six local PDFs and six manifest records pass structural/hash consistency checks. All 140 live chunks still lack immutable source IDs and page/paragraph locators; official-source bytes have not been independently compared. |
+| Research evaluation | 65% | External experiments and structural evaluation safeguards exist. The 63-question live retrieval evaluation remains unrun; the 51-question Flat-vs-Graph comparison is author-supplied and not independently reproduced here. |
+| Manuscript readiness | 60% | Reviewer response, bibliography corrections and source-scope notes exist. Remaining: integrate only verified current results, resolve provenance/evaluation boundaries, final proofreading, publisher template and institutional similarity/AI reports. |
+
+**Scope-adjusted overall estimate: approximately 74%.** This is the simple average of the seven in-scope estimates above, rounded to the nearest whole percent. It is a planning estimate, not a test-coverage score, legal validation rate, or publication-readiness claim.
+
+### Latest-head automated verification — 11 December 2026
+
+PR #48 head: `3f30f5244aac810d135ef3a38b5ce1476f61bd96`.
+
+- API request validation workflow [48696953988](https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48696953988): **success**. Compileall, request/auth/chatbot regression tests, isolated KYC snapshot-builder tests and the read-only source-provenance inventory all completed.
+- Automated regulatory anchor audit [48696953938](https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48696953938): **success as a diagnostic execution**. The report contains 71 records (51 primary questions) with status counts: 29 exact-match heuristic passes, 14 version-ambiguous matches, 20 missing source corpus, 5 version-ambiguous reviews, 1 anchor not found and 2 low-question-overlap reviews. Human semantic validation is explicitly **NOT PERFORMED**.
+- Latest source-provenance inventory still reports 140/140 live chunks without immutable source IDs and page/paragraph locators. The corpus remains unmodified; no ChromaDB or Neo4j access occurred.
+
+A green workflow means the checks ran successfully. It does not mean all anchors passed, source authenticity was proved, legal meaning was validated, or retrieval performance was established.
+
+### Next in-scope work, in priority order
+
+1. Obtain and retain the exact official RBI Commercial Banks KYC consolidated artifact plus the separate 29 Dec 2025, 18 Sep 2026 and 27 Nov 2026 amendment events; record independent source hashes and edition metadata.
+2. Build the 2025/2026 KYC source as an isolated page-aware evaluation corpus. Do not overwrite `data/chunks.json`, ChromaDB, or Neo4j.
+3. Re-run the 20 current KYC anchor checks against that explicitly versioned corpus and produce a compact exception queue; keep semantic/legal sign-off separate.
+4. Execute the 63-question retrieval evaluation only when the authorized live retrieval environment is available; otherwise keep it marked unrun.
+5. Reconcile only verified experiment outputs into the manuscript and close the remaining editorial/reference checks.
+
+The next blocking item is source-artifact capture and isolated corpus construction, not frontend or deployment work.
