@@ -454,3 +454,36 @@ The consolidated reviewer branch was checked at head commit `edc5ed782101145a7d7
 These are workflow execution results, not legal or semantic sign-off. The anchor-audit workflow is a diagnostic; its successful exit must not be interpreted as all regulatory anchors being correct. No human reviews or inline review threads are recorded on PR #48 at this check. PR #48 remains open, draft, unmerged, and mergeable.
 
 The latest PR description now records these exact run IDs and preserves the distinction between successful automated execution and unresolved source/legal review. The 63-question live evaluation remains unrun. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifacts, live corpus, or frontend assets were accessed or modified during this verification.
+
+
+## Engineering implementation status — 11 December 2026 (repository review estimate)
+
+These percentages are planning estimates based on checked-in implementation and available validation evidence. They are not test-coverage percentages, legal approval rates, or production-readiness certifications.
+
+| Workstream | Estimated completion | Evidence / remaining boundary |
+|---|---:|---|
+| Backend/API hardening | 85% | Request validation, authorization and regression workflows pass; full deployed-environment smoke testing remains. |
+| Core ML and deterministic rules | 90% | Existing pipeline and safety checks are present; live model-artifact/runtime verification remains environment-dependent. |
+| Independent external dataset validation | 85% | Dataset audit, reproducible external-only models, rules-only evaluation and frozen-model sensitivity output exist; transfer semantics and source-author clarification remain. |
+| Regulatory metadata implementation | 80% | Offline entity registry, matrix and proposed gold rubric are implemented; applicability/answer review remains. |
+| Regulatory source provenance | 50% | Six PDFs and six manifest records are present; latest audit found no file-hash mismatches or manifest structural issues, but all 140 live chunks still lack immutable source IDs and page/paragraph locators. |
+| Frontend implementation/build | 70% | Frontend production build now passes in CI; authenticated browser/API integration, citation rendering and demo-data cleanup still need runtime checks. |
+| End-to-end/deployment validation | 40% | API and frontend build workflows pass separately; deployed service, database, CORS, auth and full user journeys are not yet verified together. |
+| Research evaluation | 65% | External experiments and structural rubric tests exist; 63-question live evaluation and reproducible Flat-vs-Graph evidence remain outstanding. |
+| Manuscript readiness | 60% | Bibliography/source corrections and reviewer ledger exist; final manuscript artifact, verified results integration, proofreading, publisher-template and similarity checks remain. |
+
+**Overall engineering implementation estimate: 70%.** This is a rounded weighted planning estimate across the above workstreams, not a claim that the project is 70% publication-ready.
+
+### Frontend CI added and passed — 11 December 2026
+
+Added `.github/workflows/frontend-validation.yml` to install the locked npm dependencies and run the production Vite build on pull requests and pushes affecting frontend source/configuration.
+
+- Workflow run: https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48696759785
+- Result: **success** — `npm ci` and `npm run build` both completed.
+- This validates compilation/bundling only; it does not replace browser-level or deployed API smoke tests.
+
+### Latest provenance inventory clarification — 11 December 2026
+
+The latest read-only inventory (API workflow run 48696604349; artifact 16478948517) found six local PDFs and six structurally valid manifest records, with no manifest issues and no file-hash mismatches. However, the overall result remains `NEEDS_SOURCE_REMEDIATION`: 140/140 live chunks still lack immutable document/source IDs and page/paragraph locators. The manifest records themselves explicitly say local file hashes were computed but official source bytes were not byte-compared. Thus the manifest improves document inventory but does not establish authenticity or repair live chunk provenance.
+
+No Neo4j, ChromaDB, IFCB-10K, independent external dataset, frozen model/SHAP artifact, live corpus or frontend application data was modified by this CI addition or inventory verification.
