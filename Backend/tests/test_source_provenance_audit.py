@@ -69,6 +69,44 @@ class SourceProvenanceAuditTests(unittest.TestCase):
         self.assertIn("no immutable document/source ID", joined)
         self.assertIn("no page/paragraph locator", joined)
 
+    def test_manifest_requires_complete_identity_and_valid_digest(self):
+        self.write_json(self.chunks, [])
+        self.write_json(self.manifest, [{
+            "document_id": "rbi_kyc_2025",
+            "official_title": "Example",
+            "source_url": "http://not-https.invalid",
+            "source_file_sha256": "bad",
+        }])
+        report = audit(self.regs, self.chunks, self.manifest)
+        issues = " ".join(report["manifest_issues"])
+        self.assertIn("missing issuing_authority", issues)
+        self.assertIn("missing publication_date", issues)
+        self.assertIn("invalid source_file_sha256", issues)
+        self.assertIn("source_url must use HTTPS", issues)
+        self.assertEqual(report["status"], "NEEDS_SOURCE_REMEDIATION")
+
+    def test_chunk_id_must_resolve_to_manifest_record(self):
+        self.write_json(self.chunks, [{
+            "text": "clause", "source": "Commercial Banks KYC 2025",
+            "document_id": "unknown_document", "paragraph_label": "3",
+        }])
+        self.write_json(self.manifest, [])
+        report = audit(self.regs, self.chunks, self.manifest)
+        self.assertTrue(any(
+            "unknown_document is not bound to a manifest record"
+            in issue for issue in report["chunk_metadata_issues"]
+        ))
+
+    def test_duplicate_manifest_document_ids_are_reported(self):
+        self.write_json(self.chunks, [])
+        record = {"document_id": "same_id"}
+        self.write_json(self.manifest, [record, record])
+        report = audit(self.regs, self.chunks, self.manifest)
+        self.assertTrue(any(
+            "duplicate document_id same_id" in issue
+            for issue in report["manifest_issues"]
+        ))
+
     def test_no_pdf_and_no_manifest_fail_closed(self):
         self.write_json(self.chunks, [])
         self.write_json(self.manifest, [])
