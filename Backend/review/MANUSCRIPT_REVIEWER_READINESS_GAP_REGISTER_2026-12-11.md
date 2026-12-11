@@ -96,3 +96,33 @@ No retrieval results are claimed. The evaluator is infrastructure only until a v
 The first CI execution of the paired retrieval evaluator tests exposed a test assertion mismatch: `document_accuracy_at_k` is an aggregate proportion (1.0), not a Boolean. The evaluator output was correct; the fixture assertion incorrectly used identity comparison with `True`. Updated the test to assert the numeric proportion. The earlier run had 84 passing tests, one skipped test and this one failing assertion. The corrected test is on commit `efc752ce8bbc82241e3213ea315149cd381c098b`; a new CI result has not yet appeared. Do not describe the new evaluator test suite as green until that run completes.
 
 The source provenance inventory in that same failed run still reported `NEEDS_SOURCE_REMEDIATION`: six local PDFs, 140 live chunks, and generic KYC source labels remain ambiguous. The audit is read-only; no live corpus changes were made.
+
+## Implementation-progress clarification and gold-template update — 11 December 2026
+
+The previously repeated 74% overall estimate was too static: it did not visibly credit newly implemented offline evaluation tooling, and it blurred implementation readiness with evidence completion. Going forward, track engineering implementation and manuscript/evidence readiness separately.
+
+New implementation in this continuation:
+- Added `prepare_retrieval_gold_template.py`, which generates a 51-row annotation CSV from the frozen question generator, leaves entity/as-of-date/passage IDs/locators blank, and marks every row pending independent source annotation.
+- Added structural tests for 51-row generation, blank gold fields and duplicate-ID rejection.
+- Added both the generator and test to the API workflow path filters and pytest command.
+- Corrected the KYC document-ID mapping from question-set alias `rbi_kyc_2025` to the isolated corpus source ID `rbi_kyc_commercial_banks_2025`, so gold labels can align with the source-capture pipeline.
+
+This is a real implementation advance in evaluation tooling, not completed annotation or an evaluation result. The latest workflow for the template test commit was pending at the time of this note; the subsequent document-ID mapping commit has no workflow result returned yet.
+
+### Revised progress accounting
+
+| Workstream | Estimate | Interpretation |
+|---|---:|---|
+| Backend/API | 85% | Core safeguards and regression coverage; not production deployment |
+| Core ML/rules | 90% | Main logic substantially implemented; independent validation limits remain |
+| External validation | 85% | External synthetic experiments present; no real-bank or frozen transfer claim |
+| Regulatory metadata | 80% | Offline registry/mappings and scope controls; not wired as a validated live retrieval system |
+| Source provenance | 55% | Audits and capture tooling exist; official current PDF/hash and current corpus still missing |
+| Research evaluation tooling | 72% | Paired evaluator, anchor triage and gold-template pipeline implemented; gold annotation/raw retrieval runs not complete |
+| Manuscript readiness | 60% | Reviewer mapping exists; evidence reconciliation and final artifact checks remain |
+
+The arithmetic mean of these seven planning estimates is approximately **75%**. This replaces the repeated 74% headline. It is an engineering planning estimate, not a claim that 75% of reviewer requirements are satisfied or that the manuscript is 75% submission-ready.
+
+### Why the number does not rise faster
+
+The remaining work is concentrated in evidence-dependent gates rather than missing scaffolding: actual official RBI PDF capture, paragraph-level current-source corpus, independent 51-question gold annotation, saved raw flat/graph retrieval outputs, and final manuscript artifact inspection. Without those inputs, code can be completed and tested but it cannot produce defensible research results. Neo4j/ChromaDB and protected datasets/models remain outside the authorised scope.
