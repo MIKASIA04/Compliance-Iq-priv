@@ -67,7 +67,7 @@ def _validate_inputs(gold_rows: list[dict], run_rows: list[dict]) -> list[str]:
             continue
         seen_passage_ids = set()
         for rank, passage in enumerate(passages, 1):
-            if not isinstance(passage, dict) or not {"passage_id", "document_id", "entity", "effective_from"} <= passage.keys():
+            if not isinstance(passage, dict) or not {"passage_id", "document_id", "entity", "effective_from", "effective_to"} <= passage.keys():
                 errors.append(f"run row {i}: passage at rank {rank} lacks required provenance fields")
                 continue
             pid = passage.get("passage_id")
@@ -84,6 +84,12 @@ def _validate_inputs(gold_rows: list[dict], run_rows: list[dict]) -> list[str]:
                 date.fromisoformat(str(passage.get("effective_from", "")))
             except ValueError:
                 errors.append(f"run row {i}: passage at rank {rank} effective_from must be ISO YYYY-MM-DD")
+            effective_to = passage.get("effective_to")
+            if effective_to is not None:
+                try:
+                    date.fromisoformat(str(effective_to))
+                except ValueError:
+                    errors.append(f"run row {i}: passage at rank {rank} effective_to must be ISO YYYY-MM-DD or null")
     if not gold_rows:
         errors.append("gold set is empty")
     if not run_rows:
@@ -109,7 +115,7 @@ def score_one(gold: dict, run: dict, k: int = 5) -> dict:
     expected_date = date.fromisoformat(gold["as_of_date"])
     doc_ok = [p["document_id"] == expected_doc for p in retrieved]
     entity_ok = [p["entity"] == expected_entity for p in retrieved]
-    date_ok = [date.fromisoformat(p["effective_from"]) <= expected_date for p in retrieved]
+    date_ok = [date.fromisoformat(p["effective_from"]) <= expected_date and (p["effective_to"] is None or date.fromisoformat(p["effective_to"]) >= expected_date) for p in retrieved]
     return {
         "question_id": gold["question_id"],
         "mode": run["mode"],
