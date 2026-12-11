@@ -1,0 +1,1643 @@
+{
+  "schema_version": "1.0",
+  "title": "Entity-scoped KYC evaluation applicability matrix",
+  "purpose": "Preserve the 20-question baseline while making entity scope explicit before scoring.",
+  "baseline_unique_question_count": 20,
+  "candidate_entity_count": 9,
+  "candidate_entity_question_pairs": 180,
+  "scored_pairs": 0,
+  "important": "The 180 rows are candidate entity-question mappings, not 180 independently validated questions. Each row requires instrument paragraph and applicability verification. Retain baseline count separately; do not report a 180-question benchmark.",
+  "entity_document_candidates": {
+    "commercial_bank": "rbi_kyc_commercial_banks_2025",
+    "small_finance_bank": "rbi_kyc_sfb_2025",
+    "payments_bank": "rbi_kyc_payments_banks_2025",
+    "local_area_bank": "rbi_kyc_lab_2025",
+    "regional_rural_bank": "rbi_kyc_rrb_2025",
+    "all_india_financial_institution": "rbi_kyc_aifi_2025",
+    "urban_cooperative_bank": "rbi_kyc_ucb_2025",
+    "rural_cooperative_bank": "rbi_kyc_rcb_2025",
+    "non_bank_financial_company": "rbi_kyc_nbfc_2025"
+  },
+  "rows": [
+    {
+      "question_id": "K01",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K01",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K01",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K01",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K01",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K01",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K01",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K01",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K01",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K02",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K03",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K04",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K05",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K06",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K07",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K08",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K09",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K10",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K11",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K12",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K13",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K14",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K15",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K16",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K17",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K18",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K19",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "commercial_bank",
+      "expected_current_document_id": "rbi_kyc_commercial_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "small_finance_bank",
+      "expected_current_document_id": "rbi_kyc_sfb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "payments_bank",
+      "expected_current_document_id": "rbi_kyc_payments_banks_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "local_area_bank",
+      "expected_current_document_id": "rbi_kyc_lab_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "regional_rural_bank",
+      "expected_current_document_id": "rbi_kyc_rrb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "all_india_financial_institution",
+      "expected_current_document_id": "rbi_kyc_aifi_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "urban_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_ucb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "rural_cooperative_bank",
+      "expected_current_document_id": "rbi_kyc_rcb_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    },
+    {
+      "question_id": "K20",
+      "entity_type": "non_bank_financial_company",
+      "expected_current_document_id": "rbi_kyc_nbfc_2025",
+      "evaluation_status": "not_scored_pending_entity_source_paragraph_validation",
+      "source_paragraph_verified": false,
+      "legal_semantic_review": "pending",
+      "note": "Candidate instrument mapping only; do not treat as confirmed applicability or a scored evaluation."
+    }
+  ]
+}

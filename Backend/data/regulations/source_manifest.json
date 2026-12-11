@@ -1,0 +1,101 @@
+[
+  {
+    "document_id": "dpdp_act_2023",
+    "official_title": "The Digital Personal Data Protection Act, 2023 (Act No. 22 of 2023)",
+    "issuing_authority": "Government of India",
+    "instrument_type": "Act",
+    "publication_date": "2023-08-11",
+    "entity_scope": [
+      "general_applicability",
+      "data_fiduciaries",
+      "data_principals"
+    ],
+    "source_file": "dpdp_2023.pdf",
+    "source_file_sha256": "4deb23981d3010c8225a2ff6149e7243dc2268455b299e283afebdd7b72a7d15",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf",
+    "source_artifact_version": "India Code text marked as on 2025-11-19",
+    "source_match_status": "local_file_hash_computed_official_source_content_not_byte_compared"
+  },
+  {
+    "document_id": "pmla_act_2002",
+    "official_title": "The Prevention of Money-Laundering Act, 2002 (Act No. 15 of 2003)",
+    "issuing_authority": "Government of India, Ministry of Finance, Department of Revenue",
+    "instrument_type": "Act",
+    "publication_date": "2003-01-17",
+    "entity_scope": [
+      "banking_companies",
+      "financial_institutions",
+      "intermediaries",
+      "reporting_entities"
+    ],
+    "source_file": "pmla_2002.pdf",
+    "source_file_sha256": "931b4c3042e9406539ce9f55de17959f06820b012a4d603065fdf89d250b6cc8",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2036/5/A2003-15.pdf",
+    "source_artifact_version": "India Code Act PDF; precise consolidation cut-off not yet independently confirmed",
+    "source_match_status": "local_file_hash_computed_official_source_content_not_byte_compared"
+  },
+  {
+    "document_id": "rbi_fraud_commercial_banks_2024",
+    "official_title": "Master Directions on Fraud Risk Management in Commercial Banks (including Regional Rural Banks) and All India Financial Institutions",
+    "issuing_authority": "Reserve Bank of India",
+    "instrument_type": "Master Direction",
+    "publication_date": "2024-07-15",
+    "entity_scope": [
+      "commercial_banks",
+      "regional_rural_banks",
+      "all_india_financial_institutions"
+    ],
+    "source_file": "rbi_fraud_2024.pdf",
+    "source_file_sha256": "4cd4305e904add5f60a1739aeb580dff3d2d022b96411ae6e1487d87f86c393b",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12702",
+    "source_artifact_version": "RBI/DOS/2024-25/118",
+    "source_match_status": "local_file_hash_computed_official_source_content_not_byte_compared",
+    "superseded_by_document_id": "rbi_fraud_commercial_banks_2026"
+  },
+  {
+    "document_id": "rbi_fraud_commercial_banks_2026",
+    "official_title": "Reserve Bank of India (Commercial Banks – Fraud Risk Management) Directions, 2026",
+    "issuing_authority": "Reserve Bank of India",
+    "instrument_type": "Master Direction",
+    "publication_date": "2026-07-31",
+    "entity_scope": [
+      "commercial_banks"
+    ],
+    "source_file": "rbi_fraud_2026.pdf",
+    "source_file_sha256": "cc99949ff53030c0877bbc48c3014978d9e800703036810736212fa75c09c401",
+    "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13641",
+    "source_artifact_version": "RBI/DoS/2026-27/412",
+    "source_match_status": "local_file_hash_computed_official_source_content_not_byte_compared"
+  },
+  {
+    "document_id": "rbi_kyc_master_direction_2016",
+    "official_title": "Master Direction - Know Your Customer (KYC) Direction, 2016",
+    "issuing_authority": "Reserve Bank of India",
+    "instrument_type": "Master Direction",
+    "publication_date": "2016-02-25",
+    "entity_scope": [
+      "reserve_bank_regulated_entities"
+    ],
+    "source_file": "rbi_kyc_2016.pdf",
+    "source_file_sha256": "7ee5c336f273be6970e41f11c57aa9b5eb8ed31c433aeeca0831110e775fdab9",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
+    "source_artifact_version": "RBI/DBR/2015-16/18; official page identifies update through 2025-08-14",
+    "source_match_status": "local_file_hash_computed_official_source_content_not_byte_compared",
+    "superseded_for_commercial_banks_by_document_id": "rbi_commercial_banks_kyc_2025"
+  },
+  {
+    "document_id": "rbi_commercial_banks_kyc_2025",
+    "official_title": "Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025",
+    "issuing_authority": "Reserve Bank of India",
+    "instrument_type": "Master Direction",
+    "publication_date": "2025-11-28",
+    "entity_scope": [
+      "commercial_banks"
+    ],
+    "source_file": "rbi_kyc_2025.pdf",
+    "source_file_sha256": "46497f592533f837676089c4f223cc6d8e803c4fa06bd09b74bd7a41022bcb3b",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141",
+    "source_artifact_version": "RBI/DOR/2025-26/169; official search result indicates consolidated update through 2026-11-27",
+    "source_match_status": "local_file_hash_computed_official_source_content_not_byte_compared"
+  }
+]

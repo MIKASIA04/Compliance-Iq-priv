@@ -1,7 +1,13 @@
 """Generate anchor questions and a non-blocking phrase-presence diagnostic report.
 A zero exit status means the diagnostic ran; it does not mean all anchors matched or were
 semantically/legal validated. See README_ANCHOR_AUDIT.md. Run from Backend."""
-import json, re, sys
+import argparse, json, re, sys
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Generate the offline retrieval question set.")
+parser.add_argument("--questions-only", action="store_true", help="Write the question JSON and exit without reading data/chunks.json.")
+parser.add_argument("--output", default="data/eval/questions.json", help="Output JSON path (default: data/eval/questions.json).")
+args = parser.parse_args()
 
 def norm(s):
     # Remove OCR/PDF footnote markers inserted immediately before bracketed text (e.g. 1[proceeds).
@@ -26,28 +32,28 @@ add("K04","kyc","temporal","Who is the beneficial owner of an unincorporated ass
 add("K05","kyc","temporal","What are the requirements for opening accounts of Politically Exposed Persons?",["shall have the option of establishing a relationship with PEPs"],anchors_cur=["shall have the option of establishing a relationship with PEPs"],cur=K)
 add("K06","kyc","temporal","What is a Principal Officer under the KYC directions?",["principal officer means an officer at the management level nominated by the RE"],anchors_cur=["means a bank's nominated officer at the management level, responsible for furnishing information as per rule 8 of the Rules"],cur=K)
 add("K07","kyc","temporal","Who is a Designated Director under the KYC directions?",["means a person designated by the RE to ensure overall compliance"],anchors_cur=["means a person whom the bank designates to ensure overall compliance with the obligations imposed under chapter IV"],cur=K)
-add("K08","kyc","temporal","Can a regulated entity enter into a relationship with a shell bank?",["shall not be entered into or continued with a shell bank"],anchors_cur=["enter into or continue a correspondent relationship with a shell bank"],cur=K)
-add("K09","kyc","temporal","How often must KYC be updated for low-risk customers?",["once in every ten years for low-risk customers"],anchors_cur=["once in every eight years for medium risk customers and once in every 10 years for low risk customers"],cur=K)
+add("K08","kyc","temporal","Can a Commercial Bank enter into or continue a correspondent relationship with a shell bank?",["shall not be entered into or continued with a shell bank"],anchors_cur=["enter into or continue a correspondent relationship with a shell bank"],cur=K)
+add("K09","kyc","temporal","How often must KYC be updated for low-risk customers?",["once in every ten years for low-risk customers"],anchors_cur=["once in every 10 years for low-risk customers"],cur=K)
 add("K10","kyc","temporal","What monitoring applies to accounts of marketing firms?",["transactions in accounts of marketing firms"],anchors_cur=["The bank shall closely monitor the transactions in accounts of marketing firms"],cur=K)
 add("K11","kyc","temporal","Who are non-face-to-face customers?",["non-face-to-face customers means customers who open accounts without visiting the branch"],anchors_cur=["means customers who open accounts without visiting the branch / offices of the bank or meeting the officials"],cur=K)
 add("K12","kyc","temporal","Who is a walk-in customer?",["walk-in customer means a person who does not have an account-based relationship with the RE"],anchors_cur=["means a person who does not have an account based relationship with the bank, but undertakes transactions with the bank"],cur=K)
 add("K13","kyc","temporal","When must a Unique Customer Identification Code (UCIC) be allotted?",["a unique customer identification code ucic shall be allotted while entering into new relationships"],anchors_cur=["The bank shall allot Unique Customer Identification Code (UCIC) while entering into new relationships with individual customers"],cur=K)
 add("K14","kyc","temporal","What is correspondent banking under the KYC directions?",["correspondent banking is the provision of banking services by one bank"],anchors_cur=["Correspondent banking is the provision of banking services by one bank (the correspondent bank) to another bank"],cur=K)
-add("K15","kyc","temporal","What must regulated entities do on receiving an order to freeze assets under Section 12A?",["in case an order to freeze assets under section 12A is received"],anchors_cur=["receives an order to freeze assets under section 12A from the CNO, the bank shall, without delay, take necessary action"],cur=K)
+add("K15","kyc","temporal","What must a Commercial Bank do on receiving a CNO order to freeze assets under Section 12A?",["in case an order to freeze assets under section 12A is received"],anchors_cur=["receives an order to freeze assets under section 12A from the CNO, the bank shall, without delay, take necessary action"],cur=K)
 add("K16","kyc","temporal","What are small accounts under the KYC directions?",["small accounts referred to in paragraph 23"],anchors_cur=["small accounts referred to in paragraph 28 of Chapter VI"],cur=K)
 add("K17","kyc","temporal","What is a batch transfer in the context of wire transfers?",["batch transfer is a transfer comprised of a number of"],anchors_cur=["batch transfer is a transfer comprised of a number of individual wire transfers"],cur=K)
 add("K18","kyc","temporal","What is the Central KYC Records Registry?",["central kyc records registry"],anchors_cur=["means an entity defined under Rule 2(1) of the Rules, to receive, store, safeguard and retrieve the KYC records"],cur=K)
 add("K19","kyc","temporal","Who bears responsibility for customer due diligence and enhanced due diligence when third parties are relied on?",["responsibility for customer due diligence and undertaking enhanced due diligence measures as applicable will be with the RE"],anchors_cur=["The bank will have the ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures"],cur=K)
-add("K20","kyc","temporal","Which account holders may be subject to periodic KYC updation, and at what frequency for high-risk customers?",["periodic updation"],anchors_cur=["once in every two years for high risk customers, once in every eight years for medium risk customers"],cur=K)
+add("K20","kyc","temporal","At what minimum interval must a Commercial Bank periodically update KYC for high-risk customers?",["periodic updation"],anchors_cur=["once in every two years for high-risk customers"],cur=K)
 
 # ---- PMLA (direct) ----
 P = "pmla_2002"
 add("P01","pmla","direct","What is the offence of money-laundering under PMLA?",anchors=["process or activity connected with the proceeds of crime including its concealment, possession, acquisition or use and projecting or claiming it as untainted property"],cur=P)
 add("P02","pmla","direct","What transaction records must a reporting entity maintain under PMLA?",anchors=["maintain a record of all transactions, including information relating to transactions covered under clause (b), in such manner as to enable it to reconstruct individual transactions"],cur=P)
 add("P03","pmla","direct","For how long must transaction records be maintained under Section 12 of PMLA?",anchors=["maintained for a period of five years from the date of transaction between a client and the reporting entity"],cur=P)
-add("P04","pmla","direct","What presumption applies to proceeds of crime in proceedings under Section 24 of PMLA?",anchors=["the Authority or Court shall, unless the contrary is proved, presume that such proceeds of crime are involved in money-laundering"],cur=P)
+add("P04","pmla","direct","What presumption applies to proceeds of crime in proceedings under Section 24 of PMLA?",anchors=["in the case of a person charged with the offence of money-laundering under section 3, the Authority or Court shall, unless the contrary is proved, presume that such proceeds of crime are involved in money-laundering"],cur=P)
 add("P05","pmla","direct","How is an Adjudicating Authority appointed under PMLA?",anchors=["the Central Government shall, by notification, appoint an Adjudicating Authority"],cur=P)
-add("P06","pmla","direct","When may an authority exercise the power of survey under PMLA?",anchors=["at which any act constituting the commission of such offence is carried on"],cur=P)
+add("P06","pmla","direct","When may an authority exercise the power of survey under PMLA?",anchors=["where an authority, on the basis of material in his possession, has reason to believe (the reasons for such belief to be recorded in writing) that an offence under section 3 has been committed, he may enter any place"],cur=P)
 add("P07","pmla","direct","What may an authorised officer do during a search under PMLA?",anchors=["enter and search any building, place, vessel, vehicle or aircraft where he has reason to suspect that such records or proceeds of crime are kept"],cur=P)
 add("P08","pmla","direct","What recorded belief is required before an authorised officer may arrest a person under PMLA?",anchors=["reason to believe (the reason for such belief to be recorded in writing) that any person has been guilty"],cur=P)
 add("P09","pmla","direct","What bail restriction applies to a person accused of an offence under PMLA?",anchors=["no person accused of an offence under this Act shall be released on bail or on his own bond unless"],cur=P)
@@ -95,8 +101,15 @@ add("F04","fraud","temporal","What is a Red Flagged Account?",anchors_cur=["Red 
 add("F05","fraud","temporal","How often must the Board review the Fraud Risk Management Policy?",anchors_cur=["at least once in three years"],cur=F,enabled=False)
 add("F06","fraud","temporal","What is the date of detection to be reported in the Fraud Monitoring Return?",anchors_cur=["to be reported in FMR, is the actual date when the fraud"],cur=F,enabled=False)
 
-json.dump(Q, open("data/eval/questions.json","w",encoding="utf-8"), indent=2, ensure_ascii=False)
+output_path = Path(args.output)
+output_path.parent.mkdir(parents=True, exist_ok=True)
+with output_path.open("w", encoding="utf-8") as output_file:
+    json.dump(Q, output_file, indent=2, ensure_ascii=False)
 print(len(Q), "questions;", sum(q["enabled"] for q in Q), "enabled")
+print(sum(q["family"] != "none" for q in Q), "in-scope questions;", sum(q["family"] == "none" for q in Q), "out-of-corpus questions")
+if args.questions_only:
+    print("Question-only mode: regulatory corpus was not read.")
+    sys.exit(0)
 
 # ---- schema-aware source-presence verification (repository chunks use source/section/status) ----
 try:
@@ -114,7 +127,15 @@ for c in chunks:
 source_aliases = {
     "pmla_2002": ["pmla2002"],
     "dpdp_2023": ["dpdp2023"],
-    "rbi_kyc_2025": ["rbikycmasterdirection"],
+    # The legacy checked-in KYC chunks use a generic "Rbi Kyc Master Direction"
+    # label and contain the 2016 Master Direction. They must NEVER satisfy a
+    # current-version 2025 lookup. Only a separately identified 2025 source
+    # label may satisfy this alias list.
+    "rbi_kyc_2025": [
+        "rbicommercialbankskyc2025",
+        "rbicommercialbanksknowyourcustomerdirections2025",
+        "rbikycdirections2025commercialbanks",
+    ],
     "rbi_kyc_2016": ["rbikycmasterdirection"],
 }
 bad = 0
@@ -135,4 +156,4 @@ for q in Q:
         check(q["id"], "current", q["anchors_current"], "rbi_kyc_2025")
 print("anchor presence diagnostic:", "all phrases found" if bad == 0 else f"{bad} unmatched phrase(s)")
 print("NOTE: this is report-only; a successful run means execution completed, not that anchors passed validation.")
-print("NOTE: KYC source label is not version-specific; phrase presence cannot establish 2016/2025 provenance.")
+print("NOTE: 2025 KYC anchors are checked only against explicitly versioned Commercial Banks 2025 source labels; generic legacy KYC labels cannot satisfy current-version checks.")
