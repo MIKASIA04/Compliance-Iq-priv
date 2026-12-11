@@ -126,3 +126,9 @@ The arithmetic mean of these seven planning estimates is approximately **75%**. 
 ### Why the number does not rise faster
 
 The remaining work is concentrated in evidence-dependent gates rather than missing scaffolding: actual official RBI PDF capture, paragraph-level current-source corpus, independent 51-question gold annotation, saved raw flat/graph retrieval outputs, and final manuscript artifact inspection. Without those inputs, code can be completed and tested but it cannot produce defensible research results. Neo4j/ChromaDB and protected datasets/models remain outside the authorised scope.
+
+## Retrieval evaluator hardening — follow-on engineering
+
+Strengthened `evaluate_retrieval_runs.py` to reject duplicate relevant passage IDs and duplicate retrieved passage IDs, require ISO-8601 date fields, and evaluate both `effective_from` and nullable `effective_to` against each question's as-of date. Added regression tests for duplicate passages, malformed dates and expired passages. The fixtures now explicitly include open-ended `effective_to: null` where appropriate.
+
+This closes an evaluator integrity gap: repeated passages can no longer inflate Recall@k, and superseded/expired passages can be excluded from temporal eligibility. It does not create real benchmark results; actual gold annotations and saved flat/graph runs remain required. The strengthened tests have been included in the existing API CI command. CI for the newest commits is pending/not yet returned.
