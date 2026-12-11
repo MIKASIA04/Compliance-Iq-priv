@@ -442,3 +442,15 @@ Added `Backend/tools/extract_verified_pdf_snapshot.py` and `Backend/tests/test_v
 - Adds the isolated test to the API validation workflow and its path filters.
 
 **Execution boundary:** these files have been committed, but the latest PR workflow run has not yet been returned. The test suite has not been independently executed in this session. No authentic source PDF or reviewed source manifest was available in the inspected repository context, so no RBI/PMLA/DPDP document has been extracted and no source authenticity is claimed. The next step is to populate the manifest only after manual official-source verification, then run the isolated extraction and inspect tables/footnotes and locator quality. This does not replace human legal review.
+
+
+### Latest PR-head verification — 11 December 2026
+
+The consolidated reviewer branch was checked at head commit `edc5ed782101145a7d72aea9882f1f6a5e16af71` (PR #48). Both configured pull-request workflows completed successfully on this exact SHA:
+
+- API request validation tests: [run 48696385022](https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48696385022) — success.
+- Automated regulatory anchor audit: [run 48696384931](https://github.com/MIKASIA04/Compliance-Iq-priv/actions/runs/48696384931) — success.
+
+These are workflow execution results, not legal or semantic sign-off. The anchor-audit workflow is a diagnostic; its successful exit must not be interpreted as all regulatory anchors being correct. No human reviews or inline review threads are recorded on PR #48 at this check. PR #48 remains open, draft, unmerged, and mergeable.
+
+The latest PR description now records these exact run IDs and preserves the distinction between successful automated execution and unresolved source/legal review. The 63-question live evaluation remains unrun. No Neo4j, ChromaDB, IFCB-10K, external dataset, frozen model/SHAP artifacts, live corpus, or frontend assets were accessed or modified during this verification.
