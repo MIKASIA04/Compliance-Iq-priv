@@ -32,7 +32,7 @@ def test_rejects_legacy_2016_source():
 
 def test_rejects_wrong_current_consolidated_version():
     stale = VALID_SOURCE.replace(
-        "Updated as on December 29, 2025",
+        "Updated as on November 27, 2026",
         "Updated as on December 29, 2025",
     )
     try:
