@@ -46,7 +46,7 @@ class VerifiedPdfSnapshotTests(unittest.TestCase):
 
     def test_page_and_paragraph_locators_are_stable(self):
         rows = build_page_records(
-            ["Paragraph one.\\n\\nParagraph two.", "One paragraph on page two."],
+            ["Paragraph one.\n\nParagraph two.", "One paragraph on page two."],
             self.record, self.digest,
         )
         self.assertEqual(
