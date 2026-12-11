@@ -17,6 +17,12 @@ These Directions shall apply to Commercial Banks.
 
 65. Central KYC Records Registry
 (1) Every bank shall upload KYC records.
+
+Debit Hold means not allowing any debit from a bank account.
+Highly Suspicious account means a bank account used to receive proceeds of fraud.
+Highly Suspicious transaction means a suspicious transaction requiring further action.
+Money Mule Account means an account used on behalf of another person.
+The SOP shall come into effect from July 1, 2027, or an earlier date elected by a bank.
 """
 
 
@@ -41,6 +47,19 @@ def test_rejects_wrong_current_consolidated_version():
         assert "27 November 2026 current consolidated page" in str(exc)
     else:
         raise AssertionError("older base-page text must not be accepted")
+
+
+def test_rejects_base_consolidation_without_second_amendment_text():
+    base_only = VALID_SOURCE.replace(
+        "Highly Suspicious transaction means a suspicious transaction requiring further action.",
+        "",
+    )
+    try:
+        builder.build_records(base_only)
+    except ValueError as exc:
+        assert "highly suspicious transaction" in str(exc)
+    else:
+        raise AssertionError("27-Nov-2026 label must not pass without amendment markers")
 
 
 def test_records_are_versioned_and_isolated():
