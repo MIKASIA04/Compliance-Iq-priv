@@ -25,8 +25,8 @@ REQUIRED_SECOND_AMENDMENT_MARKERS = (
     "highly suspicious account",
     "highly suspicious transaction",
     "money mule account",
-    "july 1, 2027",
 )
+REQUIRED_SOP_DATE = re.compile(r"(?:july\\s+1,?\\s+2027|1st\\s+july,?\\s+2027|1\\s+july\\s+2027)", re.IGNORECASE)
 
 
 def split_paragraphs(text: str) -> list[str]:
@@ -46,6 +46,8 @@ def validate_source(text: str) -> None:
         marker for marker in REQUIRED_SECOND_AMENDMENT_MARKERS
         if marker not in normalized
     ]
+    if not REQUIRED_SOP_DATE.search(normalized):
+        missing_amendments.append("SOP commencement date (1 July 2027 or equivalent)")
     if missing_amendments:
         missing.append(
             "27 November 2026 Second Amendment text markers: "
