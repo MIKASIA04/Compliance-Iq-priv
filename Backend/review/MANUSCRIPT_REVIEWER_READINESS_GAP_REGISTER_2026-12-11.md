@@ -80,3 +80,13 @@ Added `Backend/data/eval/audit_kyc_2025_offline_anchors.py` with regression test
 The utility fails closed on a wrong source ID, wrong version, or non-isolated corpus. It does not read/write live chunks or connect to Neo4j/ChromaDB. Tests have been added to the API CI workflow. The actual audit cannot produce meaningful results until the official source capture is executed and the isolated corpus is generated.
 
 CI correction note: the preceding API workflow failed because the test fixture's SOP date did not match the overly strict regular expression. The regex was corrected; the API workflow subsequently reported success on commit `12fab416dd08449df1af0eed20a8260b5a12e2cd`. The new anchor-triage tests are included in the current head `e5425e1ee46c7c2c39d867225eafa92cf4d46828`; their workflow result is pending at this update.
+
+## Follow-on retrieval-evaluation tooling — 11 December 2026
+
+Added `Backend/data/eval/evaluate_retrieval_runs.py` and regression tests. This offline evaluator consumes an explicit gold passage set and saved raw flat/graph retrieval runs; it does not call Neo4j, ChromaDB, Groq, or any live service. It requires paired flat and graph runs for every gold question on the same frozen corpus snapshot and validates passage provenance fields. It writes per-question metrics and aggregate Recall@k, Precision@k, MRR, nDCG, expected-document/entity accuracy and temporal-eligibility counts.
+
+The evaluator explicitly does not measure answer generation or answer faithfulness. It cannot manufacture missing raw retrieval runs or gold passage labels. The existing 51-question comparison therefore remains author-supplied until the question-level artifacts are recovered and rerun; the separate 63-question question set is not itself a completed evaluation. Regression tests cover paired metrics, snapshot consistency, missing paired runs and provenance validation. Tests have been added to the API CI workflow; the latest run is pending.
+
+CI evidence: on commit `456b717c7cfa25dcb07879bb44c650594036db94`, API request validation, transaction-inference safety, automated regulatory anchor audit, and frontend build validation all completed successfully. The new retrieval evaluator and its test additions are later commits and are not covered by that earlier green result.
+
+No retrieval results are claimed. The evaluator is infrastructure only until a valid gold set and raw run files exist.
