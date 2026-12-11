@@ -26,7 +26,7 @@ REQUIRED_SECOND_AMENDMENT_MARKERS = (
     "highly suspicious transaction",
     "money mule account",
 )
-REQUIRED_SOP_DATE = re.compile(r"(?:july\\s+1,?\\s+2027|1st\\s+july,?\\s+2027|1\\s+july\\s+2027)", re.IGNORECASE)
+REQUIRED_SOP_DATE = re.compile(r"(?:july\s+1,?\s+2027|1st\s+july,?\s+2027|1\s+july\s+2027)", re.IGNORECASE)
 
 
 def split_paragraphs(text: str) -> list[str]:
