@@ -60,7 +60,7 @@ def validate_manifest_record(record: dict[str, Any], pdf_path: Path) -> str:
 def _paragraphs(page_text: str) -> list[str]:
     # Preserve only paragraph boundaries present in extracted text. If the PDF
     # extraction has no blank-line boundaries, retain the page as one unit.
-    return [part.strip() for part in __import__("re").split(r"\\n[ \\t]*\\n+", page_text) if part.strip()]
+    return [part.strip() for part in __import__("re").split(r"\n[ \t]*\n+", page_text) if part.strip()]
 
 
 def build_page_records(pages: list[str], record: dict[str, Any], pdf_sha256: str) -> list[dict]:
@@ -147,7 +147,7 @@ def main() -> int:
         raise ValueError("manifest file must contain exactly one source record")
     payload = extract_pdf(args.pdf, manifest[0])
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n",
+    output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")
     print(f"Wrote {payload['record_count']} page-aware records to {output_path}")
     print("Live chunks.json, Neo4j, and ChromaDB were not accessed or modified.")
