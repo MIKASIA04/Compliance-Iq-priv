@@ -69,10 +69,37 @@ def audit(pdf_dir: Path, chunks_path: Path, manifest_path: Path) -> dict:
         for pdf in pdf_dir.rglob("*.pdf"):
             pdf_hashes[pdf.name] = sha256_file(pdf)
 
-    manifest_by_id = {
-        str(row.get("document_id", "")): row
-        for row in manifest if isinstance(row, dict) and row.get("document_id")
-    }
+    manifest_by_id = {}
+    manifest_issues = []
+    for index, row in enumerate(manifest):
+        if not isinstance(row, dict):
+            manifest_issues.append(f"manifest row {index}: not an object")
+            continue
+        document_id = str(row.get("document_id", "")).strip()
+        if not document_id:
+            manifest_issues.append(f"manifest row {index}: missing document_id")
+            continue
+        if document_id in manifest_by_id:
+            manifest_issues.append(f"manifest row {index}: duplicate document_id {document_id}")
+        manifest_by_id[document_id] = row
+        for field in ("official_title", "issuing_authority", "instrument_type",
+                      "publication_date", "entity_scope", "source_file",
+                      "source_file_sha256", "source_url"):
+            if row.get(field) in (None, "", []):
+                manifest_issues.append(f"{document_id}: missing {field}")
+        digest = str(row.get("source_file_sha256", "")).lower()
+        if digest and (len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest)):
+            manifest_issues.append(f"{document_id}: invalid source_file_sha256")
+        if row.get("source_url") and not str(row["source_url"]).startswith("https://"):
+            manifest_issues.append(f"{document_id}: source_url must use HTTPS")
+        if row.get("publication_date"):
+            try:
+                datetime.fromisoformat(str(row["publication_date"]))
+            except ValueError:
+                manifest_issues.append(f"{document_id}: invalid publication_date")
+        if row.get("entity_scope") and not isinstance(row["entity_scope"], list):
+            manifest_issues.append(f"{document_id}: entity_scope must be an array")
+
     file_hash_mismatches = []
     for row in manifest:
         if not isinstance(row, dict):
@@ -110,12 +137,16 @@ def audit(pdf_dir: Path, chunks_path: Path, manifest_path: Path) -> dict:
                         or chunk.get("regulation_id"))
         if not immutable_id:
             chunk_metadata_issues.append(f"chunk {index}: no immutable document/source ID")
+        elif str(immutable_id) not in manifest_by_id:
+            chunk_metadata_issues.append(
+                f"chunk {index}: document/source ID {immutable_id} is not bound to a manifest record"
+            )
         locator_fields = ("page", "page_number", "paragraph", "paragraph_label",
                           "paragraph_index", "source_locator")
         if not any(chunk.get(key) not in (None, "") for key in locator_fields):
             chunk_metadata_issues.append(f"chunk {index}: no page/paragraph locator")
 
-    issues = bool(file_hash_mismatches or ambiguous_kyc_labels or
+    issues = bool(file_hash_mismatches or manifest_issues or ambiguous_kyc_labels or
                   chunk_metadata_issues or unmapped_labels or not pdf_hashes or
                   not manifest_by_id)
     return {
@@ -123,6 +154,7 @@ def audit(pdf_dir: Path, chunks_path: Path, manifest_path: Path) -> dict:
         "pdf_count": len(pdf_hashes),
         "chunk_count": len(chunks),
         "manifest_document_count": len(manifest_by_id),
+        "manifest_issues": manifest_issues,
         "ambiguous_kyc_labels": ambiguous_kyc_labels,
         "unmapped_source_labels": unmapped_labels,
         "file_hash_mismatches": file_hash_mismatches,
