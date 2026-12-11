@@ -12,7 +12,7 @@ import argparse
 import csv
 import json
 import math
-from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 MODES = {"flat_rag", "graph_rag"}
@@ -31,8 +31,21 @@ def _validate_inputs(gold_rows: list[dict], run_rows: list[dict]) -> list[str]:
         if qid in gold_ids:
             errors.append(f"duplicate gold question_id: {qid}")
         gold_ids.add(qid)
-        if not isinstance(row.get("relevant_passage_ids"), list) or not row.get("relevant_passage_ids"):
+        relevant_ids = row.get("relevant_passage_ids")
+        if not isinstance(relevant_ids, list) or not relevant_ids:
             errors.append(f"gold row {i}: relevant_passage_ids must be a non-empty list")
+        elif any(not isinstance(pid, str) or not pid.strip() for pid in relevant_ids):
+            errors.append(f"gold row {i}: relevant passage IDs must be non-empty strings")
+        elif len(set(relevant_ids)) != len(relevant_ids):
+            errors.append(f"gold row {i}: duplicate relevant passage IDs")
+        for date_field in ("as_of_date",):
+            try:
+                date.fromisoformat(str(row.get(date_field, "")))
+            except ValueError:
+                errors.append(f"gold row {i}: {date_field} must be ISO YYYY-MM-DD")
+        for text_field in ("expected_document_id", "expected_entity"):
+            if not isinstance(row.get(text_field), str) or not row[text_field].strip():
+                errors.append(f"gold row {i}: {text_field} must be a non-empty string")
     seen = set()
     for i, row in enumerate(run_rows):
         missing = REQUIRED_RUN - row.keys()
@@ -52,9 +65,25 @@ def _validate_inputs(gold_rows: list[dict], run_rows: list[dict]) -> list[str]:
         if not isinstance(passages, list):
             errors.append(f"run row {i}: retrieved_passages must be a list")
             continue
+        seen_passage_ids = set()
         for rank, passage in enumerate(passages, 1):
             if not isinstance(passage, dict) or not {"passage_id", "document_id", "entity", "effective_from"} <= passage.keys():
                 errors.append(f"run row {i}: passage at rank {rank} lacks required provenance fields")
+                continue
+            pid = passage.get("passage_id")
+            if not isinstance(pid, str) or not pid.strip():
+                errors.append(f"run row {i}: passage at rank {rank} has an invalid passage_id")
+            elif pid in seen_passage_ids:
+                errors.append(f"run row {i}: duplicate retrieved passage_id {pid!r}")
+            else:
+                seen_passage_ids.add(pid)
+            for field in ("document_id", "entity"):
+                if not isinstance(passage.get(field), str) or not passage[field].strip():
+                    errors.append(f"run row {i}: passage at rank {rank} has invalid {field}")
+            try:
+                date.fromisoformat(str(passage.get("effective_from", "")))
+            except ValueError:
+                errors.append(f"run row {i}: passage at rank {rank} effective_from must be ISO YYYY-MM-DD")
     if not gold_rows:
         errors.append("gold set is empty")
     if not run_rows:
@@ -77,10 +106,10 @@ def score_one(gold: dict, run: dict, k: int = 5) -> dict:
     ndcg = (_dcg(hits) / _dcg([1] * ideal_count)) if ideal_count else 0.0
     expected_doc = gold["expected_document_id"]
     expected_entity = gold["expected_entity"]
-    expected_date = gold["as_of_date"]
+    expected_date = date.fromisoformat(gold["as_of_date"])
     doc_ok = [p["document_id"] == expected_doc for p in retrieved]
     entity_ok = [p["entity"] == expected_entity for p in retrieved]
-    date_ok = [str(p["effective_from"]) <= str(expected_date) for p in retrieved]
+    date_ok = [date.fromisoformat(p["effective_from"]) <= expected_date for p in retrieved]
     return {
         "question_id": gold["question_id"],
         "mode": run["mode"],
